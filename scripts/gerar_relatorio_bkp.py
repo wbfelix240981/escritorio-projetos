@@ -71,6 +71,35 @@ def main():
     for a in acts:
         a["h"] = [d for d in a["h"] if d and d != a["p"]]
 
+    # Agrupa as etapas do mesmo node (ex.: retirada no ambiente antigo + adição no ambiente novo) em um único item
+    padrao = re.compile(r"^(Retirada|Adição) node (\d+) ambiente (antigo|novo)$", re.I)
+    grupos, ordem = {}, []
+    for a in acts:
+        m = padrao.match(a["n"])
+        chave = (a["fase"], f"Node {m.group(2)}") if m else (a["fase"], a["n"])
+        etapa = dict(a, rot=(f"{m.group(1).capitalize()} · ambiente {m.group(3).lower()}" if m else a["n"]))
+        if chave not in grupos:
+            grupos[chave] = []
+            ordem.append(chave)
+        grupos[chave].append(etapa)
+    acts_etapas = acts
+    acts = []
+    for chave in ordem:
+        et = sorted(grupos[chave], key=lambda e: (0 if e["rot"].startswith("Retirada") else 1))
+        pend = [e for e in et if e["raw"] != "shipped"]
+        if not pend:
+            raw, st = "shipped", "Concluída"
+        else:
+            pri = {"blocked": 0, "in progress": 1, "in test": 1, "in review": 1, "in planning": 2, "backlog": 3}
+            ref = min(pend, key=lambda e: pri.get(e["raw"], 3))
+            raw, st = ref["raw"], ref["st"]
+        datas_et = [e["p"] for e in pend if e["p"]]
+        p = None if (pend and any(not e["p"] for e in pend)) else (max(datas_et) if datas_et else None)
+        if not pend:
+            ds = [e["p"] for e in et if e["p"]]
+            p = max(ds) if ds else None
+        acts.append({"fase": chave[0], "n": chave[1], "id": et[0]["id"], "st": st, "raw": raw, "p": p, "et": et,
+                     "h": [d for e in et for d in e["h"]]})
     tot = len(acts)
     concl = [a for a in acts if a["raw"] == "shipped"]
     andam = [a for a in acts if a["raw"] in ("in progress", "in planning", "in test", "in review")]
@@ -91,7 +120,9 @@ def main():
     js_acts = []
     for a in acts:
         js_acts.append({"n": a["n"], "fase": a["fase"], "st": a["st"], "raw": a["raw"], "p": a["p"].isoformat() if a["p"] else None,
-                        "h": [d.strftime("%d/%m/%Y") for d in a["h"]], "id": a["id"]})
+                        "id": a["id"],
+                        "et": [{"rot": e["rot"], "st": e["st"], "raw": e["raw"], "p": e["p"].isoformat() if e["p"] else None,
+                                "h": [d.strftime("%d/%m/%Y") for d in e["h"]], "id": e["id"]} for e in a["et"]] if len(a["et"]) > 1 or a["et"][0]["h"] else []})
 
     # ---- gráfico por data vigente
     cols = [("Concluídas", None, len(concl), "ok")]
@@ -131,19 +162,22 @@ def main():
     # ---- fases
     fases_html = ""
     for f in fases:
+        its = [a for a in acts if a["fase"] == f["n"]]
+        f["tot"], f["ok"] = len(its), sum(1 for a in its if a["raw"] == "shipped")
+        f["pct"] = round(100 * f["ok"] / f["tot"]) if f["tot"] else 0
         venc = f["due"] and f["due"] < hoje and f["pct"] < 100
         prazo = f"Prazo {br(f['due'])}" if f["due"] else "Sem prazo definido"
         tag = ' <span class="st v">Prazo vencido</span>' if venc else (' <span class="st">Sem prazo</span>' if not f["due"] else "")
         fases_html += (f'<div class="card sec" data-open="f{f["n"]}"><div class="sh"><div><h3>Fase {f["n"]} · {escape(f["nome"])}</h3>'
-                       f'<p>{prazo} · {f["ok"]} de {f["tot"]} atividades concluídas{tag}</p></div><span class="tag">{f["pct"]}%</span></div>'
+                       f'<p>{prazo} · {f["ok"]} de {f["tot"]} itens concluídos{tag}</p></div><span class="tag">{f["pct"]}%</span></div>'
                        f'<div style="height:10px;border-radius:999px;background:var(--bg);overflow:hidden"><div style="height:100%;width:{max(f["pct"],1)}%;background:{"#16a34a" if f["pct"]==100 else "var(--navy)"};border-radius:999px"></div></div></div>\n')
 
     # ---- textos
     cor_dot, status_txt = ("#dc2626", "Prazo da meta vencido") if atrasada else ("#16a34a", "No prazo")
-    frase = f"{len(concl)} de {tot} atividades das Fases 4 e 5 estão concluídas."
+    frase = f"{len(concl)} de {tot} itens das Fases 4 e 5 estão concluídos (cada node conta uma vez)."
     frase2 = ""
     if sem_data:
-        frase2 = f"{len(sem_data)} atividades da Fase 5 ainda não têm data."
+        frase2 = f"{len(sem_data)} itens da Fase 5 ainda não têm data."
     if ultima:
         meses = round((ultima - prazo_meta).days / 30.4) if prazo_meta else 0
         delta = f"{meses} meses após o prazo da meta ({br(prazo_meta)})" if meses > 0 else f"Prazo da meta: {br(prazo_meta)}"
@@ -157,7 +191,7 @@ def main():
     css = re.search(r"<style>(.*?)</style>", BASE_CSS.read_text(encoding="utf-8"), re.S).group(1)
     extra_css = f".plot{{grid-template-columns:repeat({ncols},1fr)!important}}.hero .forecast .date{{font-size:48px}}"
 
-    sched_tag = f"{tot} atividades"
+    sched_tag = f"{tot} itens"
     quando = agora.strftime("%d/%m/%Y, %Hh")
     consultado = agora.strftime("%d/%m/%Y às %Hh%M")
 
@@ -203,7 +237,7 @@ def main():
   </section>
 
   <section class="kpis k5">
-    <div class="card kpi" data-open="todos"><div class="l"><i style="background:var(--ink)"></i>Total de atividades</div><div class="v">{tot}</div><div class="n">Fases 4 e 5</div></div>
+    <div class="card kpi" data-open="todos"><div class="l"><i style="background:var(--ink)"></i>Total de itens</div><div class="v">{tot}</div><div class="n">Fases 4 e 5</div></div>
     <div class="card kpi" data-open="concl"><div class="l"><i style="background:#16a34a"></i>Concluídas</div><div class="v">{len(concl)}</div><div class="n">{round(100*len(concl)/tot)}% do total</div></div>
     <div class="card kpi" data-open="andamento"><div class="l"><i style="background:var(--acc)"></i>Em andamento / planejamento</div><div class="v">{len(andam)}</div><div class="n">{', '.join(a['n'] for a in andam)[:60]}</div></div>
     <div class="card kpi" data-open="naoiniciado"><div class="l"><i style="background:var(--navy)"></i>Não iniciadas</div><div class="v">{len(nini)}</div><div class="n">Backlog</div></div>
@@ -216,20 +250,20 @@ def main():
 
   <section class="row">
     <div class="card sec">
-      <div class="sh"><div><h3>Atividades abertas por data vigente</h3><p>Data replanejada atual no Painel de Metas · clique na barra para ver quais</p></div><span class="tag">{hoje.strftime('%d/%m')} – {br(ultima)}</span></div>
+      <div class="sh"><div><h3>Itens abertos por data final</h3><p>Data replanejada atual no Painel de Metas · clique na barra para ver quais</p></div><span class="tag">{hoje.strftime('%d/%m')} – {br(ultima)}</span></div>
       <div class="plot">
 {plot}      </div>
     </div>
 
     <div class="card sec">
-      <div class="sh"><div><h3>Atividades por status</h3><p>{tot} atividades nas Fases 4 e 5</p></div></div>
+      <div class="sh"><div><h3>Itens por status</h3><p>{tot} itens nas Fases 4 e 5</p></div></div>
       <div class="donutwrap">
         <div class="donut" data-open="todos">
           <svg viewBox="0 0 150 150" width="150" height="150" role="img" aria-label="{tot} atividades por status">
             <g transform="rotate(-90 75 75)" fill="none" stroke-width="16">
 {circles}            </g>
           </svg>
-          <div class="c"><b>{tot}</b><span>atividades</span></div>
+          <div class="c"><b>{tot}</b><span>itens</span></div>
         </div>
         <div class="dleg">
 {legend}        </div>
@@ -239,11 +273,11 @@ def main():
   </section>
 
   <section class="card sec" style="margin-bottom:20px">
-    <div class="sh"><div><h3>Cronograma por atividade</h3><p>Data vigente e histórico de replanejamentos no Painel de Metas · clique em uma linha para detalhes</p></div><span class="tag">{sched_tag}</span></div>
+    <div class="sh"><div><h3>Cronograma por item</h3><p>Data vigente e histórico de replanejamentos no Painel de Metas · clique em uma linha para detalhes</p></div><span class="tag">{sched_tag}</span></div>
     <div class="tw"><table class="sched" id="sched"></table></div>
   </section>
 
-  <footer><span>Fonte: Painel de Metas 2026 · meta 06 (consultado em {consultado}) e ClickUp (meta Migração Ceph)</span><span>Data vigente = última data replanejada da atividade</span></footer>
+  <footer><span>Fonte: Painel de Metas 2026 · meta 06 (consultado em {consultado}) e ClickUp (meta Migração Ceph)</span><span>Cada node aparece uma única vez, com suas etapas (retirada no ambiente antigo e adição no ambiente novo); a data final é a da última etapa pendente</span></footer>
 </div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true" role="dialog">
@@ -269,9 +303,10 @@ const G={{
 const $=id=>document.getElementById(id);
 function esc(s){{return String(s).replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]))}}
 function stc(s){{return s.raw==='shipped'?'st ok':(s.raw==='blocked'?'st v':(s.raw==='in progress'||s.raw==='in planning'?'st i':'st'));}}
+function etapas(s){{ return (s.et||[]).map(e=>'<small><a href="'+CU+e.id+'" target="_blank" rel="noopener" style="font-weight:500">'+esc(e.rot)+'</a> · '+e.st+' · '+(e.raw==='shipped'&&!e.p?'—':br(e.p))+(e.h.length?' · replanejada '+e.h.length+'×: '+e.h.join(' → ')+' → '+br(e.p):'')+'</small>').join(''); }}
 function tabela(list){{
-  const rows=list.map(s=>'<tr><td><a href="'+CU+s.id+'" target="_blank" rel="noopener">'+esc(s.n)+'</a><small>Fase '+s.fase+(s.h.length?' · Replanejado: '+s.h.join(' → ')+' → <b>'+br(s.p)+'</b>':'')+'</small></td><td><span class="'+stc(s)+'">'+s.st+'</span></td><td><span class="st">'+br(s.p)+'</span></td></tr>').join('');
-  return '<table class="srvl"><thead><tr><th>Atividade</th><th>Status</th><th>Data vigente</th></tr></thead><tbody>'+rows+'</tbody></table><p style="font-size:12px;color:var(--mut);margin-top:14px">Clique no nome da atividade para abrir o card no ClickUp.</p>';
+  const rows=list.map(s=>'<tr><td><a href="'+CU+s.id+'" target="_blank" rel="noopener">'+esc(s.n)+'</a><small>Fase '+s.fase+'</small>'+etapas(s)+'</td><td><span class="'+stc(s)+'">'+s.st+'</span></td><td><span class="st">'+br(s.p)+'</span></td></tr>').join('');
+  return '<table class="srvl"><thead><tr><th>Item</th><th>Status</th><th>Data final</th></tr></thead><tbody>'+rows+'</tbody></table><p style="font-size:12px;color:var(--mut);margin-top:14px">Clique no nome da etapa para abrir o card no ClickUp.</p>';
 }}
 function abrir(k){{
   let g=G[k];
@@ -284,9 +319,9 @@ function abrir(k){{
 }}
 function fechar(){{ $('drawer').classList.remove('on'); $('scrim').classList.remove('on'); $('drawer').setAttribute('aria-hidden','true'); }}
 (function(){{
-  let html='<thead><tr><th>Fase</th><th>Atividade</th><th>Status</th><th>Data vigente</th><th>Histórico de datas</th></tr></thead><tbody>';
+  let html='<thead><tr><th>Fase</th><th>Item</th><th>Status</th><th>Data final</th><th>Etapas e replanejamentos</th></tr></thead><tbody>';
   A.forEach(s=>{{
-    html+='<tr data-open="srv:'+esc(s.n)+'"><td>Fase '+s.fase+'</td><td><b>'+esc(s.n)+'</b></td><td><span class="'+stc(s)+'">'+s.st+'</span></td><td class="dt">'+(s.raw==='shipped'&&!s.p?'—':br(s.p))+'</td><td class="hs2">'+(s.h.length?s.h.join(' → ')+' → '+br(s.p)+' <span class="rp">'+s.h.length+'×</span>':'—')+'</td></tr>';
+    html+='<tr data-open="srv:'+esc(s.n)+'"><td>Fase '+s.fase+'</td><td><b>'+esc(s.n)+'</b></td><td><span class="'+stc(s)+'">'+s.st+'</span></td><td class="dt">'+(s.raw==='shipped'&&!s.p?'—':br(s.p))+'</td><td class="hs2" style="white-space:normal;min-width:300px">'+((s.et&&s.et.length)?s.et.map(e=>esc(e.rot)+': '+e.st+' · '+(e.raw==='shipped'&&!e.p?'—':br(e.p))+(e.h.length?' <span class="rp">'+e.h.length+'×</span>':'')).join('<br>'):'—')+'</td></tr>';
   }});
   html+='</tbody>'; $('sched').innerHTML=html;
 }})();
