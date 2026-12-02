@@ -65,6 +65,8 @@ PROJECTS = {
 # Piso de % por projeto (nunca exibe menos que isso; só sobe). Remover a chave para voltar ao cálculo puro.
 # Início fixado manualmente (AAAA-MM-DD): prevalece sobre a data de criação das tarefas no ClickUp.
 # Pedido 2026-11-19: Fspsce começa em 19/11 (a lista foi criada em 11/11, antes do início real).
+# Projetos sem 'Previsão término' (removida a pedido em 02/12/2026)
+PREVISAO_OCULTA = {"desmob20"}
 INICIO_FIXO = {
     # "fspsce": início removido em 2026-11-27 (Não iniciado)
 }
@@ -658,7 +660,10 @@ def main():
         html, changed_card = update_card_pct(html, key, pct)
         html, changed_modal = update_modal_pct(html, key, pct, fechado, em_andamento, total)
         html, changed_fin = sync_finalized_state(html, key, pct)
-        html, changed_prev = update_previsao(html, key, previsao)
+        if key in PREVISAO_OCULTA:
+            changed_prev = False  # previsão de término removida a pedido (não repor a data do ClickUp)
+        else:
+            html, changed_prev = update_previsao(html, key, previsao)
         html, changed_ini = update_inicio(html, key, inicio)
         changed = changed_card or changed_modal or changed_fin or changed_prev or changed_ini
 
