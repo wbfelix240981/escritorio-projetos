@@ -91,15 +91,13 @@ def main():
 
     # ---- hero
     if risco:
-        nomes = " e ".join(f"{s['n']} em {br(s['p'])}" for s in fora_prazo)
-        h2 = (f"{total} servidores na Cloud 2.0: {len(no_prazo)} saem até {fmt(max_ok)}, {len(fora_prazo)} só depois da meta "
-              f"({nomes}) e {nM} permanecem para a Magalu. <span>A meta de {prazo.strftime('%d/%m')} não se mantém.</span>")
+        h2 = f"{total} servidores na Cloud 2.0: {len(no_prazo)} saem até {fmt(max_ok)}, {len(fora_prazo)} saem depois e {nM} permanecem para a Magalu."
         status_txt, cor = f"Meta de {prazo.strftime('%d/%m')} em risco", "220,38,38"
         meses = round((ultima - prazo).days / 30.4)
         delta = f"{meses} meses após a meta de {prazo.strftime('%d/%m')} · última saída: {R[-1]['n']}" if meses >= 1 else f"{(ultima-prazo).days} dias após a meta · última saída: {R[-1]['n']}"
         delta_cor = "#f87171"
     else:
-        h2 = f"{total} servidores na Cloud 2.0: {nR} saem até {fmt(ultima)} e {nM} permanecem para a Magalu. <span>A meta de {prazo.strftime('%d/%m')} se mantém.</span>"
+        h2 = f"{total} servidores na Cloud 2.0: {nR} saem até {fmt(ultima)} e {nM} permanecem para a Magalu."
         status_txt, cor = "No prazo", "22,163,74"
         delta = f"Antes da meta de {prazo.strftime('%d/%m')} · última saída: {R[-1]['n']}"
         delta_cor = "#4ade80"
@@ -122,7 +120,7 @@ def main():
     for lbl, sub, op, tv, ret, goal in cols:
         hr, hm = round(100 * ret / total, 1), round(100 * nM / total, 1)
         plot += (f'        <div class="col2{" goal" if goal else ""}" data-open="{op}">\n          <div class="stk">\n'
-                 f'            <div class="tv">{tv}</div>\n            <div class="sr" style="height:{hr}%">{f"<span>{ret}</span>" if ret and hr > 6 else ""}</div>\n'
+                 f'            <div class="tv">{tv}</div>\n            <div class="sr" style="height:{hr}%">{f"<span>{ret}</span>" if ret and hr > 9 else ""}</div>\n'
                  f'            <div class="sm" style="height:{hm}%"><span>{nM}</span></div>\n          </div>\n'
                  f'          <div class="bl2">{lbl}<small>{sub}</small></div>\n        </div>\n')
     ncols = len(cols)

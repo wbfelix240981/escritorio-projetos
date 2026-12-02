@@ -178,10 +178,10 @@ def main():
 
     # ---- textos
     cor_dot, status_txt = ("#dc2626", "Prazo da meta vencido") if atrasada else ("#16a34a", "No prazo")
-    frase = f"{len(concl)} de {tot} itens das Fases 4 e 5 estão concluídos (cada node conta uma vez)."
+    frase = f"{len(concl)} de {tot} itens das Fases 4 e 5 concluídos."
     frase2 = ""
     if sem_data:
-        frase2 = f"{len(sem_data)} itens ainda não têm data."
+        frase2 = f"{len(sem_data)} sem data."
     if ultima:
         meses = round((ultima - prazo_meta).days / 30.4) if prazo_meta else 0
         delta = f"{meses} meses após o prazo da meta ({br(prazo_meta)})" if meses > 0 else f"Prazo da meta: {br(prazo_meta)}"
@@ -225,7 +225,7 @@ def main():
     <div class="card lead">
       <div>
         <div class="eyebrow">Resumo</div>
-        <h2>{frase} <span>{frase2} A meta ({escape(meta['short'])}) está {prog_meta}% concluída no Painel de Metas.</span></h2>
+        <h2>{frase} <span>{frase2} Meta em {prog_meta}%.</span></h2>
       </div>
       <div class="objective" data-open="todos">Objetivo: <b>Ceph Replica no ambiente novo e descomissionamento do legado</b></div>
     </div>
