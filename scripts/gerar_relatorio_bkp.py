@@ -103,6 +103,9 @@ def main():
             p = max(ds) if ds else None
         acts.append({"fase": chave[0], "n": chave[1], "id": et[0]["id"], "st": st, "raw": raw, "p": p, "et": et,
                      "h": [d for e in et for d in e["h"]]})
+    # Só entram no relatório (contagens, gráfico, tabela) os nodes; as demais atividades ficam de fora
+    fora = [a["n"] for a in acts if not a["n"].startswith("Node ")]
+    acts = [a for a in acts if a["n"].startswith("Node ")]
     tot = len(acts)
     concl = [a for a in acts if a["raw"] == "shipped"]
     andam = [a for a in acts if a["raw"] in ("in progress", "in planning", "in test", "in review")]
@@ -145,7 +148,7 @@ def main():
             op, inner, cls = "semdata", f'<div class="sm" style="height:{h}%;background:var(--s2);border-radius:8px 8px 0 0"><span style="color:#fff">{n}</span></div>', "col2"
         else:
             op, inner, cls = "d" + key, f'<div class="sr" style="height:{h}%"><span>{n}</span></div>', "col2"
-        sub = {"ok": "feitas", "nd": "sem prazo", "d": ("1 atividade" if n == 1 else f"{n} atividades")}[kind]
+        sub = {"ok": "feitas", "nd": "sem prazo", "d": ("1 node" if n == 1 else f"{n} nodes")}[kind]
         plot += f'<div class="{cls}" data-open="{op}"><div class="stk"><div class="tv">{n}</div>{inner}</div><div class="bl2">{lbl}<small>{sub}</small></div></div>\n'
     ncols = len(cols)
 
@@ -165,7 +168,7 @@ def main():
 
     # ---- fases
     fases_html = ""
-    for f in fases:
+    for f in [x for x in fases if any(a["fase"] == x["n"] for a in acts)]:
         its = [a for a in acts if a["fase"] == f["n"]]
         f["tot"], f["ok"] = len(its), sum(1 for a in its if a["raw"] == "shipped")
         f["pct"] = round(100 * f["ok"] / f["tot"]) if f["tot"] else 0
@@ -173,12 +176,12 @@ def main():
         prazo = f"Prazo {br(f['due'])}" if f["due"] else "Sem prazo definido"
         tag = ' <span class="st v">Prazo vencido</span>' if venc else (' <span class="st">Sem prazo</span>' if not f["due"] else "")
         fases_html += (f'<div class="card sec" data-open="f{f["n"]}"><div class="sh"><div><h3>Fase {f["n"]} · {escape(f["nome"])}</h3>'
-                       f'<p>{prazo} · {f["ok"]} de {f["tot"]} itens concluídos{tag}</p></div><span class="tag">{f["pct"]}%</span></div>'
+                       f'<p>{prazo} · {f["ok"]} de {f["tot"]} nodes concluídos{tag}</p></div><span class="tag">{f["pct"]}%</span></div>'
                        f'<div style="height:10px;border-radius:999px;background:var(--bg);overflow:hidden"><div style="height:100%;width:{max(f["pct"],1)}%;background:{"#16a34a" if f["pct"]==100 else "var(--navy)"};border-radius:999px"></div></div></div>\n')
 
     # ---- textos
     cor_dot, status_txt = ("#dc2626", "Prazo da meta vencido") if atrasada else ("#16a34a", "No prazo")
-    frase = f"{len(concl)} de {tot} itens das Fases 4 e 5 concluídos."
+    frase = f"{len(concl)} de {tot} nodes concluídos."
     frase2 = ""
     if sem_data:
         frase2 = f"{len(sem_data)} sem data."
@@ -195,7 +198,7 @@ def main():
     css = BASE_CSS.read_text(encoding="utf-8")
     extra_css = f".plot{{grid-template-columns:repeat({ncols},1fr)!important}}.hero .forecast .date{{font-size:48px}}"
 
-    sched_tag = f"{tot} itens"
+    sched_tag = f"{tot} nodes"
     quando = agora.strftime("%d/%m/%Y, %Hh")
     consultado = agora.strftime("%d/%m/%Y às %Hh%M")
 
@@ -241,7 +244,7 @@ def main():
   </section>
 
   <section class="kpis k5">
-    <div class="card kpi" data-open="todos"><div class="l"><i style="background:var(--ink)"></i>Total de itens</div><div class="v">{tot}</div><div class="n">Fases 4 e 5</div></div>
+    <div class="card kpi" data-open="todos"><div class="l"><i style="background:var(--ink)"></i>Total de nodes</div><div class="v">{tot}</div><div class="n">Node 01 a 09</div></div>
     <div class="card kpi" data-open="concl"><div class="l"><i style="background:#16a34a"></i>Concluídas</div><div class="v">{len(concl)}</div><div class="n">{round(100*len(concl)/tot)}% do total</div></div>
     <div class="card kpi" data-open="andamento"><div class="l"><i style="background:var(--acc)"></i>Em andamento / planejamento</div><div class="v">{len(andam)}</div><div class="n">{', '.join(a['n'] for a in andam)[:60]}</div></div>
     <div class="card kpi" data-open="naoiniciado"><div class="l"><i style="background:var(--navy)"></i>Não iniciadas</div><div class="v">{len(nini)}</div><div class="n">Backlog</div></div>
@@ -254,20 +257,20 @@ def main():
 
   <section class="row">
     <div class="card sec">
-      <div class="sh"><div><h3>Itens abertos por data final</h3><p>Data replanejada atual no Painel de Metas · clique na barra para ver quais</p></div><span class="tag">{hoje.strftime('%d/%m')} – {br(ultima)}</span></div>
+      <div class="sh"><div><h3>Nodes abertos por data final</h3><p>Data replanejada atual no Painel de Metas · clique na barra para ver quais</p></div><span class="tag">{hoje.strftime('%d/%m')} – {br(ultima)}</span></div>
       <div class="plot">
 {plot}      </div>
     </div>
 
     <div class="card sec">
-      <div class="sh"><div><h3>Itens por status</h3><p>{tot} itens nas Fases 4 e 5</p></div></div>
+      <div class="sh"><div><h3>Nodes por status</h3><p>{tot} nodes</p></div></div>
       <div class="donutwrap">
         <div class="donut" data-open="todos">
           <svg viewBox="0 0 150 150" width="150" height="150" role="img" aria-label="{tot} atividades por status">
             <g transform="rotate(-90 75 75)" fill="none" stroke-width="16">
 {circles}            </g>
           </svg>
-          <div class="c"><b>{tot}</b><span>itens</span></div>
+          <div class="c"><b>{tot}</b><span>nodes</span></div>
         </div>
         <div class="dleg">
 {legend}        </div>
@@ -277,11 +280,11 @@ def main():
   </section>
 
   <section class="card sec" style="margin-bottom:20px">
-    <div class="sh"><div><h3>Cronograma por item</h3><p>Data vigente e histórico de replanejamentos no Painel de Metas · clique em uma linha para detalhes</p></div><span class="tag">{sched_tag}</span></div>
+    <div class="sh"><div><h3>Cronograma por node</h3><p>Data vigente e histórico de replanejamentos no Painel de Metas · clique em uma linha para detalhes</p></div><span class="tag">{sched_tag}</span></div>
     <div class="tw"><table class="sched" id="sched"></table></div>
   </section>
 
-  <footer><span>Fonte: Painel de Metas 2026 · meta 06 (consultado em {consultado}) e ClickUp (meta Migração Ceph)</span><span>Cada node aparece uma única vez, com suas etapas (retirada no ambiente antigo e adição no ambiente novo); a data final é a da última etapa pendente</span></footer>
+  <footer><span>Fonte: Painel de Metas 2026 · meta 06 (consultado em {consultado}) e ClickUp (meta Migração Ceph)</span><span>Cada node aparece uma única vez, com suas etapas (retirada no ambiente antigo e adição no ambiente novo); a data final é a da última etapa pendente. Fora da contagem: {escape(', '.join(fora)) if fora else 'nenhuma outra atividade'}</span></footer>
 </div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true" role="dialog">
@@ -294,7 +297,7 @@ const A={json.dumps(js_acts, ensure_ascii=False)};
 const br=d=>d?d.split('-').reverse().join('/'):'A definir';
 const abertas=()=>A.filter(a=>a.raw!=='shipped');
 const G={{
- todos:{{k:'Total',t:'{tot} atividades nas Fases 4 e 5',p:'{len(concl)} concluídas, {len(andam)} em andamento ou planejamento, {len(nini)} não iniciadas{(", "+str(len(bloq))+" bloqueadas") if bloq else ""}.',f:()=>A}},
+ todos:{{k:'Total',t:'{tot} nodes',p:'{len(concl)} concluídas, {len(andam)} em andamento ou planejamento, {len(nini)} não iniciadas{(", "+str(len(bloq))+" bloqueadas") if bloq else ""}.',f:()=>A}},
  abertas:{{k:'Atividades abertas',t:'{len(abertas)} atividades abertas',p:'Última data replanejada: {br(ultima)}.',f:()=>abertas()}},
  concl:{{k:'Concluídas',t:'{len(concl)} atividades concluídas',p:'Entregues no Painel de Metas.',f:()=>A.filter(a=>a.raw==='shipped')}},
  andamento:{{k:'Em andamento / planejamento',t:'{len(andam)} atividades iniciadas',p:'Em execução ou em planejamento.',f:()=>A.filter(a=>['in progress','in planning','in test','in review'].includes(a.raw))}},
@@ -310,7 +313,7 @@ function stc(s){{return s.raw==='shipped'?'st ok':(s.raw==='blocked'?'st v':(s.r
 function etapas(s){{ return (s.et||[]).map(e=>'<small><a href="'+CU+e.id+'" target="_blank" rel="noopener" style="font-weight:500">'+esc(e.rot)+'</a> · '+e.st+' · '+(e.raw==='shipped'&&!e.p?'—':br(e.p))+(e.h.length?' · replanejada '+e.h.length+'×: '+e.h.join(' → ')+' → '+br(e.p):'')+'</small>').join(''); }}
 function tabela(list){{
   const rows=list.map(s=>'<tr><td><a href="'+CU+s.id+'" target="_blank" rel="noopener">'+esc(s.n)+'</a><small>Fase '+s.fase+'</small>'+etapas(s)+'</td><td><span class="'+stc(s)+'">'+s.st+'</span></td><td><span class="st">'+br(s.p)+'</span></td></tr>').join('');
-  return '<table class="srvl"><thead><tr><th>Item</th><th>Status</th><th>Data final</th></tr></thead><tbody>'+rows+'</tbody></table><p style="font-size:12px;color:var(--mut);margin-top:14px">Clique no nome da etapa para abrir o card no ClickUp.</p>';
+  return '<table class="srvl"><thead><tr><th>Node</th><th>Status</th><th>Data final</th></tr></thead><tbody>'+rows+'</tbody></table><p style="font-size:12px;color:var(--mut);margin-top:14px">Clique no nome da etapa para abrir o card no ClickUp.</p>';
 }}
 function abrir(k){{
   let g=G[k];
@@ -323,7 +326,7 @@ function abrir(k){{
 }}
 function fechar(){{ $('drawer').classList.remove('on'); $('scrim').classList.remove('on'); $('drawer').setAttribute('aria-hidden','true'); }}
 (function(){{
-  let html='<thead><tr><th>Fase</th><th>Item</th><th>Status</th><th>Data final</th><th>Etapas e replanejamentos</th></tr></thead><tbody>';
+  let html='<thead><tr><th>Fase</th><th>Node</th><th>Status</th><th>Data final</th><th>Etapas e replanejamentos</th></tr></thead><tbody>';
   A.forEach(s=>{{
     html+='<tr data-open="srv:'+esc(s.n)+'"><td>Fase '+s.fase+'</td><td><b>'+esc(s.n)+'</b></td><td><span class="'+stc(s)+'">'+s.st+'</span></td><td class="dt">'+(s.raw==='shipped'&&!s.p?'—':br(s.p))+'</td><td class="hs2" style="white-space:normal;min-width:300px">'+((s.et&&s.et.length)?s.et.map(e=>esc(e.rot)+': '+e.st+' · '+(e.raw==='shipped'&&!e.p?'—':br(e.p))+(e.h.length?' <span class="rp">'+e.h.length+'×</span>':'')).join('<br>'):'—')+'</td></tr>';
   }});
