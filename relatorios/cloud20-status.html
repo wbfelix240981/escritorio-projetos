@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Desmobilização da Cloud 2.0 — Status executivo (01/12/2026)</title>
+<title>Desmobilização da Cloud 2.0 — Status executivo (02/12/2026)</title>
 <style>
 :root{
   --bg:#f5f6f8;--card:#ffffff;--ink:#0b1220;--sub:#5b6474;--mut:#98a1b0;--line:#e7e9ee;
@@ -216,7 +216,7 @@ circle[data-open]:hover{stroke-width:20}
 .kpis.k5{grid-template-columns:repeat(5,1fr)}
 @media(max-width:980px){.kpis.k5{grid-template-columns:repeat(2,1fr)}}
 @media print{body{background:#fff}.card{box-shadow:none}.wrap{padding:0}}
-</style>
+.plot{grid-template-columns:repeat(7,1fr)!important}</style>
 </head>
 <body>
 <div class="wrap">
@@ -229,7 +229,7 @@ circle[data-open]:hover{stroke-width:20}
     <div class="chips">
       <span class="chip"><span class="dot" style="background:#dc2626;box-shadow:0 0 0 4px rgba(220,38,38,.15)"></span>Status <b>Meta de 31/12 em risco</b></span>
       <span class="chip hint">Clique nos dados para ver os servidores</span>
-      <span class="chip">Atualizado em <b>01/12/2026, 16h</b></span>
+      <span class="chip">Atualizado em <b>02/12/2026, 11h</b></span>
     </div>
   </div>
 
@@ -237,7 +237,7 @@ circle[data-open]:hover{stroke-width:20}
     <div class="card lead">
       <div>
         <div class="eyebrow">Resumo</div>
-        <h2>14 servidores na Cloud 2.0: 10 saem até 18/12, 1 só em 31/07/2027 e 3 permanecem para a Magalu. <span>A meta de 31/12 não se mantém por causa do srv-nvme-16.</span></h2>
+        <h2>14 servidores na Cloud 2.0: 9 saem até 25/12, 2 só depois da meta (srv-hdd-02 em 01/01/2027 e srv-nvme-16 em 31/07/2027) e 3 permanecem para a Magalu. <span>A meta de 31/12 não se mantém.</span></h2>
       </div>
       <div class="objective" data-open="magalu" style="flex-wrap:wrap">Objetivo: <b>Cloud 2.0 apenas com os 3 servidores da Magalu</b><span style="flex-basis:100%;font-size:12.5px;color:#15803d;font-weight:600">✓ Permanecem para atender a Magalu: br-sp-02-node06, srv-nvme-15 e srv-hdd-01</span></div>
     </div>
@@ -246,23 +246,23 @@ circle[data-open]:hover{stroke-width:20}
       <div class="date">31 jul<small>2027</small></div>
       <span class="delta"><i style="background:#f87171"></i>7 meses após a meta de 31/12 · última saída: srv-nvme-16</span>
       <div class="mini">
-        <div class="track"><div class="done" style="width:7%"></div><div class="done" style="left:7%;width:93%;background:rgba(255,255,255,.45);border-radius:0 6px 6px 0"></div><div class="pin" style="left:7%"></div></div>
-        <div class="lbls"><span style="position:absolute;left:0">Hoje 01/12</span><span style="position:absolute;right:0"><b>Previsão</b> 31/07/2027</span></div>
+        <div class="track"><div class="done" style="width:9.5%"></div><div class="done" style="left:9.5%;width:90.5%;background:rgba(255,255,255,.45);border-radius:0 6px 6px 0"></div><div class="pin" style="left:9.5%"></div></div>
+        <div class="lbls"><span style="position:absolute;left:0">Hoje 02/12</span><span style="position:absolute;right:0"><b>Previsão</b> 31/07/2027</span></div>
       </div>
     </div>
   </section>
 
   <section class="kpis k5">
     <div class="card kpi" data-open="todos"><div class="l"><i style="background:var(--ink)"></i>Total de servidores</div><div class="v">14</div><div class="n">Na Cloud 2.0 hoje</div></div>
-    <div class="card kpi" data-open="andamento"><div class="l"><i style="background:var(--acc)"></i>Em andamento</div><div class="v">2</div><div class="n">Saem em 07/12 e 18/12</div></div>
-    <div class="card kpi" data-open="naoiniciado"><div class="l"><i style="background:var(--navy)"></i>Não iniciados</div><div class="v">6</div><div class="n">Saem entre 04/12 e 18/12</div></div>
+    <div class="card kpi" data-open="andamento"><div class="l"><i style="background:var(--acc)"></i>Em andamento</div><div class="v">4</div><div class="n">Saem em 07/12 e 18/12</div></div>
+    <div class="card kpi" data-open="naoiniciado"><div class="l"><i style="background:var(--navy)"></i>Não iniciados</div><div class="v">4</div><div class="n">Saem em 04/12, 25/12 e 01/01/27</div></div>
     <div class="card kpi" data-open="bloqueados"><div class="l"><i style="background:var(--s2)"></i>Bloqueados</div><div class="v">3</div><div class="n">Saem em 04/12, 18/12 e 31/07/27</div></div>
     <div class="card kpi" data-open="magalu"><div class="l"><i style="background:var(--s3)"></i>Atendimento Magalu</div><div class="v">3</div><div class="n">Permanecem na 2.0</div></div>
   </section>
 
   <section class="row">
     <div class="card sec">
-      <div class="sh"><div><h3>Servidores na Cloud 2.0 por data de saída</h3><p>Dos 14 de hoje até os 3 que ficam para a Magalu · clique na barra para ver quem sai</p></div><span class="tag">01/12 – 31/07/27</span></div>
+      <div class="sh"><div><h3>Servidores na Cloud 2.0 por data de saída</h3><p>Dos 14 de hoje até os 3 que ficam para a Magalu · clique na barra para ver quem sai</p></div><span class="tag">02/12 – 31/07/27</span></div>
       <div class="plot">
         <div class="goalline" style="bottom:21.4%"></div>
         <div class="col2" data-open="todos">
@@ -271,41 +271,49 @@ circle[data-open]:hover{stroke-width:20}
             <div class="sr" style="height:78.6%"><span>11</span></div>
             <div class="sm" style="height:21.4%"><span>3</span></div>
           </div>
-          <div class="bl2">Hoje<small>01/12</small></div>
+          <div class="bl2">Hoje<small>02/12</small></div>
         </div>
-        <div class="col2" data-open="d0412">
+        <div class="col2" data-open="d2026-12-04">
+          <div class="stk">
+            <div class="tv">11</div>
+            <div class="sr" style="height:57.1%"><span>8</span></div>
+            <div class="sm" style="height:21.4%"><span>3</span></div>
+          </div>
+          <div class="bl2">04/12<small>saem 3</small></div>
+        </div>
+        <div class="col2" data-open="d2026-12-07">
           <div class="stk">
             <div class="tv">10</div>
             <div class="sr" style="height:50.0%"><span>7</span></div>
             <div class="sm" style="height:21.4%"><span>3</span></div>
           </div>
-          <div class="bl2">04/12<small>saem 4</small></div>
-        </div>
-        <div class="col2" data-open="d0712">
-          <div class="stk">
-            <div class="tv">9</div>
-            <div class="sr" style="height:42.9%"><span>6</span></div>
-            <div class="sm" style="height:21.4%"><span>3</span></div>
-          </div>
           <div class="bl2">07/12<small>sai 1</small></div>
         </div>
-        <div class="col2" data-open="d1112">
+        <div class="col2" data-open="d2026-12-18">
           <div class="stk">
-            <div class="tv">8</div>
-            <div class="sr" style="height:35.7%"><span>5</span></div>
-            <div class="sm" style="height:21.4%"><span>3</span></div>
-          </div>
-          <div class="bl2">11/12<small>sai 1</small></div>
-        </div>
-        <div class="col2" data-open="d1812">
-          <div class="stk">
-            <div class="tv">4</div>
-            <div class="sr" style="height:7.1%"></div>
+            <div class="tv">6</div>
+            <div class="sr" style="height:21.4%"><span>3</span></div>
             <div class="sm" style="height:21.4%"><span>3</span></div>
           </div>
           <div class="bl2">18/12<small>saem 4</small></div>
         </div>
-        <div class="col2 goal" data-open="d3107">
+        <div class="col2" data-open="d2026-12-25">
+          <div class="stk">
+            <div class="tv">5</div>
+            <div class="sr" style="height:14.3%"><span>2</span></div>
+            <div class="sm" style="height:21.4%"><span>3</span></div>
+          </div>
+          <div class="bl2">25/12<small>sai 1</small></div>
+        </div>
+        <div class="col2" data-open="d2027-01-01">
+          <div class="stk">
+            <div class="tv">4</div>
+            <div class="sr" style="height:7.1%"><span>1</span></div>
+            <div class="sm" style="height:21.4%"><span>3</span></div>
+          </div>
+          <div class="bl2">01/01/27<small>sai 1</small></div>
+        </div>
+        <div class="col2 goal" data-open="d2027-07-31">
           <div class="stk">
             <div class="tv">3</div>
             <div class="sr" style="height:0.0%"></div>
@@ -321,10 +329,10 @@ circle[data-open]:hover{stroke-width:20}
       <div class="sh"><div><h3>Servidores na Cloud 2.0</h3><p>14 hoje, por status no Painel de Metas</p></div></div>
       <div class="donutwrap">
         <div class="donut" data-open="todos">
-          <svg viewBox="0 0 150 150" width="150" height="150" role="img" aria-label="14 servidores: 2 em andamento, 6 não iniciados, 3 bloqueados, 3 atendimento Magalu">
+          <svg viewBox="0 0 150 150" width="150" height="150" role="img" aria-label="14 servidores: 4 em andamento, 4 não iniciados, 3 bloqueados, 3 atendimento magalu">
             <g transform="rotate(-90 75 75)" fill="none" stroke-width="16">
-              <circle cx="75" cy="75" r="56" data-open="andamento" stroke="var(--acc)" stroke-dasharray="48.3 303.6" stroke-dashoffset="0"/>
-              <circle cx="75" cy="75" r="56" data-open="naoiniciado" stroke="var(--navy)" stroke-dasharray="148.8 203.1" stroke-dashoffset="-50.3"/>
+              <circle cx="75" cy="75" r="56" data-open="andamento" stroke="var(--acc)" stroke-dasharray="98.5 253.3" stroke-dashoffset="-0.0"/>
+              <circle cx="75" cy="75" r="56" data-open="naoiniciado" stroke="var(--navy)" stroke-dasharray="98.5 253.3" stroke-dashoffset="-100.5"/>
               <circle cx="75" cy="75" r="56" data-open="bloqueados" stroke="var(--s2)" stroke-dasharray="73.4 278.5" stroke-dashoffset="-201.1"/>
               <circle cx="75" cy="75" r="56" data-open="magalu" stroke="var(--s3)" stroke-dasharray="73.4 278.5" stroke-dashoffset="-276.5"/>
             </g>
@@ -332,13 +340,13 @@ circle[data-open]:hover{stroke-width:20}
           <div class="c"><b>14</b><span>servidores</span></div>
         </div>
         <div class="dleg">
-          <div class="dl" data-open="andamento"><i style="background:var(--acc)"></i><div><b>Em andamento</b><small>Migração iniciada</small></div><em>2</em></div>
-          <div class="dl" data-open="naoiniciado"><i style="background:var(--navy)"></i><div><b>Não iniciados</b><small>Com data até 18/12</small></div><em>6</em></div>
-          <div class="dl" data-open="bloqueados"><i style="background:var(--s2)"></i><div><b>Bloqueados</b><small>Com data até 31/07/2027</small></div><em>3</em></div>
+          <div class="dl" data-open="andamento"><i style="background:var(--acc)"></i><div><b>Em andamento</b><small>Migração iniciada</small></div><em>4</em></div>
+          <div class="dl" data-open="naoiniciado"><i style="background:var(--navy)"></i><div><b>Não iniciados</b><small>Com data até 01/01/27</small></div><em>4</em></div>
+          <div class="dl" data-open="bloqueados"><i style="background:var(--s2)"></i><div><b>Bloqueados</b><small>Com data até 31/07/27</small></div><em>3</em></div>
           <div class="dl" data-open="magalu"><i style="background:var(--s3)"></i><div><b>Atendimento Magalu</b><small>Permanecem na 2.0</small></div><em>3</em></div>
         </div>
       </div>
-      <div class="callout" data-open="aretirar">Os 11 servidores a retirar já foram replanejados ao menos uma vez; 3 deles, duas vezes.</div>
+      <div class="callout" data-open="aretirar">Os 11 servidores a retirar: 11 já foram replanejados ao menos uma vez; 6 deles, duas vezes ou mais.</div>
     </div>
   </section>
 
@@ -347,9 +355,7 @@ circle[data-open]:hover{stroke-width:20}
     <div class="tw"><table class="sched" id="sched"></table></div>
   </section>
 
-  
-
-  <footer><span>Fontes: Painel de Metas 2026 · meta 07 (datas replanejadas, consultado em 01/12/2026 às 16h14) e ClickUp (meta Desmobilização Física 2.0)</span><span>Previsão = última data replanejada entre os 11 servidores a retirar</span></footer>
+  <footer><span>Fontes: Painel de Metas 2026 · meta 07 (datas replanejadas, consultado em 02/12/2026 às 11h09) e ClickUp (meta Desmobilização Física 2.0)</span><span>Previsão = última data replanejada entre os 11 servidores a retirar</span></footer>
 </div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true" role="dialog">
@@ -358,37 +364,38 @@ circle[data-open]:hover{stroke-width:20}
 </aside>
 <script>
 const CU='https://app.clickup.com/t/';
-// Datas replanejadas: Painel de Metas 2026, meta 07 (01/12/2026 16:14; srv-nvme-16 em 31/07/2027, a pedido)
+// Datas replanejadas: Painel de Metas 2026, meta 07 (02/12/2026 às 11h09); srv-nvme-16 em 31/07/2027, a pedido
 const S=[
- {n:'srv-win-08',f:'Compute',st:'Bloqueada',p:'2026-12-04',h:['30/10/2026'],id:'86agc8v3a'},
- {n:'srv-nvme-13',f:'Storage',st:'Não iniciado',p:'2026-12-04',h:['20/11/2026'],id:'86aknxqvz'},
- {n:'srv-nvme-14',f:'Storage',st:'Não iniciado',p:'2026-12-04',h:['20/11/2026'],id:'86aknxqx6'},
- {n:'srv-hdd-04',f:'Storage',st:'Não iniciado',p:'2026-12-04',h:['20/11/2026'],id:'86aknxxb6'},
- {n:'srv-hdd-05',f:'Storage',st:'Em andamento',p:'2026-12-07',h:['30/10/2026','20/11/2026'],id:'86aknxxc6',obs:'Replanejado por atraso do srv-hdd-06.'},
- {n:'srv-hdd-03',f:'Storage',st:'Não iniciado',p:'2026-12-11',h:['04/12/2026'],id:'86aknxxar'},
- {n:'br-sp-02-node01',f:'Compute',st:'Em andamento',p:'2026-12-18',h:['30/10/2026'],id:'86agc8787',obs:'Saiu de impedimento em 26/11; não fica para a Magalu.'},
- {n:'br-sp-02-node18',f:'Compute',st:'Bloqueada',p:'2026-12-18',h:['30/10/2026','20/11/2026'],id:'86agc8845'},
- {n:'srv-nvme-12',f:'Storage',st:'Não iniciado',p:'2026-12-18',h:['06/11/2026','20/11/2026'],id:'86aknxqut'},
- {n:'srv-hdd-02',f:'Storage',st:'Não iniciado',p:'2026-12-18',h:['11/12/2026'],id:'86aknxxa8'},
- {n:'srv-nvme-16',f:'Storage',st:'Bloqueada',p:'2027-07-31',h:['20/11/2026'],id:'86aknxqzy',obs:'Saiu do Atendimento Magalu; data considerada: último dia de julho de 2027 (definida em 01/12/2026).'},
- {n:'br-sp-02-node06',f:'Compute',st:'Atendimento Magalu',p:null,h:[],id:'86agc87hj',m:1,obs:'Atendimento Magalu: node de compute que permanece na 2.0.'},
- {n:'srv-nvme-15',f:'Storage',st:'Atendimento Magalu',p:null,h:[],id:'86aknxqyc',m:1,obs:'Atendimento Magalu: storage NVMe que permanece na 2.0.'},
- {n:'srv-hdd-01',f:'Storage',st:'Atendimento Magalu',p:null,h:[],id:'86aknxx9t',m:1,obs:'Atendimento Magalu: storage HDD que permanece na 2.0.'}
+ {"n": "srv-nvme-13", "f": "Storage", "st": "Não iniciado", "p": "2026-12-04", "h": ["20/11/2026"], "id": "86aknxqvz"},
+ {"n": "srv-nvme-14", "f": "Storage", "st": "Não iniciado", "p": "2026-12-04", "h": ["20/11/2026"], "id": "86aknxqx6"},
+ {"n": "srv-win-08", "f": "Compute", "st": "Bloqueada", "p": "2026-12-04", "h": ["30/10/2026"], "id": "86agc8v3a"},
+ {"n": "srv-hdd-05", "f": "Storage", "st": "Em andamento", "p": "2026-12-07", "h": ["30/10/2026", "20/11/2026"], "id": "86aknxxc6", "obs": "Replanejado por atraso do srv-hdd-06."},
+ {"n": "br-sp-02-node01", "f": "Compute", "st": "Em andamento", "p": "2026-12-18", "h": ["30/10/2026"], "id": "86agc8787", "obs": "Saiu de impedimento em 26/11; não fica para a Magalu."},
+ {"n": "br-sp-02-node18", "f": "Compute", "st": "Em andamento", "p": "2026-12-18", "h": ["30/10/2026", "20/11/2026"], "id": "86agc8845"},
+ {"n": "srv-hdd-04", "f": "Storage", "st": "Em andamento", "p": "2026-12-18", "h": ["20/11/2026", "04/12/2026"], "id": "86aknxxb6"},
+ {"n": "srv-nvme-12", "f": "Storage", "st": "Bloqueada", "p": "2026-12-18", "h": ["06/11/2026", "20/11/2026"], "id": "86aknxqut"},
+ {"n": "srv-hdd-03", "f": "Storage", "st": "Não iniciado", "p": "2026-12-25", "h": ["04/12/2026", "11/12/2026"], "id": "86aknxxar"},
+ {"n": "srv-hdd-02", "f": "Storage", "st": "Não iniciado", "p": "2027-01-01", "h": ["11/12/2026", "18/12/2026"], "id": "86aknxxa8"},
+ {"n": "srv-nvme-16", "f": "Storage", "st": "Bloqueada", "p": "2027-07-31", "h": ["20/11/2026"], "id": "86aknxqzy", "obs": "Saiu do Atendimento Magalu; data considerada: último dia de julho de 2027 (definida em 01/12/2026)."},
+ {"n": "br-sp-02-node06", "f": "Compute", "st": "Atendimento Magalu", "p": null, "h": ["30/09/2026"], "id": "86agc87hj", "m": 1},
+ {"n": "srv-nvme-15", "f": "Storage", "st": "Atendimento Magalu", "p": null, "h": ["20/11/2026"], "id": "86aknxqyc", "m": 1},
+ {"n": "srv-hdd-01", "f": "Storage", "st": "Atendimento Magalu", "p": null, "h": ["18/12/2026", "31/12/2026"], "id": "86aknxx9t", "m": 1}
 ];
 const br=d=>d?d.split('-').reverse().join('/'):'—';
 const R=S.filter(s=>!s.m);
 const G={
- todos:{k:'Total',t:'14 servidores na Cloud 2.0',p:'2 em andamento, 6 não iniciados, 3 bloqueados e 3 de atendimento Magalu. 10 saem até 18/12 e 1 em 31/07/2027.',f:()=>S},
- aretirar:{k:'Servidores a retirar',t:'11 servidores a retirar',p:'Todos com data replanejada: 10 até 18/12/2026 e o srv-nvme-16 em 31/07/2027.',f:()=>R},
- naoiniciado:{k:'Não iniciados',t:'6 servidores não iniciados',p:'Com data replanejada entre 04/12 e 18/12.',f:()=>R.filter(s=>s.st==='Não iniciado')},
- andamento:{k:'Em andamento',t:'2 servidores em migração',p:'Migração já iniciada.',f:()=>R.filter(s=>s.st==='Em andamento')},
- bloqueados:{k:'Bloqueados',t:'3 servidores com status bloqueado',p:'Status no Painel de Metas, todos com data replanejada (04/12, 18/12 e 31/07/2027).',f:()=>R.filter(s=>s.st==='Bloqueada')},
- magalu:{k:'Permanecem na Cloud 2.0',t:'3 servidores para atender a Magalu',p:'Marcados como "Atendimento Magalu" no Painel de Metas: 1 node de compute (br-sp-02-node06) e 2 storage (srv-nvme-15 e srv-hdd-01). Não entram na contagem do projeto.',f:()=>S.filter(s=>s.m)},
- d0412:{k:'Lote de 04/12',t:'4 servidores saem em 04/12',p:'Restarão 7 servidores a retirar.',f:()=>R.filter(s=>s.p==='2026-12-04')},
- d0712:{k:'Lote de 07/12',t:'1 servidor sai em 07/12',p:'Restarão 6 servidores a retirar.',f:()=>R.filter(s=>s.p==='2026-12-07')},
- d1112:{k:'Lote de 11/12',t:'1 servidor sai em 11/12',p:'Restarão 5 servidores a retirar.',f:()=>R.filter(s=>s.p==='2026-12-11')},
- d1812:{k:'Lote de 18/12',t:'4 servidores saem em 18/12',p:'Restará 1 servidor a retirar (srv-nvme-16, em 31/07/2027).',f:()=>R.filter(s=>s.p==='2026-12-18')},
- d3107:{k:'Lote de 31/07/2027',t:'Último servidor sai em 31/07/2027',p:'Conclusão do projeto: 7 meses após a meta de 31/12/2026.',f:()=>R.filter(s=>s.p==='2027-07-31')}
+ "todos":{k:"Total",t:"14 servidores na Cloud 2.0",p:"4 em andamento, 4 não iniciados, 3 bloqueados e 3 de atendimento Magalu.",f:()=>S},
+ "aretirar":{k:"Servidores a retirar",t:"11 servidores a retirar",p:"Última data replanejada: 31/07/2027.",f:()=>R},
+ "naoiniciado":{k:"Não iniciados",t:"4 servidores não iniciados",p:"Saem em 04/12, 25/12 e 01/01/27.",f:()=>R.filter(s=>s.st==='Não iniciado')},
+ "andamento":{k:"Em andamento",t:"4 servidores em migração",p:"Migração já iniciada.",f:()=>R.filter(s=>s.st==='Em andamento')},
+ "bloqueados":{k:"Bloqueados",t:"3 servidores com status bloqueado",p:"Status no Painel de Metas. Saem em 04/12, 18/12 e 31/07/27.",f:()=>R.filter(s=>s.st==='Bloqueada')},
+ "magalu":{k:"Permanecem na Cloud 2.0",t:"3 servidores para atender a Magalu",p:"Marcados como \"Atendimento Magalu\" no Painel de Metas: br-sp-02-node06, srv-nvme-15 e srv-hdd-01. Não entram na contagem do projeto.",f:()=>S.filter(s=>s.m)},
+ "d2026-12-04":{k:"Lote de 04/12",t:"3 servidores saem em 04/12",p:"Restarão 8 servidores a retirar.",f:()=>R.filter(s=>s.p==='2026-12-04')},
+ "d2026-12-07":{k:"Lote de 07/12",t:"1 servidor sai em 07/12",p:"Restarão 7 servidores a retirar.",f:()=>R.filter(s=>s.p==='2026-12-07')},
+ "d2026-12-18":{k:"Lote de 18/12",t:"4 servidores saem em 18/12",p:"Restarão 3 servidores a retirar.",f:()=>R.filter(s=>s.p==='2026-12-18')},
+ "d2026-12-25":{k:"Lote de 25/12",t:"1 servidor sai em 25/12",p:"Restarão 2 servidores a retirar.",f:()=>R.filter(s=>s.p==='2026-12-25')},
+ "d2027-01-01":{k:"Lote de 01/01/27",t:"1 servidor sai em 01/01/27",p:"Restará 1 servidor a retirar.",f:()=>R.filter(s=>s.p==='2027-01-01')},
+ "d2027-07-31":{k:"Lote de 31/07/27",t:"Último servidor sai em 31/07/27",p:"Conclusão do projeto: 7 meses após a meta de 31/12/2026.",f:()=>R.filter(s=>s.p==='2027-07-31')}
 };
 const $=id=>document.getElementById(id);
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -407,12 +414,11 @@ function abrir(k){
   $('drawer').classList.add('on'); $('scrim').classList.add('on'); $('drawer').setAttribute('aria-hidden','false');
 }
 function fechar(){ $('drawer').classList.remove('on'); $('scrim').classList.remove('on'); $('drawer').setAttribute('aria-hidden','true'); }
-// Tabela de cronograma
 (function(){
   const t=$('sched');
   let html='<thead><tr><th>Saída</th><th>Servidor</th><th>Frente</th><th>Status</th><th>Histórico de datas</th></tr></thead><tbody>';
   R.forEach(s=>{
-    html+='<tr data-open="srv:'+esc(s.n)+'"><td class="dt">'+br(s.p)+'</td><td><b>'+esc(s.n)+'</b></td><td>'+s.f+'</td><td><span class="'+stc(s)+'">'+s.st+'</span></td><td class="hs2">'+s.h.map(esc).join(' → ')+' → '+br(s.p)+' <span class="rp">'+s.h.length+'×</span></td></tr>';
+    html+='<tr data-open="srv:'+esc(s.n)+'"><td class="dt">'+br(s.p)+'</td><td><b>'+esc(s.n)+'</b></td><td>'+s.f+'</td><td><span class="'+stc(s)+'">'+s.st+'</span></td><td class="hs2">'+(s.h.length?s.h.map(esc).join(' → ')+' → '+br(s.p)+' <span class="rp">'+s.h.length+'×</span>':'—')+'</td></tr>';
   });
   html+='</tbody>'; t.innerHTML=html;
 })();

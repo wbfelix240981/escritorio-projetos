@@ -5,7 +5,7 @@ Gera relatorios/bkp-fases-4-5.html: relatório executivo das Fases 4 e 5 da meta
 
 Fonte: automation/rafael.json do repositório público do Painel de Metas.
 Uso:  python3 scripts/gerar_relatorio_bkp.py [--local caminho/rafael.json]
-O visual (CSS) é reaproveitado de relatorios/cloud20-status.html.
+O visual (CSS) fica em scripts/templates/relatorio.css (compartilhado com gerar_relatorio_cloud20.py).
 """
 import json, re, sys, urllib.request
 from datetime import datetime, timezone, timedelta, date
@@ -15,7 +15,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 URL = "https://raw.githubusercontent.com/wbfelix240981/Binario_Cloud_Metas_de_Diretorias/main/automation/rafael.json"
 SAIDA = RAIZ / "relatorios" / "bkp-fases-4-5.html"
-BASE_CSS = RAIZ / "relatorios" / "cloud20-status.html"
+BASE_CSS = RAIZ / "scripts" / "templates" / "relatorio.css"
 META_NUM = 6
 FASES_FOCO = (4, 5)
 BRT = timezone(timedelta(hours=-3))
@@ -55,14 +55,17 @@ def main():
     prog_meta = round(100 * sum(prog_fase(f) for f in meta["fases"]) / len(meta["fases"]))
 
     acts, fases = [], []
-    for f in meta["fases"]:
-        n = int(re.match(r"FASE0*(\d+)", f["n"]).group(1))
+    for idx, f in enumerate(meta["fases"], start=1):
+        mf = re.match(r"FASE0*(\d+)", f["n"])
+        n = int(mf.group(1)) if mf else idx  # fase sem prefixo "FASEnn": vale a posição
         if n not in FASES_FOCO:
             continue
         fases.append({"n": n, "nome": f["n"].split(" - ", 1)[-1], "status": f["status"], "due": ms_to_date(f.get("due")),
                       "pct": round(100 * prog_fase(f)), "tot": len(f["ativ"]),
                       "ok": sum(a["status"] == "shipped" for a in f["ativ"])})
-        for a in f["ativ"]:
+        ativs = f["ativ"] or [{"n": f["n"].split(" - ", 1)[-1], "id": f["id"], "status": f["status"], "due": f.get("due"),
+                               "date_history": []}]  # fase sem atividades: a própria fase vira o item
+        for a in ativs:
             hist = [ms_to_date(x) for x in a.get("date_history", [])]
             vig = ms_to_date(a.get("nova_previsao")) or ms_to_date(a.get("due"))  # due vazio = sem data
             acts.append({"fase": n, "n": a["n"], "id": a["id"], "st": STATUS.get(a["status"], a["status"]), "raw": a["status"],
@@ -125,12 +128,13 @@ def main():
                                 "h": [d.strftime("%d/%m/%Y") for d in e["h"]], "id": e["id"]} for e in a["et"]] if len(a["et"]) > 1 or a["et"][0]["h"] else []})
 
     # ---- gráfico por data vigente
-    cols = [("Concluídas", None, len(concl), "ok")]
+    cols = []
     for d in datas:
         cols.append((d.strftime("%d/%m/%y") if d.year != hoje.year else d.strftime("%d/%m"), d.isoformat(),
                      sum(1 for a in abertas if a["p"] == d), "d"))
     if sem_data:
         cols.append(("Sem data", "semdata", len(sem_data), "nd"))
+    cols.append(("Concluídas", None, len(concl), "ok"))  # concluídas sempre no último pilar
     mx = max(c[2] for c in cols) or 1
     plot = ""
     for lbl, key, n, kind in cols:
@@ -177,7 +181,7 @@ def main():
     frase = f"{len(concl)} de {tot} itens das Fases 4 e 5 estão concluídos (cada node conta uma vez)."
     frase2 = ""
     if sem_data:
-        frase2 = f"{len(sem_data)} itens da Fase 5 ainda não têm data."
+        frase2 = f"{len(sem_data)} itens ainda não têm data."
     if ultima:
         meses = round((ultima - prazo_meta).days / 30.4) if prazo_meta else 0
         delta = f"{meses} meses após o prazo da meta ({br(prazo_meta)})" if meses > 0 else f"Prazo da meta: {br(prazo_meta)}"
@@ -188,7 +192,7 @@ def main():
         delta += f" · {len(sem_data)} sem data"
     ult_nome = ", ".join(a["n"] for a in abertas if a["p"] == ultima) if ultima else ""
 
-    css = re.search(r"<style>(.*?)</style>", BASE_CSS.read_text(encoding="utf-8"), re.S).group(1)
+    css = BASE_CSS.read_text(encoding="utf-8")
     extra_css = f".plot{{grid-template-columns:repeat({ncols},1fr)!important}}.hero .forecast .date{{font-size:48px}}"
 
     sched_tag = f"{tot} itens"
@@ -268,7 +272,7 @@ def main():
         <div class="dleg">
 {legend}        </div>
       </div>
-      <div class="callout" data-open="semdata">Fase 5 inteira sem data: remoção dos últimos nodes e adição dos nodes 01, 03 e 06 no ambiente novo.</div>
+      <div class="callout" data-open="semdata">Sem data no Painel de Metas: {escape(", ".join(a["n"] for a in sem_data))}.</div>
     </div>
   </section>
 
@@ -298,7 +302,7 @@ const G={{
  bloqueado:{{k:'Bloqueadas',t:'{len(bloq)} atividades bloqueadas',p:'Status bloqueado no Painel de Metas.',f:()=>A.filter(a=>a.raw==='blocked')}},
  semdata:{{k:'Sem data',t:'{len(sem_data)} atividades sem data',p:'Ainda sem prazo definido no Painel de Metas.',f:()=>abertas().filter(a=>!a.p)}},
  f4:{{k:'Fase 4',t:'Migração de nodes de backup / clientes',p:'Todas as atividades da fase.',f:()=>A.filter(a=>a.fase===4)}},
- f5:{{k:'Fase 5',t:'Descomissionamento final',p:'Todas as atividades da fase.',f:()=>A.filter(a=>a.fase===5)}}
+ f5:{{k:'Fase 5',t:'Remoção dos últimos nodes do cluster',p:'Todos os itens da fase.',f:()=>A.filter(a=>a.fase===5)}}
 }};
 const $=id=>document.getElementById(id);
 function esc(s){{return String(s).replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]))}}

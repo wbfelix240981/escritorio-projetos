@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Migração do legado de backup — Fases 4 e 5 (01/12/2026)</title>
+<title>Migração do legado de backup — Fases 4 e 5 (02/12/2026)</title>
 <style>
 :root{
   --bg:#f5f6f8;--card:#ffffff;--ink:#0b1220;--sub:#5b6474;--mut:#98a1b0;--line:#e7e9ee;
@@ -216,7 +216,7 @@ circle[data-open]:hover{stroke-width:20}
 .kpis.k5{grid-template-columns:repeat(5,1fr)}
 @media(max-width:980px){.kpis.k5{grid-template-columns:repeat(2,1fr)}}
 @media print{body{background:#fff}.card{box-shadow:none}.wrap{padding:0}}
-.plot{grid-template-columns:repeat(5,1fr)!important}.hero .forecast .date{font-size:48px}</style>
+.plot{grid-template-columns:repeat(4,1fr)!important}.hero .forecast .date{font-size:48px}</style>
 </head>
 <body>
 <div class="wrap">
@@ -228,7 +228,7 @@ circle[data-open]:hover{stroke-width:20}
     <div class="chips">
       <span class="chip"><span class="dot" style="background:#dc2626;box-shadow:0 0 0 4px rgba(220,38,38,.15)"></span>Status <b>Prazo da meta vencido</b></span>
       <span class="chip hint">Clique nos dados para ver as atividades</span>
-      <span class="chip">Atualizado em <b>01/12/2026, 16h</b></span>
+      <span class="chip">Atualizado em <b>02/12/2026, 11h</b></span>
     </div>
   </div>
 
@@ -236,17 +236,17 @@ circle[data-open]:hover{stroke-width:20}
     <div class="card lead">
       <div>
         <div class="eyebrow">Resumo</div>
-        <h2>4 de 11 itens das Fases 4 e 5 estão concluídos (cada node conta uma vez). <span>4 itens da Fase 5 ainda não têm data. A meta (Migração Ceph (EC → Réplica) e descomissionamento do legado) está 69% concluída no Painel de Metas.</span></h2>
+        <h2>4 de 11 itens das Fases 4 e 5 estão concluídos (cada node conta uma vez). <span>4 itens ainda não têm data. A meta (Migração Ceph (EC → Réplica) e descomissionamento do legado) está 68% concluída no Painel de Metas.</span></h2>
       </div>
       <div class="objective" data-open="todos">Objetivo: <b>Ceph Replica no ambiente novo e descomissionamento do legado</b></div>
     </div>
     <div class="card forecast" data-open="abertas">
       <div class="lbl">Última data replanejada</div>
-      <div class="date">12 mar<small>2027</small></div>
-      <span class="delta"><i style="background:#f87171"></i>3 meses após o prazo da meta (30/11/2026) · 4 sem data</span>
+      <div class="date">29 jan<small>2027</small></div>
+      <span class="delta"><i style="background:#f87171"></i>2 meses após o prazo da meta (30/11/2026) · 4 sem data</span>
       <div class="mini">
         <div class="track"><div class="late" style="left:0"></div><div class="pin" style="left:0"></div></div>
-        <div class="lbls"><span style="position:absolute;left:0">Hoje 01/12</span><span style="position:absolute;right:0"><b>12/03/2027</b></span></div>
+        <div class="lbls"><span style="position:absolute;left:0">Hoje 02/12</span><span style="position:absolute;right:0"><b>29/01/2027</b></span></div>
       </div>
     </div>
   </section>
@@ -260,20 +260,19 @@ circle[data-open]:hover{stroke-width:20}
   </section>
 
   <section class="row" style="grid-template-columns:1fr 1fr;margin-bottom:20px">
-    <div class="card sec" data-open="f4"><div class="sh"><div><h3>Fase 4 · Migração de Nodes Backup / clientes</h3><p>Prazo 30/09/2026 · 4 de 7 itens concluídos <span class="st v">Prazo vencido</span></p></div><span class="tag">57%</span></div><div style="height:10px;border-radius:999px;background:var(--bg);overflow:hidden"><div style="height:100%;width:57%;background:var(--navy);border-radius:999px"></div></div></div>
-<div class="card sec" data-open="f5"><div class="sh"><div><h3>Fase 5 · Descomissionamento Final</h3><p>Sem prazo definido · 0 de 4 itens concluídos <span class="st">Sem prazo</span></p></div><span class="tag">0%</span></div><div style="height:10px;border-radius:999px;background:var(--bg);overflow:hidden"><div style="height:100%;width:1%;background:var(--navy);border-radius:999px"></div></div></div>
+    <div class="card sec" data-open="f4"><div class="sh"><div><h3>Fase 4 · Migração de Nodes Backup / clientes</h3><p>Prazo 30/09/2026 · 4 de 10 itens concluídos <span class="st v">Prazo vencido</span></p></div><span class="tag">40%</span></div><div style="height:10px;border-radius:999px;background:var(--bg);overflow:hidden"><div style="height:100%;width:40%;background:var(--navy);border-radius:999px"></div></div></div>
+<div class="card sec" data-open="f5"><div class="sh"><div><h3>Fase 5 · Remoção dos últimos nodes do cluster</h3><p>Sem prazo definido · 0 de 1 itens concluídos <span class="st">Sem prazo</span></p></div><span class="tag">0%</span></div><div style="height:10px;border-radius:999px;background:var(--bg);overflow:hidden"><div style="height:100%;width:1%;background:var(--navy);border-radius:999px"></div></div></div>
 
   </section>
 
   <section class="row">
     <div class="card sec">
-      <div class="sh"><div><h3>Itens abertos por data final</h3><p>Data replanejada atual no Painel de Metas · clique na barra para ver quais</p></div><span class="tag">01/12 – 12/03/2027</span></div>
+      <div class="sh"><div><h3>Itens abertos por data final</h3><p>Data replanejada atual no Painel de Metas · clique na barra para ver quais</p></div><span class="tag">02/12 – 29/01/2027</span></div>
       <div class="plot">
-<div class="col2" data-open="concl"><div class="stk"><div class="tv">4</div><div class="sm" style="height:82.0%;background:#86efac;border-radius:8px 8px 0 0"><span>4</span></div></div><div class="bl2">Concluídas<small>feitas</small></div></div>
-<div class="col2" data-open="d2026-12-18"><div class="stk"><div class="tv">1</div><div class="sr" style="height:20.5%"><span>1</span></div></div><div class="bl2">18/12<small>1 atividade</small></div></div>
+<div class="col2" data-open="d2026-12-18"><div class="stk"><div class="tv">2</div><div class="sr" style="height:41.0%"><span>2</span></div></div><div class="bl2">18/12<small>2 atividades</small></div></div>
 <div class="col2" data-open="d2027-01-29"><div class="stk"><div class="tv">1</div><div class="sr" style="height:20.5%"><span>1</span></div></div><div class="bl2">29/01/27<small>1 atividade</small></div></div>
-<div class="col2" data-open="d2027-03-12"><div class="stk"><div class="tv">1</div><div class="sr" style="height:20.5%"><span>1</span></div></div><div class="bl2">12/03/27<small>1 atividade</small></div></div>
 <div class="col2" data-open="semdata"><div class="stk"><div class="tv">4</div><div class="sm" style="height:82.0%;background:var(--s2);border-radius:8px 8px 0 0"><span style="color:#fff">4</span></div></div><div class="bl2">Sem data<small>sem prazo</small></div></div>
+<div class="col2" data-open="concl"><div class="stk"><div class="tv">4</div><div class="sm" style="height:82.0%;background:#86efac;border-radius:8px 8px 0 0"><span>4</span></div></div><div class="bl2">Concluídas<small>feitas</small></div></div>
       </div>
     </div>
 
@@ -296,7 +295,7 @@ circle[data-open]:hover{stroke-width:20}
 <div class="dl" data-open="naoiniciado"><i style="background:var(--navy)"></i><div><b>Não iniciadas</b><small>Backlog</small></div><em>5</em></div>
         </div>
       </div>
-      <div class="callout" data-open="semdata">Fase 5 inteira sem data: remoção dos últimos nodes e adição dos nodes 01, 03 e 06 no ambiente novo.</div>
+      <div class="callout" data-open="semdata">Sem data no Painel de Metas: Node 01, Node 06, Node 03, Remoção dos últimos nodes do cluster.</div>
     </div>
   </section>
 
@@ -305,7 +304,7 @@ circle[data-open]:hover{stroke-width:20}
     <div class="tw"><table class="sched" id="sched"></table></div>
   </section>
 
-  <footer><span>Fonte: Painel de Metas 2026 · meta 06 (consultado em 01/12/2026 às 16h40) e ClickUp (meta Migração Ceph)</span><span>Cada node aparece uma única vez, com suas etapas (retirada no ambiente antigo e adição no ambiente novo); a data final é a da última etapa pendente</span></footer>
+  <footer><span>Fonte: Painel de Metas 2026 · meta 06 (consultado em 02/12/2026 às 11h08) e ClickUp (meta Migração Ceph)</span><span>Cada node aparece uma única vez, com suas etapas (retirada no ambiente antigo e adição no ambiente novo); a data final é a da última etapa pendente</span></footer>
 </div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true" role="dialog">
@@ -314,19 +313,19 @@ circle[data-open]:hover{stroke-width:20}
 </aside>
 <script>
 const CU='https://app.clickup.com/t/';
-const A=[{"n": "Node 07", "fase": 4, "st": "Concluída", "raw": "shipped", "p": "2026-09-14", "id": "86ak7y8qb", "et": []}, {"n": "Node 05", "fase": 4, "st": "Concluída", "raw": "shipped", "p": "2026-11-06", "id": "86ak7yjw1", "et": [{"rot": "Adição · ambiente novo", "st": "Concluída", "raw": "shipped", "p": "2026-11-06", "h": ["19/10/2026"], "id": "86ak7yjw1"}]}, {"n": "Migração backup de clientes ambiente novo", "fase": 4, "st": "Planejamento", "raw": "in planning", "p": "2026-12-18", "id": "86ak7y9vf", "et": []}, {"n": "Node 02", "fase": 4, "st": "Em andamento", "raw": "in progress", "p": "2027-01-29", "id": "86ak7y8wj", "et": [{"rot": "Retirada · ambiente antigo", "st": "Em andamento", "raw": "in progress", "p": "2026-12-18", "h": ["19/10/2026", "06/11/2026", "27/11/2026"], "id": "86ak7y8wj"}, {"rot": "Adição · ambiente novo", "st": "Não iniciado", "raw": "backlog", "p": "2027-01-29", "h": ["23/11/2026"], "id": "86ak7yme0"}]}, {"n": "Node 04", "fase": 4, "st": "Não iniciado", "raw": "backlog", "p": "2027-03-12", "id": "86ak7ypvq", "et": [{"rot": "Retirada · ambiente antigo", "st": "Não iniciado", "raw": "backlog", "p": "2027-01-29", "h": ["30/11/2026"], "id": "86ak7ypvq"}, {"rot": "Adição · ambiente novo", "st": "Não iniciado", "raw": "backlog", "p": "2027-03-12", "h": ["08/01/2027"], "id": "86ak7ypz9"}]}, {"n": "Node 08", "fase": 4, "st": "Concluída", "raw": "shipped", "p": null, "id": "17ttbum5k0x", "et": []}, {"n": "Node 09", "fase": 4, "st": "Concluída", "raw": "shipped", "p": null, "id": "17ttbum5k11", "et": []}, {"n": "Node 01", "fase": 5, "st": "Não iniciado", "raw": "backlog", "p": null, "id": "86ak7yqgg", "et": []}, {"n": "Node 03", "fase": 5, "st": "Não iniciado", "raw": "backlog", "p": null, "id": "86ak7yq5j", "et": []}, {"n": "Node 06", "fase": 5, "st": "Não iniciado", "raw": "backlog", "p": null, "id": "86ak7yqe5", "et": []}, {"n": "Remoção dos últimos nodes do cluster", "fase": 5, "st": "Não iniciado", "raw": "backlog", "p": null, "id": "86ag6zd62", "et": []}];
+const A=[{"n": "Node 07", "fase": 4, "st": "Concluída", "raw": "shipped", "p": "2026-09-14", "id": "86ak7y8qb", "et": []}, {"n": "Node 05", "fase": 4, "st": "Concluída", "raw": "shipped", "p": "2026-11-06", "id": "86ak7yjw1", "et": [{"rot": "Adição · ambiente novo", "st": "Concluída", "raw": "shipped", "p": "2026-11-06", "h": ["19/10/2026"], "id": "86ak7yjw1"}]}, {"n": "Migração backup de clientes ambiente novo", "fase": 4, "st": "Planejamento", "raw": "in planning", "p": "2026-12-18", "id": "86ak7y9vf", "et": []}, {"n": "Node 02", "fase": 4, "st": "Em andamento", "raw": "in progress", "p": "2026-12-18", "id": "86ak7y8wj", "et": [{"rot": "Retirada · ambiente antigo", "st": "Em andamento", "raw": "in progress", "p": "2026-12-18", "h": ["19/10/2026", "06/11/2026", "27/11/2026"], "id": "86ak7y8wj"}]}, {"n": "Node 04", "fase": 4, "st": "Não iniciado", "raw": "backlog", "p": "2027-01-29", "id": "86ak7ypvq", "et": [{"rot": "Retirada · ambiente antigo", "st": "Não iniciado", "raw": "backlog", "p": "2027-01-29", "h": ["30/11/2026"], "id": "86ak7ypvq"}]}, {"n": "Node 01", "fase": 4, "st": "Não iniciado", "raw": "backlog", "p": null, "id": "86ak7yqgg", "et": []}, {"n": "Node 03", "fase": 4, "st": "Não iniciado", "raw": "backlog", "p": null, "id": "86ak7yq5j", "et": []}, {"n": "Node 06", "fase": 4, "st": "Não iniciado", "raw": "backlog", "p": null, "id": "86ak7yqe5", "et": []}, {"n": "Node 08", "fase": 4, "st": "Concluída", "raw": "shipped", "p": null, "id": "17ttbum5k0x", "et": []}, {"n": "Node 09", "fase": 4, "st": "Concluída", "raw": "shipped", "p": null, "id": "17ttbum5k11", "et": []}, {"n": "Remoção dos últimos nodes do cluster", "fase": 5, "st": "Não iniciado", "raw": "backlog", "p": null, "id": "86ag6zd62", "et": []}];
 const br=d=>d?d.split('-').reverse().join('/'):'A definir';
 const abertas=()=>A.filter(a=>a.raw!=='shipped');
 const G={
  todos:{k:'Total',t:'11 atividades nas Fases 4 e 5',p:'4 concluídas, 2 em andamento ou planejamento, 5 não iniciadas.',f:()=>A},
- abertas:{k:'Atividades abertas',t:'7 atividades abertas',p:'Última data replanejada: 12/03/2027.',f:()=>abertas()},
+ abertas:{k:'Atividades abertas',t:'7 atividades abertas',p:'Última data replanejada: 29/01/2027.',f:()=>abertas()},
  concl:{k:'Concluídas',t:'4 atividades concluídas',p:'Entregues no Painel de Metas.',f:()=>A.filter(a=>a.raw==='shipped')},
  andamento:{k:'Em andamento / planejamento',t:'2 atividades iniciadas',p:'Em execução ou em planejamento.',f:()=>A.filter(a=>['in progress','in planning','in test','in review'].includes(a.raw))},
  naoiniciado:{k:'Não iniciadas',t:'5 atividades não iniciadas',p:'Backlog no Painel de Metas.',f:()=>A.filter(a=>a.raw==='backlog')},
  bloqueado:{k:'Bloqueadas',t:'0 atividades bloqueadas',p:'Status bloqueado no Painel de Metas.',f:()=>A.filter(a=>a.raw==='blocked')},
  semdata:{k:'Sem data',t:'4 atividades sem data',p:'Ainda sem prazo definido no Painel de Metas.',f:()=>abertas().filter(a=>!a.p)},
  f4:{k:'Fase 4',t:'Migração de nodes de backup / clientes',p:'Todas as atividades da fase.',f:()=>A.filter(a=>a.fase===4)},
- f5:{k:'Fase 5',t:'Descomissionamento final',p:'Todas as atividades da fase.',f:()=>A.filter(a=>a.fase===5)}
+ f5:{k:'Fase 5',t:'Remoção dos últimos nodes do cluster',p:'Todos os itens da fase.',f:()=>A.filter(a=>a.fase===5)}
 };
 const $=id=>document.getElementById(id);
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
