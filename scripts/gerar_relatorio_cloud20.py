@@ -198,12 +198,17 @@ def main():
     quando = agora.strftime("%d/%m/%Y, %Hh")
     consultado = agora.strftime("%d/%m/%Y às %Hh%M")
 
-    if risco:
-        mini_html = (f'<div class="track"><div class="late" style="left:0"></div><div class="pin" style="left:0"></div></div>\n'
-                     f'        <div class="lbls"><span style="position:absolute;left:0">Hoje {hoje.strftime('%d/%m')}</span><span style="position:absolute;right:0"><b>{br(ultima)}</b></span></div>')
+    span_m = max((prazo - hoje).days, 1)
+    pm = min(100, max(0, round(100 * (max_ok - hoje).days / span_m, 1))) if max_ok else 0
+    mini_html = (f'<div class="track"><div class="done" style="width:{pm}%"></div><div class="done" style="left:{pm}%;width:{100-pm}%;background:rgba(255,255,255,.45);border-radius:0 6px 6px 0"></div><div class="pin" style="left:{pm}%"></div></div>\n'
+                 f'        <div class="lbls"><span style="position:absolute;left:0">Hoje {hoje.strftime('%d/%m')}</span>'
+                 + (f'<span style="position:absolute;left:{pm}%;transform:translateX(-100%);padding-right:14px;white-space:nowrap">{len(no_prazo)} de {nR} até <b>{fmt(max_ok)}</b></span>' if max_ok and 14 < pm < 92 else '')
+                 + f'<span style="position:absolute;right:0"><b>Meta {prazo.strftime('%d/%m')}</b></span></div>')
+    meta_txt = f'{prazo.day} {MESES[prazo.month-1]}<small>{prazo.year}</small>'
+    if fora_prazo:
+        delta_meta = f"{len(fora_prazo)} de {nR} fora da meta · última data {br(ultima)}"
     else:
-        mini_html = (f'<div class="track"><div class="done" style="width:100%"></div><div class="pin" style="left:100%"></div></div>\n'
-                     f'        <div class="lbls"><span style="position:absolute;left:0">Hoje {hoje.strftime('%d/%m')}</span><span style="position:absolute;right:0"><b>{br(ultima)}</b></span></div>')
+        delta_meta = f"{nR} de {nR} dentro da meta · última data {br(ultima)}"
     html = f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -237,9 +242,9 @@ def main():
       <div class="objective" data-open="magalu" style="flex-wrap:wrap">Objetivo: <b>migrar {nR} nodes até {prazo.strftime('%d/%m')} (meta)</b><span style="flex-basis:100%;font-size:12.5px;color:#15803d;font-weight:600">✓ {nM} nodes permanecem para atender a Magalu, ainda sem prazo definido: {mag_nomes}</span></div>
     </div>
     <div class="card forecast" data-open="aretirar">
-      <div class="lbl">Última data replanejada</div>
-      <div class="date">{ult_txt}</div>
-      <span class="delta"><i style="background:{delta_cor}"></i>{escape(delta)}</span>
+      <div class="lbl">Meta de conclusão</div>
+      <div class="date">{meta_txt}</div>
+      <span class="delta"><i style="background:{delta_cor}"></i>{escape(delta_meta)}</span>
       <div class="mini">
         {mini_html}
       </div>

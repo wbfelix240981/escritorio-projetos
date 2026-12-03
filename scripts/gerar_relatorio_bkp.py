@@ -189,14 +189,21 @@ def main():
     frase2 = ""
     if sem_data:
         frase2 = f"{len(sem_data)} sem data."
-    if ultima:
-        meses = round((ultima - prazo_meta).days / 30.4) if prazo_meta else 0
-        delta = f"{meses} meses após o prazo da meta ({br(prazo_meta)})" if meses > 0 else f"Prazo da meta: {br(prazo_meta)}"
-        data_big = f'{ultima.day} {["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][ultima.month-1]}<small>{ultima.year}</small>'
-    else:
-        delta, data_big = "Sem datas replanejadas", "A definir"
+    MES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"]
+    data_big = f'{prazo_meta.day} {MES[prazo_meta.month-1]}<small>{prazo_meta.year}</small>'
+    depois = [a for a in abertas if a["p"] and a["p"] > prazo_meta]
+    ate = [a for a in abertas if a["p"] and a["p"] <= prazo_meta]
+    delta = (f"{len(depois)} {'node' if len(depois)==1 else 'nodes'} fora da meta · última data {br(ultima)}" if depois else f"Todos com data dentro da meta")
     if sem_data:
         delta += f" · {len(sem_data)} sem data"
+    span_m = max((prazo_meta - hoje).days, 1)
+    ult_ok = max((a["p"] for a in ate), default=None)
+    pm = min(100, max(0, round(100 * (ult_ok - hoje).days / span_m, 1))) if ult_ok else 0
+    n_ok = len(concl) + len(ate)
+    mini_html = (f'<div class="track"><div class="done" style="width:{pm}%"></div><div class="done" style="left:{pm}%;width:{100-pm}%;background:rgba(255,255,255,.45);border-radius:0 6px 6px 0"></div><div class="pin" style="left:{pm}%"></div></div>\n'
+                 f'        <div class="lbls"><span style="position:absolute;left:0">Hoje {hoje.strftime('%d/%m')}</span>'
+                 + (f'<span style="position:absolute;left:{pm}%;transform:translateX(-100%);padding-right:14px;white-space:nowrap">{n_ok} de {tot} até <b>{br(ult_ok)}</b></span>' if ult_ok and 14 < pm < 92 else '')
+                 + f'<span style="position:absolute;right:0"><b>Meta {prazo_meta.strftime('%d/%m')}</b></span></div>')
     ult_nome = ", ".join(a["n"] for a in abertas if a["p"] == ultima) if ultima else ""
 
     css = BASE_CSS.read_text(encoding="utf-8")
@@ -238,12 +245,11 @@ def main():
       <div class="objective" data-open="todos">Objetivo: <b>Ceph Replica no ambiente novo e descomissionamento do legado</b></div>
     </div>
     <div class="card forecast" data-open="abertas">
-      <div class="lbl">Última data replanejada</div>
+      <div class="lbl">Meta de conclusão</div>
       <div class="date">{data_big}</div>
       <span class="delta"><i style="background:#f87171"></i>{escape(delta)}</span>
       <div class="mini">
-        <div class="track"><div class="late" style="left:0"></div><div class="pin" style="left:0"></div></div>
-        <div class="lbls"><span style="position:absolute;left:0">Hoje {hoje.strftime('%d/%m')}</span><span style="position:absolute;right:0"><b>{br(ultima)}</b></span></div>
+        {mini_html}
       </div>
     </div>
   </section>
