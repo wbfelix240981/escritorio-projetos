@@ -1362,18 +1362,18 @@ body.role-comercial #drawer-trigger {
         </div>
       </div>
 
-      <!-- SKY (AGUARDANDO TM) -->
-      <div class="card anim card-novo">
-        <div class="card-accent accent-novo"></div>
+      <!-- SKY (ENTREGUE EM 01/12/2026) -->
+      <div class="card anim">
+        <div class="card-accent accent-green"></div>
         <div class="card-header">
-          <span class="pill pill-novo">⏳ Aguardando TM</span>
-          <span class="card-pct">0%</span>
+          <span class="pill pill-done">✓ Finalizado</span>
+          <span class="card-pct">100%</span>
         </div>
         <div class="card-title">SKY</div>
-        <div class="novo-info" data-desde="2026-11-27">⏳ Aguardando TM — projeto ainda não iniciado</div>
+        <div class="card-prazo" style="font-size:11px;color:#8a94a6;margin:-2px 0 6px;font-weight:600;">✅ Entregue em: <span class="prazo-valor">01/12/2026</span></div>
         <div class="card-footer">
-          <div class="bar-track"><div class="bar-fill fill-novo" data-pct="0"></div></div>
-          <button class="btn-det btn-det-off" type="button" tabindex="-1">Aguardando TM</button>
+          <div class="bar-track"><div class="bar-fill fill-green" data-pct="100"></div></div>
+          <button class="btn-det" onclick="openModal('sky')">Ver detalhes <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9M7 2l4.5 4.5L7 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </div>
 
@@ -4497,6 +4497,19 @@ const P = {
         ['👤','Responsável: Priscila Soterio'],
         ['🛠️','Implantação: Não aplicável'],
         ['📈','Consumo: Liberado para Faturamento'],
+      ]}
+    ],
+  },
+  sky:{
+    eye:'Projeto de Cliente', title:'SKY', pct:100,
+    fc:'fill-green', grad:'linear-gradient(90deg,#2e7d32,#43a047)',
+    pill:'<span class="pill pill-done">✓ Finalizado</span>',
+    tags:[['Cliente','green'],['Finalizado','green'],['100%','green']],
+    completed:'2026-12-01',previsao:null,
+    secs:[
+      {t:'Resumo do Projeto', rows:[
+        ['✅','Entregue em: 01/12/2026'],
+        ['📊','100% entregue'],
       ]}
     ],
   },
