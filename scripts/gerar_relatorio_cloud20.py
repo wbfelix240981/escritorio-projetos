@@ -22,7 +22,7 @@ META_NUM = 7
 BRT = timezone(timedelta(hours=-3))
 
 # Ajustes manuais (a pedido) — têm prioridade sobre o Painel de Metas
-DATA_FORCADA = {"86aknxqzy": date(2027, 7, 31), "86aknxxa8": date(2026, 12, 31)}  # srv-nvme-16: "último dia de julho de 2027" (pedido de 01/12/2026); srv-hdd-02: 31/12/2026 (pedido de 03/12/2026, dentro da meta)
+DATA_FORCADA = {"86aknxqzy": date(2026, 12, 31), "86aknxxa8": date(2026, 12, 31)}  # srv-nvme-16: "último dia de julho de 2027" (era 31/07/2027; em 03/12/2026 passou a 31/12/2026, dentro da meta); srv-hdd-02: 31/12/2026 (pedido de 03/12/2026, dentro da meta)
 OBS = {
     "srv-hdd-05": "Replanejado por atraso do srv-hdd-06.",
     "br-sp-02-node01": "Saiu de impedimento em 26/11; não fica para a Magalu.",
@@ -121,10 +121,8 @@ def main():
     for d in datas:
         sai = sum(1 for s in R if s["p"] == d)
         restante -= sai
-        if restante == 0:
-            cols.append(("Magazine Luiza", f"ficam {nM}", "magalu", restante + nM, restante, True))
-        else:
-            cols.append((fmt(d), f"{'migra 1' if sai == 1 else f'migram {sai}'}", "d" + d.isoformat(), restante + nM, restante, False))
+        cols.append((fmt(d), f"{'migra 1' if sai == 1 else f'migram {sai}'}", "d" + d.isoformat(), restante + nM, restante, False))
+    cols.append(("Magazine Luiza", f"ficam {nM}", "magalu", nM, 0, True))
     plot = ""
     for lbl, sub, op, tv, ret, goal in cols:
         hr, hm = round(100 * ret / total, 1), round(100 * nM / total, 1)
@@ -215,7 +213,7 @@ def main():
     for _d in sorted(_g):
         _n = _g[_d]
         _rows.append(f'<div class="sr1"><i style="background:#fb923c"></i><span><b>{br(_d)}</b> · {len(_n)} {"migra" if len(_n) == 1 else "migram"} depois da meta ({", ".join(_n)})</span></div>')
-    _rows.append(f'<div class="sr1"><i style="background:#60a5fa"></i><span><b>Sem prazo</b> · {nM} {"fica" if nM == 1 else "ficam"} para a Magazine Luiza</span></div>')
+    _rows.append(f'<div class="sr1"><i style="background:#f87171"></i><span><b>Sem prazo</b> · {nM} {"fica" if nM == 1 else "ficam"} para a Magazine Luiza</span></div>')
     story_html = "".join(_rows)
     meta_txt = f'{prazo.day} {MESES[prazo.month-1]}<small>{prazo.year}</small>'
     if fora_prazo:

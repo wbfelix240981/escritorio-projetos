@@ -269,7 +269,7 @@ circle[data-open]:hover{stroke-width:20}
 .forecast .sr1{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.35;color:#c4cbe0}
 .forecast .sr1 i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:5px}
 .forecast .sr1 b{color:#fff;font-weight:650}
-.plot{grid-template-columns:repeat(6,1fr) 1.15fr 1fr!important}</style>
+.plot{grid-template-columns:repeat(7,1fr)!important}</style>
 </head>
 <body>
 <div class="wrap">
@@ -307,13 +307,13 @@ circle[data-open]:hover{stroke-width:20}
           <div class="date">31 dez<small>2026</small></div>
           <div class="faltam">Faltam <b>28 dias</b> para a meta</div>
         </div>
-        <div class="ring" style="--p:91"><div><b>91%</b></div></div>
+        <div class="ring" style="--p:100"><div><b>100%</b></div></div>
       </div>
       <div class="mini">
         <div class="track"><div class="done" style="width:100%"></div><div class="done" style="left:100%;width:0%;background:rgba(255,255,255,.45);border-radius:0 6px 6px 0"></div><div class="pin" style="left:100%"></div></div>
         <div class="lbls"><span style="position:absolute;left:0">Hoje 03/12</span><span style="position:absolute;right:0"><b>Meta 31/12</b></span></div>
       </div>
-      <div class="story"><div class="sr1"><i style="background:#86efac"></i><span><b>Até 31/12</b> · 10 de 11 migram para a Cloud 3.0 (91%)</span></div><div class="sr1"><i style="background:#fb923c"></i><span><b>31/07/2027</b> · 1 migra depois da meta (srv-nvme-16)</span></div><div class="sr1"><i style="background:#60a5fa"></i><span><b>Sem prazo</b> · 3 ficam para a Magazine Luiza</span></div></div>
+      <div class="story"><div class="sr1"><i style="background:#86efac"></i><span><b>Até 31/12</b> · 11 de 11 migram para a Cloud 3.0 (100%)</span></div><div class="sr1"><i style="background:#f87171"></i><span><b>Sem prazo</b> · 3 ficam para a Magazine Luiza</span></div></div>
     </div>
   </section>
 
@@ -364,13 +364,12 @@ circle[data-open]:hover{stroke-width:20}
         </div>
         <div class="col2 sai" data-open="d2026-12-31">
           <div class="stk">
-            <div class="tv">4</div>
-            <div class="sr" style="height:7.1%"></div>
+            <div class="tv">3</div>
+            <div class="sr" style="height:0.0%"></div>
             <div class="sm" style="height:21.4%"><span>3</span></div>
           </div>
-          <div class="bl2">31/12<small>migra 1</small></div>
+          <div class="bl2">31/12<small>migram 2</small></div>
         </div>
-        <div class="brk" aria-hidden="true"><i class="zl"></i><i class="zr"></i></div>
         <div class="col2 goal" data-open="magalu">
           <div class="stk">
             <div class="tv">3</div>
@@ -412,7 +411,7 @@ circle[data-open]:hover{stroke-width:20}
     <div class="tw"><table class="sched" id="sched"></table></div>
   </section>
 
-  <footer><span>Fontes: Painel de Metas 2026 · meta 07 (datas replanejadas, consultado em 03/12/2026 às 15h34) e ClickUp (meta Desmobilização Física 2.0)</span><span>Previsão = última data replanejada entre os 11 servidores a retirar</span></footer>
+  <footer><span>Fontes: Painel de Metas 2026 · meta 07 (datas replanejadas, consultado em 03/12/2026 às 15h37) e ClickUp (meta Desmobilização Física 2.0)</span><span>Previsão = última data replanejada entre os 11 servidores a retirar</span></footer>
 </div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true" role="dialog">
@@ -421,7 +420,7 @@ circle[data-open]:hover{stroke-width:20}
 </aside>
 <script>
 const CU='https://app.clickup.com/t/';
-// Datas replanejadas: Painel de Metas 2026, meta 07 (03/12/2026 às 15h34); srv-nvme-16 em 31/07/2027, a pedido
+// Datas replanejadas: Painel de Metas 2026, meta 07 (03/12/2026 às 15h37); srv-nvme-16 em 31/07/2027, a pedido
 const S=[
  {"n": "srv-nvme-13", "f": "Storage", "st": "Não iniciado", "p": "2026-12-04", "h": ["20/11/2026"], "id": "86aknxqvz"},
  {"n": "srv-nvme-14", "f": "Storage", "st": "Não iniciado", "p": "2026-12-04", "h": ["20/11/2026"], "id": "86aknxqx6"},
@@ -433,7 +432,7 @@ const S=[
  {"n": "srv-nvme-12", "f": "Storage", "st": "Bloqueada", "p": "2026-12-18", "h": ["06/11/2026", "20/11/2026"], "id": "86aknxqut"},
  {"n": "srv-hdd-03", "f": "Storage", "st": "Não iniciado", "p": "2026-12-25", "h": ["04/12/2026", "11/12/2026"], "id": "86aknxxar"},
  {"n": "srv-hdd-02", "f": "Storage", "st": "Não iniciado", "p": "2026-12-31", "h": ["11/12/2026", "18/12/2026", "01/01/2027"], "id": "86aknxxa8"},
- {"n": "srv-nvme-16", "f": "Storage", "st": "Bloqueada", "p": "2027-07-31", "h": ["20/11/2026"], "id": "86aknxqzy", "obs": "Saiu do Atendimento Magalu; data considerada: último dia de julho de 2027 (definida em 01/12/2026)."},
+ {"n": "srv-nvme-16", "f": "Storage", "st": "Bloqueada", "p": "2026-12-31", "h": ["20/11/2026"], "id": "86aknxqzy", "obs": "Saiu do Atendimento Magalu; data considerada: último dia de julho de 2027 (definida em 01/12/2026)."},
  {"n": "br-sp-02-node06", "f": "Compute", "st": "Atendimento Magalu", "p": null, "h": ["30/09/2026"], "id": "86agc87hj", "m": 1},
  {"n": "srv-nvme-15", "f": "Storage", "st": "Atendimento Magalu", "p": null, "h": ["20/11/2026"], "id": "86aknxqyc", "m": 1},
  {"n": "srv-hdd-01", "f": "Storage", "st": "Atendimento Magalu", "p": null, "h": ["18/12/2026", "31/12/2026"], "id": "86aknxx9t", "m": 1}
@@ -442,17 +441,16 @@ const br=d=>d?d.split('-').reverse().join('/'):'—';
 const R=S.filter(s=>!s.m);
 const G={
  "todos":{k:"Total",t:"14 servidores na Cloud 2.0",p:"4 em andamento, 4 não iniciados, 3 bloqueados e 3 de atendimento Magalu.",f:()=>S},
- "aretirar":{k:"Servidores a retirar",t:"11 servidores a retirar",p:"Última data replanejada: 31/07/2027.",f:()=>R},
+ "aretirar":{k:"Servidores a retirar",t:"11 servidores a retirar",p:"Última data replanejada: 31/12/2026.",f:()=>R},
  "naoiniciado":{k:"Não iniciados",t:"4 servidores não iniciados",p:"Saem em 04/12, 25/12 e 31/12.",f:()=>R.filter(s=>s.st==='Não iniciado')},
  "andamento":{k:"Em andamento",t:"4 servidores em migração",p:"Migração já iniciada.",f:()=>R.filter(s=>s.st==='Em andamento')},
- "bloqueados":{k:"Bloqueados",t:"3 servidores com status bloqueado",p:"Status no Painel de Metas. Saem em 04/12, 18/12 e 31/07/27.",f:()=>R.filter(s=>s.st==='Bloqueada')},
+ "bloqueados":{k:"Bloqueados",t:"3 servidores com status bloqueado",p:"Status no Painel de Metas. Saem em 04/12, 18/12 e 31/12.",f:()=>R.filter(s=>s.st==='Bloqueada')},
  "magalu":{k:"Permanecem na Cloud 2.0",t:"3 servidores para atender a Magalu",p:"Atendimento Magazine Luiza · sem prazo definido · não entram na contagem do projeto",f:()=>S.filter(s=>s.m)},
  "d2026-12-04":{k:"Lote de 04/12",t:"3 servidores saem em 04/12",p:"Restarão 8 servidores a retirar.",f:()=>R.filter(s=>s.p==='2026-12-04')},
  "d2026-12-07":{k:"Lote de 07/12",t:"1 servidor sai em 07/12",p:"Restarão 7 servidores a retirar.",f:()=>R.filter(s=>s.p==='2026-12-07')},
  "d2026-12-18":{k:"Lote de 18/12",t:"4 servidores saem em 18/12",p:"Restarão 3 servidores a retirar.",f:()=>R.filter(s=>s.p==='2026-12-18')},
  "d2026-12-25":{k:"Lote de 25/12",t:"1 servidor sai em 25/12",p:"Restarão 2 servidores a retirar.",f:()=>R.filter(s=>s.p==='2026-12-25')},
- "d2026-12-31":{k:"Lote de 31/12",t:"1 servidor sai em 31/12",p:"Restará 1 servidor a retirar.",f:()=>R.filter(s=>s.p==='2026-12-31')},
- "d2027-07-31":{k:"Lote de 31/07/27",t:"Último servidor sai em 31/07/27",p:"Conclusão do projeto: 7 meses após a meta de 31/12/2026.",f:()=>R.filter(s=>s.p==='2027-07-31')}
+ "d2026-12-31":{k:"Lote de 31/12",t:"Últimos servidores saem em 31/12",p:"Conclusão do projeto.",f:()=>R.filter(s=>s.p==='2026-12-31')}
 };
 const $=id=>document.getElementById(id);
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
