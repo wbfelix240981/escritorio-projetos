@@ -119,7 +119,10 @@ def main():
     for d in datas:
         sai = sum(1 for s in R if s["p"] == d)
         restante -= sai
-        cols.append((fmt(d) + f"<em>{em_dias(d)}</em>", f"{'sai 1' if sai == 1 else f'saem {sai}'}", "d" + d.isoformat(), restante + nM, restante, restante == 0))
+        if restante == 0:
+            cols.append(("Magazine Luiza<em>atendimento</em>", f"ficam {nM}", "magalu", restante + nM, restante, True))
+        else:
+            cols.append((fmt(d) + f"<em>{em_dias(d)}</em>", f"{'sai 1' if sai == 1 else f'saem {sai}'}", "d" + d.isoformat(), restante + nM, restante, False))
     plot = ""
     for lbl, sub, op, tv, ret, goal in cols:
         hr, hm = round(100 * ret / total, 1), round(100 * nM / total, 1)
