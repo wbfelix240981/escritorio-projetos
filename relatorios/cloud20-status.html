@@ -252,6 +252,17 @@ circle[data-open]:hover{stroke-width:20}
 .split i{display:block;border-radius:999px}.split .s1{background:#3b6cf6}.split .s2{background:#86efac}
 .forecast .faltam{font-size:14px;color:#c4cbe0;margin:2px 0 18px}.forecast .faltam b{color:#fff}
 @media(max-width:700px){.flow{flex-wrap:wrap}.flow .arr{display:none}.flow .st b{font-size:34px}}
+.forecast{display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.forecast .ftop{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.forecast .ftop .date{margin-top:6px}.forecast .faltam{margin-bottom:0}
+.forecast .ring{--p:0;flex:none;width:132px;height:132px;border-radius:50%;background:conic-gradient(#86efac calc(var(--p)*1%),rgba(255,255,255,.16) 0);display:flex;align-items:center;justify-content:center}
+.forecast .ring>div{width:104px;height:104px;border-radius:50%;background:#16224a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.forecast .ring b{font-size:28px;line-height:1;font-weight:700;letter-spacing:-.02em}
+.forecast .ring span{font-size:10.5px;color:#aab4cc;margin-top:5px;line-height:1.25;max-width:84px}
+@media(max-width:700px){.forecast .ring{width:104px;height:104px}.forecast .ring>div{width:80px;height:80px}.forecast .ring b{font-size:22px}.forecast .ring span{display:none}}
+.forecast .ftop .date{font-size:46px;white-space:nowrap}
+.forecast .ftop .date small{font-size:18px}
+.forecast .ring{width:116px;height:116px}.forecast .ring>div{width:92px;height:92px}.forecast .ring b{font-size:24px}.forecast .ring span{font-size:10px;max-width:72px}
 .plot{grid-template-columns:repeat(6,1fr) 1.15fr 1fr!important}</style>
 </head>
 <body>
@@ -285,8 +296,13 @@ circle[data-open]:hover{stroke-width:20}
     </div>
     <div class="card forecast" data-open="aretirar">
       <div class="lbl">Meta de conclusão</div>
-      <div class="date">31 dez<small>2026</small></div>
-      <div class="faltam">Faltam <b>28 dias</b> para a meta</div>
+      <div class="ftop">
+        <div>
+          <div class="date">31 dez<small>2026</small></div>
+          <div class="faltam">Faltam <b>28 dias</b> para a meta</div>
+        </div>
+        <div class="ring" style="--p:82"><div><b>82%</b><span>9 de 11 até a meta</span></div></div>
+      </div>
       <div class="mini">
         <div class="track"><div class="done" style="width:78.6%"></div><div class="done" style="left:78.6%;width:21.400000000000006%;background:rgba(255,255,255,.45);border-radius:0 6px 6px 0"></div><div class="pin" style="left:78.6%"></div></div>
         <div class="lbls"><span style="position:absolute;left:0">Hoje 03/12</span><span style="position:absolute;left:78.6%;transform:translateX(-100%);padding-right:14px;white-space:nowrap">9 de 11 até <b>25/12</b></span><span style="position:absolute;right:0"><b>Meta 31/12</b></span></div>
@@ -390,7 +406,7 @@ circle[data-open]:hover{stroke-width:20}
     <div class="tw"><table class="sched" id="sched"></table></div>
   </section>
 
-  <footer><span>Fontes: Painel de Metas 2026 · meta 07 (datas replanejadas, consultado em 03/12/2026 às 15h13) e ClickUp (meta Desmobilização Física 2.0)</span><span>Previsão = última data replanejada entre os 11 servidores a retirar</span></footer>
+  <footer><span>Fontes: Painel de Metas 2026 · meta 07 (datas replanejadas, consultado em 03/12/2026 às 15h16) e ClickUp (meta Desmobilização Física 2.0)</span><span>Previsão = última data replanejada entre os 11 servidores a retirar</span></footer>
 </div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true" role="dialog">
@@ -399,7 +415,7 @@ circle[data-open]:hover{stroke-width:20}
 </aside>
 <script>
 const CU='https://app.clickup.com/t/';
-// Datas replanejadas: Painel de Metas 2026, meta 07 (03/12/2026 às 15h13); srv-nvme-16 em 31/07/2027, a pedido
+// Datas replanejadas: Painel de Metas 2026, meta 07 (03/12/2026 às 15h16); srv-nvme-16 em 31/07/2027, a pedido
 const S=[
  {"n": "srv-nvme-13", "f": "Storage", "st": "Não iniciado", "p": "2026-12-04", "h": ["20/11/2026"], "id": "86aknxqvz"},
  {"n": "srv-nvme-14", "f": "Storage", "st": "Não iniciado", "p": "2026-12-04", "h": ["20/11/2026"], "id": "86aknxqx6"},

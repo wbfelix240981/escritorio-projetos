@@ -205,6 +205,7 @@ def main():
                  f'        <div class="lbls"><span style="position:absolute;left:0">Hoje {hoje.strftime('%d/%m')}</span>'
                  + (f'<span style="position:absolute;left:{pm}%;transform:translateX(-100%);padding-right:14px;white-space:nowrap">{len(no_prazo)} de {nR} até <b>{fmt(max_ok)}</b></span>' if max_ok and 14 < pm < 92 else '')
                  + f'<span style="position:absolute;right:0"><b>Meta {prazo.strftime('%d/%m')}</b></span></div>')
+    pct_ok = round(100 * len(no_prazo) / nR) if nR else 0
     _dm = (prazo - hoje).days
     dias_meta = 'Meta vencida' if _dm < 0 else ('A meta é hoje' if _dm == 0 else f'Faltam <b>{_dm} dias</b> para a meta')
     meta_txt = f'{prazo.day} {MESES[prazo.month-1]}<small>{prazo.year}</small>'
@@ -252,8 +253,13 @@ def main():
     </div>
     <div class="card forecast" data-open="aretirar">
       <div class="lbl">Meta de conclusão</div>
-      <div class="date">{meta_txt}</div>
-      <div class="faltam">{dias_meta}</div>
+      <div class="ftop">
+        <div>
+          <div class="date">{meta_txt}</div>
+          <div class="faltam">{dias_meta}</div>
+        </div>
+        <div class="ring" style="--p:{pct_ok}"><div><b>{pct_ok}%</b><span>{len(no_prazo)} de {nR} até a meta</span></div></div>
+      </div>
       <div class="mini">
         {mini_html}
       </div>
