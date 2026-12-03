@@ -134,7 +134,9 @@ def main():
     # ---- gráfico por data vigente
     cols = []
     for d in datas:
-        cols.append((d.strftime("%d/%m/%y") if d.year != hoje.year else d.strftime("%d/%m"), d.isoformat(),
+        _n = (d - hoje).days
+        _em = "hoje" if _n <= 0 else ("em 1 dia" if _n == 1 else f"em {_n} dias")
+        cols.append(((d.strftime("%d/%m/%y") if d.year != hoje.year else d.strftime("%d/%m")) + f"<em>{_em}</em>", d.isoformat(),
                      sum(1 for a in abertas if a["p"] == d), "d"))
     if sem_data:
         cols.append(("Sem data", "semdata", len(sem_data), "nd"))

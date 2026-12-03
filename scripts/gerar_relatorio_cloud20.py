@@ -112,15 +112,18 @@ def main():
 
     # ---- gráfico
     cols = [("Hoje", hoje.strftime("%d/%m"), "todos", total, nR, False)]
+    def em_dias(d):
+        n = (d - hoje).days
+        return "hoje" if n <= 0 else ("em 1 dia" if n == 1 else f"em {n} dias")
     restante = nR
     for d in datas:
         sai = sum(1 for s in R if s["p"] == d)
         restante -= sai
-        cols.append((fmt(d), f"{'sai 1' if sai == 1 else f'saem {sai}'}", "d" + d.isoformat(), restante + nM, restante, restante == 0))
+        cols.append((fmt(d) + f"<em>{em_dias(d)}</em>", f"{'sai 1' if sai == 1 else f'saem {sai}'}", "d" + d.isoformat(), restante + nM, restante, restante == 0))
     plot = ""
     for lbl, sub, op, tv, ret, goal in cols:
         hr, hm = round(100 * ret / total, 1), round(100 * nM / total, 1)
-        plot += (f'        <div class="col2{" goal" if goal else ""}" data-open="{op}">\n          <div class="stk">\n'
+        plot += (f'        <div class="col2{" goal" if goal else ""}{" sai" if op.startswith("d") and not goal else ""}" data-open="{op}">\n          <div class="stk">\n'
                  f'            <div class="tv">{tv}</div>\n            <div class="sr" style="height:{hr}%">{f"<span>{ret}</span>" if ret and hr > 9 else ""}</div>\n'
                  f'            <div class="sm" style="height:{hm}%"><span>{nM}</span></div>\n          </div>\n'
                  f'          <div class="bl2">{lbl}<small>{sub}</small></div>\n        </div>\n')
