@@ -11,6 +11,7 @@ import json, re, sys, urllib.request
 from datetime import datetime, timezone, timedelta, date
 from html import escape
 from pathlib import Path
+META_GERAL = date(2026, 12, 31)
 FAVICON = (Path(__file__).parent/'templates'/'favicon.html').read_text(encoding='utf-8')
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -116,7 +117,7 @@ def main():
     sem_data = [a for a in abertas if not a["p"]]
     datas = sorted({a["p"] for a in abertas if a["p"]})
     ultima = max(datas) if datas else None
-    prazo_meta = ms_to_date(meta["due"])
+    prazo_meta = META_GERAL  # meta geral definida: 31/12/2026 (a meta do Painel é 30/11/2026)
     atrasada = prazo_meta and prazo_meta < hoje
 
     def ordena(a):
@@ -183,7 +184,7 @@ def main():
                        f'<div style="height:10px;border-radius:999px;background:var(--bg);overflow:hidden"><div style="height:100%;width:{max(f["pct"],1)}%;background:{"#16a34a" if f["pct"]==100 else "var(--navy)"};border-radius:999px"></div></div></div>\n')
 
     # ---- textos
-    cor_dot, status_txt = ("#dc2626", "Prazo da meta vencido") if atrasada else ("#16a34a", "No prazo")
+    cor_dot, status_txt = ("#dc2626", "Prazo da meta vencido") if atrasada else (("#dc2626", f"Meta de {prazo_meta.strftime('%d/%m')} em risco") if (ultima and ultima > prazo_meta) else ("#16a34a", "No prazo"))
     frase = f"{len(concl)} de {tot} nodes concluídos."
     frase2 = ""
     if sem_data:

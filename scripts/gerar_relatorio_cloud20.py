@@ -11,6 +11,7 @@ import json, re, sys, urllib.request
 from datetime import datetime, timezone, timedelta, date
 from html import escape
 from pathlib import Path
+META_GERAL = date(2026, 12, 31)
 FAVICON = (Path(__file__).parent/'templates'/'favicon.html').read_text(encoding='utf-8')
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -52,7 +53,7 @@ def main():
     meta = next(m for m in carregar(local) if m["num"] == META_NUM)
     agora = datetime.now(BRT)
     hoje = agora.date()
-    prazo = d_ms(meta["due"])
+    prazo = META_GERAL  # meta geral definida: 31/12/2026
 
     def fmt(d):
         return d.strftime("%d/%m") if d.year == hoje.year else d.strftime("%d/%m/%y")
