@@ -122,7 +122,7 @@ def main():
         sai = sum(1 for s in R if s["p"] == d)
         restante -= sai
         if restante == 0:
-            cols.append(("Magazine Luiza<em>atendimento</em>", f"ficam {nM}", "magalu", restante + nM, restante, True))
+            cols.append(("Magazine Luiza", f"ficam {nM}", "magalu", restante + nM, restante, True))
         else:
             cols.append((fmt(d), f"{'migra 1' if sai == 1 else f'migram {sai}'}", "d" + d.isoformat(), restante + nM, restante, False))
     plot = ""
