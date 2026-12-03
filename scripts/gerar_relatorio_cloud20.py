@@ -93,13 +93,13 @@ def main():
 
     # ---- hero
     if risco:
-        h2 = f"{total} nodes na Cloud 2.0<br>{nR} serão migrados<br>{nM} permanecem para a Magalu"
+        h2 = f"{total} nodes na Cloud 2.0<br>{nR} serão migrados para Cloud 3.0<br>{nM} permanecem para a Magalu"
         status_txt, cor = f"Meta de {prazo.strftime('%d/%m')} em risco", "220,38,38"
         meses = round((ultima - prazo).days / 30.4)
         delta = (f"{meses} meses após o prazo da meta ({br(prazo)})" if meses >= 1 else f"{(ultima-prazo).days} dias após o prazo da meta ({br(prazo)})")
         delta_cor = "#f87171"
     else:
-        h2 = f"{total} nodes na Cloud 2.0<br>{nR} serão migrados<br>{nM} permanecem para a Magalu"
+        h2 = f"{total} nodes na Cloud 2.0<br>{nR} serão migrados para Cloud 3.0<br>{nM} permanecem para a Magalu"
         status_txt, cor = "No prazo", "22,163,74"
         delta = f"Antes da meta de {prazo.strftime('%d/%m')} · última saída: {R[-1]['n']}"
         delta_cor = "#4ade80"
