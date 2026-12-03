@@ -133,7 +133,7 @@ def main():
     if quebra:
         meses = max(2, round((datas[-1] - datas[-2]).days / 30.4))
         gap = (f'        <div class="brk" aria-hidden="true"><i class="zl"></i><i class="zr"></i>'
-               f'<span class="bp">{meses} meses<br>sem saídas</span></div>\n')
+               f'<span class="bp">{meses} meses</span></div>\n')
         i = plot.rindex('        <div class="col2')
         plot = plot[:i] + gap + plot[i:]
         ncols += 1
