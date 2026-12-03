@@ -217,11 +217,11 @@ def main():
     for _s in fora_prazo:
         _g.setdefault(_s["p"], []).append(_s["n"])
     _qtd_ok = str(nR) if len(no_prazo) == nR else f"{len(no_prazo)} de {nR}"
-    _rows = [f'<div class="sr1"><i style="background:#86efac"></i><span><b>Até {prazo:%d/%m}</b> · {_qtd_ok} migram</span></div>']
+    _rows = [f'<div class="sr1"><i style="background:#86efac"></i><span><b>Até {prazo:%d/%m}</b> · {_qtd_ok} migram para o novo ambiente</span></div>']
     for _d in sorted(_g):
         _n = _g[_d]
         _rows.append(f'<div class="sr1"><i style="background:#fb923c"></i><span><b>{br(_d)}</b> · {len(_n)} {"migra" if len(_n) == 1 else "migram"} depois da meta ({", ".join(_n)})</span></div>')
-    _rows.append(f'<div class="sr1"><i style="background:#f87171"></i><span><b>Sem prazo</b> · {nM} {"fica" if nM == 1 else "ficam"} para a Magazine Luiza</span></div>')
+    _rows.append(f'<div class="sr1"><i style="background:#f87171"></i><span><b>Sem prazo</b> · {nM} {"fica" if nM == 1 else "ficam"} para a Magazine Luiza por tempo indeterminado</span></div>')
     story_html = "".join(_rows)
     meta_txt = f'{prazo.day} {MESES[prazo.month-1]}<small>{prazo.year}</small>'
     if fora_prazo:
