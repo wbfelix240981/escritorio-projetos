@@ -104,6 +104,7 @@ def main():
         delta = f"Antes da meta de {prazo.strftime('%d/%m')} · última saída: {R[-1]['n']}"
         delta_cor = "#4ade80"
     cor_hex = "#dc2626" if risco else "#16a34a"
+    mag_chips = ''.join(f'<span>{escape(x["n"])}</span>' for x in M)
     mag_nomes = ", ".join(s["n"] for s in M)
     mag_nomes = mag_nomes.replace(", " + M[-1]["n"], " e " + M[-1]["n"]) if len(M) > 1 else mag_nomes
     # progresso da barra: de hoje até a previsão
@@ -239,7 +240,11 @@ def main():
         <div class="eyebrow">Resumo</div>
         <h2>{h2}</h2>
       </div>
-      <div class="objective" data-open="magalu" style="flex-wrap:wrap">Objetivo: <b>migrar {nR} nodes até {prazo.strftime('%d/%m')} (meta)</b><span style="flex-basis:100%;font-size:12.5px;color:#15803d;font-weight:600">✓ {nM} nodes permanecem para atender a Magalu, ainda sem prazo definido: {mag_nomes}</span></div>
+      <div class="objective obj2" data-open="magalu">
+        <div class="orow"><span class="olab">Objetivo</span><span class="otxt">Migrar <b>{nR} nodes</b> para a Cloud 3.0 até <b>{prazo.strftime('%d/%m')}</b> (meta)</span></div>
+        <div class="orow"><span class="olab ok">Magazine Luiza</span><span class="otxt">{nM} nodes permanecem para atendimento, <b>sem prazo definido</b></span></div>
+        <div class="chips2">{mag_chips}</div>
+      </div>
     </div>
     <div class="card forecast" data-open="aretirar">
       <div class="lbl">Meta de conclusão</div>

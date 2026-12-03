@@ -232,6 +232,13 @@ circle[data-open]:hover{stroke-width:20}
 .col2.sai .bl2 small{background:#dbeafe;color:#1d4ed8}
 .col2.goal .bl2 small{background:#dcfce7;color:#15803d}
 .plot{border-bottom:1.5px solid #c3c9d4}
+.obj2{flex-direction:column;align-items:stretch;gap:10px}
+.obj2 .orow{display:flex;align-items:baseline;gap:12px}
+.obj2 .olab{flex:none;min-width:112px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.obj2 .olab.ok{color:#15803d}
+.obj2 .otxt{font-size:13.5px;color:var(--ink)}
+.obj2 .chips2{display:flex;flex-wrap:wrap;gap:6px;padding-left:124px}
+.obj2 .chips2 span{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:#dcfce7;color:#15803d}
 .plot{grid-template-columns:repeat(6,1fr) 1.15fr 1fr!important}</style>
 </head>
 <body>
@@ -255,7 +262,11 @@ circle[data-open]:hover{stroke-width:20}
         <div class="eyebrow">Resumo</div>
         <h2>14 nodes na Cloud 2.0<br>11 serão migrados para Cloud 3.0<br>3 permanecem para a Magalu</h2>
       </div>
-      <div class="objective" data-open="magalu" style="flex-wrap:wrap">Objetivo: <b>migrar 11 nodes até 31/12 (meta)</b><span style="flex-basis:100%;font-size:12.5px;color:#15803d;font-weight:600">✓ 3 nodes permanecem para atender a Magalu, ainda sem prazo definido: br-sp-02-node06, srv-nvme-15 e srv-hdd-01</span></div>
+      <div class="objective obj2" data-open="magalu">
+        <div class="orow"><span class="olab">Objetivo</span><span class="otxt">Migrar <b>11 nodes</b> para a Cloud 3.0 até <b>31/12</b> (meta)</span></div>
+        <div class="orow"><span class="olab ok">Magazine Luiza</span><span class="otxt">3 nodes permanecem para atendimento, <b>sem prazo definido</b></span></div>
+        <div class="chips2"><span>br-sp-02-node06</span><span>srv-nvme-15</span><span>srv-hdd-01</span></div>
+      </div>
     </div>
     <div class="card forecast" data-open="aretirar">
       <div class="lbl">Meta de conclusão</div>
@@ -371,7 +382,7 @@ circle[data-open]:hover{stroke-width:20}
     <div class="tw"><table class="sched" id="sched"></table></div>
   </section>
 
-  <footer><span>Fontes: Painel de Metas 2026 · meta 07 (datas replanejadas, consultado em 03/12/2026 às 15h07) e ClickUp (meta Desmobilização Física 2.0)</span><span>Previsão = última data replanejada entre os 11 servidores a retirar</span></footer>
+  <footer><span>Fontes: Painel de Metas 2026 · meta 07 (datas replanejadas, consultado em 03/12/2026 às 15h09) e ClickUp (meta Desmobilização Física 2.0)</span><span>Previsão = última data replanejada entre os 11 servidores a retirar</span></footer>
 </div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true" role="dialog">
@@ -380,7 +391,7 @@ circle[data-open]:hover{stroke-width:20}
 </aside>
 <script>
 const CU='https://app.clickup.com/t/';
-// Datas replanejadas: Painel de Metas 2026, meta 07 (03/12/2026 às 15h07); srv-nvme-16 em 31/07/2027, a pedido
+// Datas replanejadas: Painel de Metas 2026, meta 07 (03/12/2026 às 15h09); srv-nvme-16 em 31/07/2027, a pedido
 const S=[
  {"n": "srv-nvme-13", "f": "Storage", "st": "Não iniciado", "p": "2026-12-04", "h": ["20/11/2026"], "id": "86aknxqvz"},
  {"n": "srv-nvme-14", "f": "Storage", "st": "Não iniciado", "p": "2026-12-04", "h": ["20/11/2026"], "id": "86aknxqx6"},

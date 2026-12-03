@@ -225,3 +225,10 @@ circle[data-open]:hover{stroke-width:20}
 .col2.sai .bl2 small{background:#dbeafe;color:#1d4ed8}
 .col2.goal .bl2 small{background:#dcfce7;color:#15803d}
 .plot{border-bottom:1.5px solid #c3c9d4}
+.obj2{flex-direction:column;align-items:stretch;gap:10px}
+.obj2 .orow{display:flex;align-items:baseline;gap:12px}
+.obj2 .olab{flex:none;min-width:112px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.obj2 .olab.ok{color:#15803d}
+.obj2 .otxt{font-size:13.5px;color:var(--ink)}
+.obj2 .chips2{display:flex;flex-wrap:wrap;gap:6px;padding-left:124px}
+.obj2 .chips2 span{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:#dcfce7;color:#15803d}
