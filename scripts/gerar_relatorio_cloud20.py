@@ -11,6 +11,7 @@ import json, re, sys, urllib.request
 from datetime import datetime, timezone, timedelta, date
 from html import escape
 from pathlib import Path
+FAVICON = (Path(__file__).parent/'templates'/'favicon.html').read_text(encoding='utf-8')
 
 RAIZ = Path(__file__).resolve().parent.parent
 URL = "https://raw.githubusercontent.com/wbfelix240981/Binario_Cloud_Metas_de_Diretorias/main/automation/rafael.json"
@@ -184,7 +185,8 @@ def main():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Desmobilização da Cloud 2.0 — Status executivo ({agora.strftime('%d/%m/%Y')})</title>
+<title>Binario Cloud | Relatório Desmobilização Cloud 2.0</title>
+{FAVICON}
 <style>{css}</style>
 </head>
 <body>
