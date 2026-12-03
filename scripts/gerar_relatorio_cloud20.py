@@ -148,7 +148,7 @@ def main():
     Cc = 2 * 3.14159265 * 56
     segs = [("andamento", "var(--acc)", andam + bloq, "Em andamento", "Migração iniciada"),
             ("naoiniciado", "var(--navy)", nini, "Não iniciados", f"Com data até {fmt(max((s['p'] for s in nini if s['p']), default=hoje))}"),
-            ("magalu", "#86efac", M, "Atendimento Magalu", "Permanecem na 2.0")]
+            ("magalu", "#f87171", M, "Atendimento Magalu", "Permanecem na 2.0")]
     off, circ, leg = 0.0, "", ""
     for op, cor_s, lst, nome, sub in segs:
         if not lst:
