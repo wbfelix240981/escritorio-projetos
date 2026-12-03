@@ -205,6 +205,8 @@ def main():
                  f'        <div class="lbls"><span style="position:absolute;left:0">Hoje {hoje.strftime('%d/%m')}</span>'
                  + (f'<span style="position:absolute;left:{pm}%;transform:translateX(-100%);padding-right:14px;white-space:nowrap">{len(no_prazo)} de {nR} até <b>{fmt(max_ok)}</b></span>' if max_ok and 14 < pm < 92 else '')
                  + f'<span style="position:absolute;right:0"><b>Meta {prazo.strftime('%d/%m')}</b></span></div>')
+    _dm = (prazo - hoje).days
+    dias_meta = 'Meta vencida' if _dm < 0 else ('A meta é hoje' if _dm == 0 else f'Faltam <b>{_dm} dias</b> para a meta')
     meta_txt = f'{prazo.day} {MESES[prazo.month-1]}<small>{prazo.year}</small>'
     if fora_prazo:
         delta_meta = f"{len(fora_prazo)} de {nR} fora da meta · última data {br(ultima)}"
@@ -234,10 +236,14 @@ def main():
 
   <section class="hero">
     <div class="card lead">
-      <div>
-        <div class="eyebrow">Resumo</div>
-        <h2>{h2}</h2>
+      <div class="eyebrow">Resumo</div>
+      <div class="flow">
+        <div class="st" data-open="todos"><b>{total}</b><span>nodes na Cloud 2.0</span></div>
+        <i class="arr">→</i>
+        <div class="st mig" data-open="aretirar"><b>{nR}</b><span>serão migrados para Cloud 3.0</span></div>
+        <div class="st mag" data-open="magalu"><b>{nM}</b><span>permanecem para a Magalu</span></div>
       </div>
+      <div class="split" aria-hidden="true"><i class="s1" style="flex:{nR}"></i><i class="s2" style="flex:{nM}"></i></div>
       <div class="objective obj2" data-open="magalu">
         <div class="orow"><span class="olab">Objetivo</span><span class="otxt">Migrar <b>{nR} nodes</b> para a Cloud 3.0 até <b>{prazo.strftime('%d/%m')}</b> (meta)</span></div>
         <div class="orow"><span class="olab ok">Magazine Luiza</span><span class="otxt">{nM} nodes permanecem para atendimento, <b>sem prazo definido</b></span></div>
@@ -247,6 +253,7 @@ def main():
     <div class="card forecast" data-open="aretirar">
       <div class="lbl">Meta de conclusão</div>
       <div class="date">{meta_txt}</div>
+      <div class="faltam">{dias_meta}</div>
       <div class="mini">
         {mini_html}
       </div>
