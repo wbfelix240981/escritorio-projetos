@@ -95,7 +95,7 @@ def main():
         h2 = f"{total} servidores na Cloud 2.0: {len(no_prazo)} saem até {fmt(max_ok)}, {len(fora_prazo)} saem depois e {nM} permanecem para a Magalu."
         status_txt, cor = f"Meta de {prazo.strftime('%d/%m')} em risco", "220,38,38"
         meses = round((ultima - prazo).days / 30.4)
-        delta = (f"{meses} meses após o prazo da meta ({br(prazo)}) · última saída: {R[-1]['n']}" if meses >= 1 else f"{(ultima-prazo).days} dias após o prazo da meta ({br(prazo)})")
+        delta = (f"{meses} meses após o prazo da meta ({br(prazo)})" if meses >= 1 else f"{(ultima-prazo).days} dias após o prazo da meta ({br(prazo)})")
         delta_cor = "#f87171"
     else:
         h2 = f"{total} servidores na Cloud 2.0: {nR} saem até {fmt(ultima)} e {nM} permanecem para a Magalu."
