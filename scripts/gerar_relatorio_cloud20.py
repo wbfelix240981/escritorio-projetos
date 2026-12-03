@@ -272,7 +272,7 @@ def main():
       <div class="plot">
         <div class="goalline" style="bottom:{gl}%"></div>
 {plot}      </div>
-      <div class="leg2"><span><i style="background:var(--navy)"></i>A retirar</span><span><i style="background:var(--s3)"></i>Atendimento Magalu (permanecem)</span><span><i style="background:none;border-top:2px dashed #16a34a;height:0;width:16px;border-radius:0"></i>Meta: {nM} servidores na 2.0</span>{leg_quebra}</div>
+      <div class="leg2"><span><i style="background:var(--navy)"></i>A retirar</span><span><i style="background:var(--s3)"></i>Atendimento Magalu (permanecem)</span><span><i style="background:none;border-top:2px dashed #16a34a;height:0;width:16px;border-radius:0"></i>Meta: {nM} servidores na 2.0</span></div>
     </div>
 
     <div class="card sec">
@@ -288,7 +288,6 @@ def main():
         <div class="dleg">
 {leg}        </div>
       </div>
-      <div class="callout" data-open="aretirar">Os {nR} servidores a retirar: {repl1} já foram replanejados ao menos uma vez; {repl2} deles, duas vezes ou mais.</div>
     </div>
   </section>
 
