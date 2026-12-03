@@ -179,7 +179,7 @@ def main():
         "andamento": ("Em andamento", f"{len(andam)} servidores em migração", "Migração já iniciada.", "R.filter(s=>s.st==='Em andamento')"),
         "bloqueados": ("Bloqueados", f"{len(bloq)} servidores com status bloqueado", "Status no Painel de Metas. " + lista_datas(bloq) + ".", "R.filter(s=>s.st==='Bloqueada')"),
         "magalu": ("Permanecem na Cloud 2.0", f"{nM} servidores para atender a Magalu",
-                   'Marcados como "Atendimento Magalu" no Painel de Metas: ' + mag_nomes + ". Não entram na contagem do projeto.", "S.filter(s=>s.m)"),
+                   "Atendimento Magazine Luiza · sem prazo definido · não entram na contagem do projeto", "S.filter(s=>s.m)"),
     }
     restante = nR
     for d in datas:

@@ -382,7 +382,7 @@ circle[data-open]:hover{stroke-width:20}
     <div class="tw"><table class="sched" id="sched"></table></div>
   </section>
 
-  <footer><span>Fontes: Painel de Metas 2026 · meta 07 (datas replanejadas, consultado em 03/12/2026 às 15h09) e ClickUp (meta Desmobilização Física 2.0)</span><span>Previsão = última data replanejada entre os 11 servidores a retirar</span></footer>
+  <footer><span>Fontes: Painel de Metas 2026 · meta 07 (datas replanejadas, consultado em 03/12/2026 às 15h10) e ClickUp (meta Desmobilização Física 2.0)</span><span>Previsão = última data replanejada entre os 11 servidores a retirar</span></footer>
 </div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true" role="dialog">
@@ -391,7 +391,7 @@ circle[data-open]:hover{stroke-width:20}
 </aside>
 <script>
 const CU='https://app.clickup.com/t/';
-// Datas replanejadas: Painel de Metas 2026, meta 07 (03/12/2026 às 15h09); srv-nvme-16 em 31/07/2027, a pedido
+// Datas replanejadas: Painel de Metas 2026, meta 07 (03/12/2026 às 15h10); srv-nvme-16 em 31/07/2027, a pedido
 const S=[
  {"n": "srv-nvme-13", "f": "Storage", "st": "Não iniciado", "p": "2026-12-04", "h": ["20/11/2026"], "id": "86aknxqvz"},
  {"n": "srv-nvme-14", "f": "Storage", "st": "Não iniciado", "p": "2026-12-04", "h": ["20/11/2026"], "id": "86aknxqx6"},
@@ -416,7 +416,7 @@ const G={
  "naoiniciado":{k:"Não iniciados",t:"4 servidores não iniciados",p:"Saem em 04/12, 25/12 e 01/01/27.",f:()=>R.filter(s=>s.st==='Não iniciado')},
  "andamento":{k:"Em andamento",t:"4 servidores em migração",p:"Migração já iniciada.",f:()=>R.filter(s=>s.st==='Em andamento')},
  "bloqueados":{k:"Bloqueados",t:"3 servidores com status bloqueado",p:"Status no Painel de Metas. Saem em 04/12, 18/12 e 31/07/27.",f:()=>R.filter(s=>s.st==='Bloqueada')},
- "magalu":{k:"Permanecem na Cloud 2.0",t:"3 servidores para atender a Magalu",p:"Marcados como \"Atendimento Magalu\" no Painel de Metas: br-sp-02-node06, srv-nvme-15 e srv-hdd-01. Não entram na contagem do projeto.",f:()=>S.filter(s=>s.m)},
+ "magalu":{k:"Permanecem na Cloud 2.0",t:"3 servidores para atender a Magalu",p:"Atendimento Magazine Luiza · sem prazo definido · não entram na contagem do projeto",f:()=>S.filter(s=>s.m)},
  "d2026-12-04":{k:"Lote de 04/12",t:"3 servidores saem em 04/12",p:"Restarão 8 servidores a retirar.",f:()=>R.filter(s=>s.p==='2026-12-04')},
  "d2026-12-07":{k:"Lote de 07/12",t:"1 servidor sai em 07/12",p:"Restarão 7 servidores a retirar.",f:()=>R.filter(s=>s.p==='2026-12-07')},
  "d2026-12-18":{k:"Lote de 18/12",t:"4 servidores saem em 18/12",p:"Restarão 3 servidores a retirar.",f:()=>R.filter(s=>s.p==='2026-12-18')},
