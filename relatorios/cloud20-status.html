@@ -265,6 +265,10 @@ circle[data-open]:hover{stroke-width:20}
 .forecast .ring{width:116px;height:116px}.forecast .ring>div{width:92px;height:92px}.forecast .ring b{font-size:24px}.forecast .ring span{font-size:10px;max-width:72px}
 .sec:has(.donutwrap){display:flex;flex-direction:column}
 .sec:has(.donutwrap) .donutwrap{margin:auto 0}
+.forecast .story{border-top:1px solid rgba(255,255,255,.14);padding-top:14px;display:flex;flex-direction:column;gap:9px}
+.forecast .sr1{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.35;color:#c4cbe0}
+.forecast .sr1 i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:5px}
+.forecast .sr1 b{color:#fff;font-weight:650}
 .plot{grid-template-columns:repeat(6,1fr) 1.15fr 1fr!important}</style>
 </head>
 <body>
@@ -309,6 +313,7 @@ circle[data-open]:hover{stroke-width:20}
         <div class="track"><div class="done" style="width:100%"></div><div class="done" style="left:100%;width:0%;background:rgba(255,255,255,.45);border-radius:0 6px 6px 0"></div><div class="pin" style="left:100%"></div></div>
         <div class="lbls"><span style="position:absolute;left:0">Hoje 03/12</span><span style="position:absolute;right:0"><b>Meta 31/12</b></span></div>
       </div>
+      <div class="story"><div class="sr1"><i style="background:#86efac"></i><span><b>Até 31/12</b> · 10 de 11 migram para a Cloud 3.0 (91%)</span></div><div class="sr1"><i style="background:#fb923c"></i><span><b>31/07/2027</b> · 1 migra depois da meta (srv-nvme-16)</span></div><div class="sr1"><i style="background:#60a5fa"></i><span><b>Sem prazo</b> · 3 ficam para a Magazine Luiza</span></div></div>
     </div>
   </section>
 
@@ -407,7 +412,7 @@ circle[data-open]:hover{stroke-width:20}
     <div class="tw"><table class="sched" id="sched"></table></div>
   </section>
 
-  <footer><span>Fontes: Painel de Metas 2026 · meta 07 (datas replanejadas, consultado em 03/12/2026 às 15h32) e ClickUp (meta Desmobilização Física 2.0)</span><span>Previsão = última data replanejada entre os 11 servidores a retirar</span></footer>
+  <footer><span>Fontes: Painel de Metas 2026 · meta 07 (datas replanejadas, consultado em 03/12/2026 às 15h34) e ClickUp (meta Desmobilização Física 2.0)</span><span>Previsão = última data replanejada entre os 11 servidores a retirar</span></footer>
 </div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true" role="dialog">
@@ -416,7 +421,7 @@ circle[data-open]:hover{stroke-width:20}
 </aside>
 <script>
 const CU='https://app.clickup.com/t/';
-// Datas replanejadas: Painel de Metas 2026, meta 07 (03/12/2026 às 15h32); srv-nvme-16 em 31/07/2027, a pedido
+// Datas replanejadas: Painel de Metas 2026, meta 07 (03/12/2026 às 15h34); srv-nvme-16 em 31/07/2027, a pedido
 const S=[
  {"n": "srv-nvme-13", "f": "Storage", "st": "Não iniciado", "p": "2026-12-04", "h": ["20/11/2026"], "id": "86aknxqvz"},
  {"n": "srv-nvme-14", "f": "Storage", "st": "Não iniciado", "p": "2026-12-04", "h": ["20/11/2026"], "id": "86aknxqx6"},

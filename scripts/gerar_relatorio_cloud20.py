@@ -208,6 +208,15 @@ def main():
     pct_ok = round(100 * len(no_prazo) / nR) if nR else 0
     _dm = (prazo - hoje).days
     dias_meta = 'Meta vencida' if _dm < 0 else ('A meta é hoje' if _dm == 0 else f'Faltam <b>{_dm} dias</b> para a meta')
+    _g = {}
+    for _s in fora_prazo:
+        _g.setdefault(_s["p"], []).append(_s["n"])
+    _rows = [f'<div class="sr1"><i style="background:#86efac"></i><span><b>Até {prazo:%d/%m}</b> · {len(no_prazo)} de {nR} migram para a Cloud 3.0 ({pct_ok}%)</span></div>']
+    for _d in sorted(_g):
+        _n = _g[_d]
+        _rows.append(f'<div class="sr1"><i style="background:#fb923c"></i><span><b>{br(_d)}</b> · {len(_n)} {"migra" if len(_n) == 1 else "migram"} depois da meta ({", ".join(_n)})</span></div>')
+    _rows.append(f'<div class="sr1"><i style="background:#60a5fa"></i><span><b>Sem prazo</b> · {nM} {"fica" if nM == 1 else "ficam"} para a Magazine Luiza</span></div>')
+    story_html = "".join(_rows)
     meta_txt = f'{prazo.day} {MESES[prazo.month-1]}<small>{prazo.year}</small>'
     if fora_prazo:
         delta_meta = f"{len(fora_prazo)} de {nR} fora da meta · última data {br(ultima)}"
@@ -263,6 +272,7 @@ def main():
       <div class="mini">
         {mini_html}
       </div>
+      <div class="story">{story_html}</div>
     </div>
   </section>
 
