@@ -311,7 +311,6 @@ def main():
     <div class="tw"><table class="sched" id="sched"></table></div>
   </section>
 
-  <footer><span>Fontes: Painel de Metas 2026 · meta 07 (datas replanejadas, consultado em {consultado}) e ClickUp (meta Desmobilização Física 2.0)</span><span>Previsão = última data replanejada entre os {nR} servidores a retirar</span></footer>
 </div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true" role="dialog">
