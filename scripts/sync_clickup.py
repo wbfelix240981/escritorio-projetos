@@ -213,6 +213,27 @@ def card_start(html, idx):
     return j if j != -1 else max(0, idx - 3400)
 
 
+# Projetos cujas datas das linhas "Início:"/"Previsão de término:" do modal foram definidas à mão (não sobrescrever).
+MODAL_LINHAS_MANUAIS = {"rareyu"}
+
+
+def patch_modal_rows(html, key, rotulo, valor_br):
+    """Atualiza no modal (bloco key:{...}) o texto '<rotulo>: dd/mm/aaaa' para ficar igual ao card."""
+    if key in MODAL_LINHAS_MANUAIS:
+        return html, False
+    marker = f"  {key}:{{"
+    midx = html.find(marker)
+    if midx == -1:
+        return html, False
+    nk = re.search(r"\n  [a-zA-Z0-9_]+:\{", html[midx + len(marker):])
+    end = midx + len(marker) + nk.start() if nk else min(len(html), midx + 4000)
+    block = html[midx:end]
+    new_block = re.sub(rf"{rotulo}: [0-9]{{2}}/[0-9]{{2}}/[0-9]{{4}}", f"{rotulo}: {valor_br}", block)
+    if new_block == block:
+        return html, False
+    return html[:midx] + new_block + html[end:], True
+
+
 def update_previsao(html, key, previsao):
     """
     Atualiza a 'Previsão término' no card (span.prazo-valor mais próximo do anchor
@@ -254,6 +275,8 @@ def update_previsao(html, key, previsao):
             html = html[:midx] + new_block + html[window_end:]
             changed = True
 
+    html, ch2 = patch_modal_rows(html, key, "Previsão de término", previsao_fmt)
+    changed = changed or ch2
     return html, changed
 
 
@@ -286,9 +309,11 @@ def update_inicio(html, key, inicio):
     m = ms[-1]
     novo = '<span class="inicio-valor">' + '/'.join(inicio.split('-')[::-1]) + '</span>'
     a, b = ws + m.start(), ws + m.end()
-    if html[a:b] == novo:
-        return html, False
-    return html[:a] + novo + html[b:], True
+    html_antes = html
+    if html[a:b] != novo:
+        html = html[:a] + novo + html[b:]
+    html, ch2 = patch_modal_rows(html, key, "Início", '/'.join(inicio.split('-')[::-1]))
+    return html, (html != html_antes)
 
 
 def calc_pct(tasks):

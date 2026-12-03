@@ -320,7 +320,7 @@ def main():
 </aside>
 <script>
 const CU='https://app.clickup.com/t/';
-// Datas replanejadas: Painel de Metas 2026, meta 07 ({consultado}); srv-nvme-16 em 31/07/2027, a pedido
+// Datas replanejadas: Painel de Metas 2026, meta 07 ({consultado}); srv-nvme-16 e srv-hdd-02 em 31/12/2026, a pedido
 const S=[
 {jsS}
 ];
