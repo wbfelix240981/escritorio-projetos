@@ -228,8 +228,6 @@ def main():
       <div><h1>Desmobilização da Cloud 2.0</h1><p>Status executivo para diretoria</p></div>
     </div>
     <div class="chips">
-      <span class="chip"><span class="dot" style="background:{cor_hex};box-shadow:0 0 0 4px rgba({cor},.15)"></span>Status <b>{status_txt}</b></span>
-      <span class="chip hint">Clique nos dados para ver os servidores</span>
       <span class="chip">Atualizado em <b>{quando}</b></span>
     </div>
   </div>
