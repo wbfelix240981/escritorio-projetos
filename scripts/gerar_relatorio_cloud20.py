@@ -244,7 +244,6 @@ def main():
     <div class="card forecast" data-open="aretirar">
       <div class="lbl">Meta de conclusão</div>
       <div class="date">{meta_txt}</div>
-      <span class="delta"><i style="background:{delta_cor}"></i>{escape(delta_meta)}</span>
       <div class="mini">
         {mini_html}
       </div>
