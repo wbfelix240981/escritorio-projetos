@@ -154,21 +154,6 @@ def main():
         sub = {"ok": "feitas", "nd": "sem prazo", "d": ("1 node" if n == 1 else f"{n} nodes")}[kind]
         plot += f'<div class="{cls}" data-open="{op}"><div class="stk"><div class="tv">{n}</div>{inner}</div><div class="bl2">{lbl}<small>{sub}</small></div></div>\n'
     ncols = len(cols)
-    # quebra de escala entre duas datas consecutivas muito distantes (> 30 dias)
-    gcols = ["1fr"] * ncols
-    for i in range(len(datas) - 1, 0, -1):
-        dd = (datas[i] - datas[i - 1]).days
-        if dd > 30:
-            meses = dd / 30.4
-            txt = f"{round(meses)} meses depois" if meses >= 1.5 else f"{dd} dias depois"
-            gap = f'<div class="brk" aria-hidden="true"><i class="zl"></i><i class="zr"></i><span class="bp">{txt}</span></div>\n'
-            lines = plot.split("\n")
-            k = [j for j, l in enumerate(lines) if l.startswith('<div class="col2')][i]
-            lines.insert(k, gap.rstrip("\n"))
-            plot = "\n".join(lines)
-            gcols.insert(i, "1fr")
-            ncols += 1
-    gtpl = " ".join(gcols)
 
     # ---- donut
     C = 2 * 3.14159265 * 56
@@ -214,7 +199,7 @@ def main():
     ult_nome = ", ".join(a["n"] for a in abertas if a["p"] == ultima) if ultima else ""
 
     css = BASE_CSS.read_text(encoding="utf-8")
-    extra_css = f".plot{{grid-template-columns:{gtpl}!important}}.hero .forecast .date{{font-size:48px}}"
+    extra_css = f".plot{{grid-template-columns:repeat({ncols},1fr)!important}}.hero .forecast .date{{font-size:48px}}"
 
     sched_tag = f"{tot} nodes"
     quando = agora.strftime("%d/%m/%Y, %Hh")
