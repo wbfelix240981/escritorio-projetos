@@ -287,7 +287,7 @@ def main():
       <div class="plot">
         <div class="goalline" style="bottom:{gl}%"></div>
 {plot}      </div>
-      <div class="leg2"><span><i style="background:var(--navy)"></i>A retirar</span><span><i style="background:var(--s3)"></i>Atendimento Magalu (permanecem)</span><span><i style="background:none;border-top:2px dashed #16a34a;height:0;width:16px;border-radius:0"></i>Meta: {nM} servidores na 2.0</span></div>
+      <div class="leg2"><span><i style="background:var(--navy)"></i>A retirar</span><span><i style="background:#f87171"></i>Atendimento Magalu (permanecem)</span><span><i style="background:none;border-top:2px dashed #dc2626;height:0;width:16px;border-radius:0"></i>Meta: {nM} servidores na 2.0</span></div>
     </div>
 
     <div class="card sec">

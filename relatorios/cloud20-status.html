@@ -200,14 +200,14 @@ circle[data-open]:hover{stroke-width:20}
 .tv{text-align:center;font-size:18px;font-weight:700;height:0;flex:none;position:relative;top:-30px;line-height:24px;overflow:visible}
 .sr,.sm{flex:none}
 .sr{background:var(--navy);border-radius:8px 8px 0 0;display:flex;align-items:flex-start;justify-content:center}
-.sm{background:var(--s3);display:flex;align-items:center;justify-content:center}
+.sm{background:#f87171;display:flex;align-items:center;justify-content:center}
 .col2.goal .sm{border-radius:8px 8px 0 0;background:#f87171}
 .sr span,.sm span{font-size:11.5px;font-weight:600;padding-top:5px}
 .sr span{color:#fff}.sm span{color:var(--sub);padding-top:0}
 .col2:hover .sr{filter:brightness(1.4)}
 .col2:hover .sm{filter:brightness(.95)}
 .col2.goal .tv{color:#b91c1c}
-.goalline{position:absolute;left:0;right:0;border-top:1.5px dashed #16a34a;z-index:1;pointer-events:none}
+.goalline{position:absolute;left:0;right:0;border-top:1.5px dashed #dc2626;z-index:1;pointer-events:none}
 .goalline span{position:absolute;right:0;top:-20px;font-size:11px;font-weight:600;color:#15803d;background:#fff;padding:0 4px}
 .bl2{position:absolute;bottom:-42px;text-align:center;font-size:12.5px;font-weight:600;white-space:nowrap}
 .bl2 small{display:block;font-size:11px;color:var(--mut);font-weight:500}
@@ -269,6 +269,7 @@ circle[data-open]:hover{stroke-width:20}
 .forecast .sr1{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.35;color:#c4cbe0}
 .forecast .sr1 i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:5px}
 .forecast .sr1 b{color:#fff;font-weight:650}
+.sm span,.col2.goal .sm span{color:#7f1d1d!important}
 .plot{grid-template-columns:repeat(7,1fr)!important}</style>
 </head>
 <body>
@@ -378,7 +379,7 @@ circle[data-open]:hover{stroke-width:20}
           <div class="bl2">Magazine Luiza<small>ficam 3</small></div>
         </div>
       </div>
-      <div class="leg2"><span><i style="background:var(--navy)"></i>A retirar</span><span><i style="background:var(--s3)"></i>Atendimento Magalu (permanecem)</span><span><i style="background:none;border-top:2px dashed #16a34a;height:0;width:16px;border-radius:0"></i>Meta: 3 servidores na 2.0</span></div>
+      <div class="leg2"><span><i style="background:var(--navy)"></i>A retirar</span><span><i style="background:#f87171"></i>Atendimento Magalu (permanecem)</span><span><i style="background:none;border-top:2px dashed #dc2626;height:0;width:16px;border-radius:0"></i>Meta: 3 servidores na 2.0</span></div>
     </div>
 
     <div class="card sec">
@@ -416,7 +417,7 @@ circle[data-open]:hover{stroke-width:20}
 </aside>
 <script>
 const CU='https://app.clickup.com/t/';
-// Datas replanejadas: Painel de Metas 2026, meta 07 (03/12/2026 às 16h32); srv-nvme-16 e srv-hdd-02 em 31/12/2026, a pedido
+// Datas replanejadas: Painel de Metas 2026, meta 07 (03/12/2026 às 16h44); srv-nvme-16 e srv-hdd-02 em 31/12/2026, a pedido
 const S=[
  {"n": "srv-nvme-13", "f": "Storage", "st": "Não iniciado", "p": "2026-12-04", "h": ["20/11/2026"], "id": "86aknxqvz"},
  {"n": "srv-nvme-14", "f": "Storage", "st": "Não iniciado", "p": "2026-12-04", "h": ["20/11/2026"], "id": "86aknxqx6"},
