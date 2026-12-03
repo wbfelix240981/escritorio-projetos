@@ -95,7 +95,7 @@ def main():
         h2 = f"{total} servidores na Cloud 2.0: {len(no_prazo)} saem até {fmt(max_ok)}, {len(fora_prazo)} saem depois e {nM} permanecem para a Magalu."
         status_txt, cor = f"Meta de {prazo.strftime('%d/%m')} em risco", "220,38,38"
         meses = round((ultima - prazo).days / 30.4)
-        delta = f"{meses} meses após a meta de {prazo.strftime('%d/%m')} · última saída: {R[-1]['n']}" if meses >= 1 else f"{(ultima-prazo).days} dias após a meta · última saída: {R[-1]['n']}"
+        delta = (f"{meses} meses após o prazo da meta ({br(prazo)}) · última saída: {R[-1]['n']}" if meses >= 1 else f"{(ultima-prazo).days} dias após o prazo da meta ({br(prazo)})")
         delta_cor = "#f87171"
     else:
         h2 = f"{total} servidores na Cloud 2.0: {nR} saem até {fmt(ultima)} e {nM} permanecem para a Magalu."
@@ -192,6 +192,12 @@ def main():
     quando = agora.strftime("%d/%m/%Y, %Hh")
     consultado = agora.strftime("%d/%m/%Y às %Hh%M")
 
+    if risco:
+        mini_html = (f'<div class="track"><div class="late" style="left:0"></div><div class="pin" style="left:0"></div></div>\n'
+                     f'        <div class="lbls"><span style="position:absolute;left:0">Hoje {hoje.strftime('%d/%m')}</span><span style="position:absolute;right:0"><b>{br(ultima)}</b></span></div>')
+    else:
+        mini_html = (f'<div class="track"><div class="done" style="width:100%"></div><div class="pin" style="left:100%"></div></div>\n'
+                     f'        <div class="lbls"><span style="position:absolute;left:0">Hoje {hoje.strftime('%d/%m')}</span><span style="position:absolute;right:0"><b>{br(ultima)}</b></span></div>')
     html = f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -225,12 +231,11 @@ def main():
       <div class="objective" data-open="magalu" style="flex-wrap:wrap">Objetivo: <b>Cloud 2.0 apenas com os {nM} servidores da Magalu</b><span style="flex-basis:100%;font-size:12.5px;color:#15803d;font-weight:600">✓ Permanecem para atender a Magalu: {mag_nomes}</span></div>
     </div>
     <div class="card forecast" data-open="aretirar">
-      <div class="lbl">Previsão de conclusão</div>
+      <div class="lbl">Última data replanejada</div>
       <div class="date">{ult_txt}</div>
       <span class="delta"><i style="background:{delta_cor}"></i>{escape(delta)}</span>
       <div class="mini">
-        <div class="track"><div class="done" style="width:{pct_marker}%"></div><div class="done" style="left:{pct_marker}%;width:{100-pct_marker}%;background:rgba(255,255,255,.45);border-radius:0 6px 6px 0"></div><div class="pin" style="left:{pct_marker}%"></div></div>
-        <div class="lbls"><span style="position:absolute;left:0">Hoje {hoje.strftime('%d/%m')}</span>{f'<span style="position:absolute;left:{pct_marker}%;transform:translateX(-50%)">{len(no_prazo)} de {nR} até <b>{fmt(max_ok)}</b></span>' if risco and max_ok and 12 < pct_marker < 80 else ''}<span style="position:absolute;right:0"><b>Previsão</b> {br(ultima)}</span></div>
+        {mini_html}
       </div>
     </div>
   </section>

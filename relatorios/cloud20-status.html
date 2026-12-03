@@ -245,7 +245,7 @@ circle[data-open]:hover{stroke-width:20}
     <div class="chips">
       <span class="chip"><span class="dot" style="background:#dc2626;box-shadow:0 0 0 4px rgba(220,38,38,.15)"></span>Status <b>Meta de 31/12 em risco</b></span>
       <span class="chip hint">Clique nos dados para ver os servidores</span>
-      <span class="chip">Atualizado em <b>03/12/2026, 11h</b></span>
+      <span class="chip">Atualizado em <b>03/12/2026, 13h</b></span>
     </div>
   </div>
 
@@ -258,12 +258,12 @@ circle[data-open]:hover{stroke-width:20}
       <div class="objective" data-open="magalu" style="flex-wrap:wrap">Objetivo: <b>Cloud 2.0 apenas com os 3 servidores da Magalu</b><span style="flex-basis:100%;font-size:12.5px;color:#15803d;font-weight:600">✓ Permanecem para atender a Magalu: br-sp-02-node06, srv-nvme-15 e srv-hdd-01</span></div>
     </div>
     <div class="card forecast" data-open="aretirar">
-      <div class="lbl">Previsão de conclusão</div>
+      <div class="lbl">Última data replanejada</div>
       <div class="date">31 jul<small>2027</small></div>
-      <span class="delta"><i style="background:#f87171"></i>7 meses após a meta de 31/12 · última saída: srv-nvme-16</span>
+      <span class="delta"><i style="background:#f87171"></i>7 meses após o prazo da meta (31/12/2026) · última saída: srv-nvme-16</span>
       <div class="mini">
-        <div class="track"><div class="done" style="width:9.2%"></div><div class="done" style="left:9.2%;width:90.8%;background:rgba(255,255,255,.45);border-radius:0 6px 6px 0"></div><div class="pin" style="left:9.2%"></div></div>
-        <div class="lbls"><span style="position:absolute;left:0">Hoje 03/12</span><span style="position:absolute;right:0"><b>Previsão</b> 31/07/2027</span></div>
+        <div class="track"><div class="late" style="left:0"></div><div class="pin" style="left:0"></div></div>
+        <div class="lbls"><span style="position:absolute;left:0">Hoje 03/12</span><span style="position:absolute;right:0"><b>31/07/2027</b></span></div>
       </div>
     </div>
   </section>
@@ -372,7 +372,7 @@ circle[data-open]:hover{stroke-width:20}
     <div class="tw"><table class="sched" id="sched"></table></div>
   </section>
 
-  <footer><span>Fontes: Painel de Metas 2026 · meta 07 (datas replanejadas, consultado em 03/12/2026 às 11h22) e ClickUp (meta Desmobilização Física 2.0)</span><span>Previsão = última data replanejada entre os 11 servidores a retirar</span></footer>
+  <footer><span>Fontes: Painel de Metas 2026 · meta 07 (datas replanejadas, consultado em 03/12/2026 às 13h13) e ClickUp (meta Desmobilização Física 2.0)</span><span>Previsão = última data replanejada entre os 11 servidores a retirar</span></footer>
 </div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true" role="dialog">
@@ -381,7 +381,7 @@ circle[data-open]:hover{stroke-width:20}
 </aside>
 <script>
 const CU='https://app.clickup.com/t/';
-// Datas replanejadas: Painel de Metas 2026, meta 07 (03/12/2026 às 11h22); srv-nvme-16 em 31/07/2027, a pedido
+// Datas replanejadas: Painel de Metas 2026, meta 07 (03/12/2026 às 13h13); srv-nvme-16 em 31/07/2027, a pedido
 const S=[
  {"n": "srv-nvme-13", "f": "Storage", "st": "Não iniciado", "p": "2026-12-04", "h": ["20/11/2026"], "id": "86aknxqvz"},
  {"n": "srv-nvme-14", "f": "Storage", "st": "Não iniciado", "p": "2026-12-04", "h": ["20/11/2026"], "id": "86aknxqx6"},
