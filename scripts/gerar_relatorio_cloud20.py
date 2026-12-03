@@ -258,7 +258,7 @@ def main():
           <div class="date">{meta_txt}</div>
           <div class="faltam">{dias_meta}</div>
         </div>
-        <div class="ring" style="--p:{pct_ok}"><div><b>{pct_ok}%</b><span>{len(no_prazo)} de {nR} até a meta</span></div></div>
+        <div class="ring" style="--p:{pct_ok}"><div><b>{pct_ok}%</b></div></div>
       </div>
       <div class="mini">
         {mini_html}
