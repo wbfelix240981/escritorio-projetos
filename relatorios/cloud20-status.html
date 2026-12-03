@@ -263,6 +263,8 @@ circle[data-open]:hover{stroke-width:20}
 .forecast .ftop .date{font-size:46px;white-space:nowrap}
 .forecast .ftop .date small{font-size:18px}
 .forecast .ring{width:116px;height:116px}.forecast .ring>div{width:92px;height:92px}.forecast .ring b{font-size:24px}.forecast .ring span{font-size:10px;max-width:72px}
+.sec:has(.donutwrap){display:flex;flex-direction:column}
+.sec:has(.donutwrap) .donutwrap{margin:auto 0}
 .plot{grid-template-columns:repeat(6,1fr) 1.15fr 1fr!important}</style>
 </head>
 <body>
@@ -271,7 +273,7 @@ circle[data-open]:hover{stroke-width:20}
   <div class="top">
     <div class="brand">
       <div class="logo">2.0</div>
-      <div><h1>Desmobilização da Cloud 2.0</h1><p>Status executivo para diretoria</p></div>
+      <div><h1>Desmobilização da Cloud 2.0</h1></div>
     </div>
     <div class="chips">
       <span class="chip">Atualizado em <b>03/12/2026, 15h</b></span>
@@ -391,10 +393,10 @@ circle[data-open]:hover{stroke-width:20}
           <div class="c"><b>14</b><span>servidores</span></div>
         </div>
         <div class="dleg">
-          <div class="dl" data-open="andamento"><i style="background:var(--acc)"></i><div><b>Em andamento</b><small>Migração iniciada</small></div><em>4</em></div>
-          <div class="dl" data-open="naoiniciado"><i style="background:var(--navy)"></i><div><b>Não iniciados</b><small>Com data até 01/01/27</small></div><em>4</em></div>
-          <div class="dl" data-open="bloqueados"><i style="background:var(--s2)"></i><div><b>Bloqueados</b><small>Com data até 31/07/27</small></div><em>3</em></div>
-          <div class="dl" data-open="magalu"><i style="background:#86efac"></i><div><b>Atendimento Magalu</b><small>Permanecem na 2.0</small></div><em>3</em></div>
+          <div class="dl" data-open="andamento"><i style="background:var(--acc)"></i><div><b>Em andamento</b></div><em>4</em></div>
+          <div class="dl" data-open="naoiniciado"><i style="background:var(--navy)"></i><div><b>Não iniciados</b></div><em>4</em></div>
+          <div class="dl" data-open="bloqueados"><i style="background:var(--s2)"></i><div><b>Bloqueados</b></div><em>3</em></div>
+          <div class="dl" data-open="magalu"><i style="background:#86efac"></i><div><b>Atendimento Magalu</b></div><em>3</em></div>
         </div>
       </div>
       <div class="callout" data-open="aretirar">Os 11 servidores a retirar: 11 já foram replanejados ao menos uma vez; 6 deles, duas vezes ou mais.</div>
@@ -406,7 +408,7 @@ circle[data-open]:hover{stroke-width:20}
     <div class="tw"><table class="sched" id="sched"></table></div>
   </section>
 
-  <footer><span>Fontes: Painel de Metas 2026 · meta 07 (datas replanejadas, consultado em 03/12/2026 às 15h19) e ClickUp (meta Desmobilização Física 2.0)</span><span>Previsão = última data replanejada entre os 11 servidores a retirar</span></footer>
+  <footer><span>Fontes: Painel de Metas 2026 · meta 07 (datas replanejadas, consultado em 03/12/2026 às 15h24) e ClickUp (meta Desmobilização Física 2.0)</span><span>Previsão = última data replanejada entre os 11 servidores a retirar</span></footer>
 </div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true" role="dialog">
@@ -415,7 +417,7 @@ circle[data-open]:hover{stroke-width:20}
 </aside>
 <script>
 const CU='https://app.clickup.com/t/';
-// Datas replanejadas: Painel de Metas 2026, meta 07 (03/12/2026 às 15h19); srv-nvme-16 em 31/07/2027, a pedido
+// Datas replanejadas: Painel de Metas 2026, meta 07 (03/12/2026 às 15h24); srv-nvme-16 em 31/07/2027, a pedido
 const S=[
  {"n": "srv-nvme-13", "f": "Storage", "st": "Não iniciado", "p": "2026-12-04", "h": ["20/11/2026"], "id": "86aknxqvz"},
  {"n": "srv-nvme-14", "f": "Storage", "st": "Não iniciado", "p": "2026-12-04", "h": ["20/11/2026"], "id": "86aknxqx6"},

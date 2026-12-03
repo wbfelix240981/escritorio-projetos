@@ -158,7 +158,7 @@ def main():
             continue
         ln = Cc * len(lst) / total
         circ += f'              <circle cx="75" cy="75" r="56" data-open="{op}" stroke="{cor_s}" stroke-dasharray="{max(ln-2,1):.1f} {Cc-max(ln-2,1):.1f}" stroke-dashoffset="{-off:.1f}"/>\n'
-        leg += f'          <div class="dl" data-open="{op}"><i style="background:{cor_s}"></i><div><b>{nome}</b><small>{sub}</small></div><em>{len(lst)}</em></div>\n'
+        leg += f'          <div class="dl" data-open="{op}"><i style="background:{cor_s}"></i><div><b>{nome}</b></div><em>{len(lst)}</em></div>\n'
         off += ln
     aria = ", ".join(f"{len(l)} {n.lower()}" for _, _, l, n, _ in segs if l)
 
@@ -228,7 +228,7 @@ def main():
   <div class="top">
     <div class="brand">
       <div class="logo">2.0</div>
-      <div><h1>Desmobilização da Cloud 2.0</h1><p>Status executivo para diretoria</p></div>
+      <div><h1>Desmobilização da Cloud 2.0</h1></div>
     </div>
     <div class="chips">
       <span class="chip">Atualizado em <b>{quando}</b></span>

@@ -256,3 +256,5 @@ circle[data-open]:hover{stroke-width:20}
 .forecast .ftop .date{font-size:46px;white-space:nowrap}
 .forecast .ftop .date small{font-size:18px}
 .forecast .ring{width:116px;height:116px}.forecast .ring>div{width:92px;height:92px}.forecast .ring b{font-size:24px}.forecast .ring span{font-size:10px;max-width:72px}
+.sec:has(.donutwrap){display:flex;flex-direction:column}
+.sec:has(.donutwrap) .donutwrap{margin:auto 0}
