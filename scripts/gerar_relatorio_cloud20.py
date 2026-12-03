@@ -125,6 +125,15 @@ def main():
                  f'            <div class="sm" style="height:{hm}%"><span>{nM}</span></div>\n          </div>\n'
                  f'          <div class="bl2">{lbl}<small>{sub}</small></div>\n        </div>\n')
     ncols = len(cols)
+    # quebra de escala: se a última data estiver muito distante da anterior, mostra "N meses depois"
+    quebra = len(datas) >= 2 and (datas[-1] - datas[-2]).days > 60
+    if quebra:
+        meses = max(2, round((datas[-1] - datas[-2]).days / 30.4))
+        gap = (f'        <div class="brk" aria-hidden="true"><i class="zl"></i><i class="zr"></i>'
+               f'<span class="bp">{meses} meses depois</span></div>\n')
+        i = plot.rindex('        <div class="col2')
+        plot = plot[:i] + gap + plot[i:]
+        ncols += 1
     gl = round(100 * nM / total, 1)
 
     # ---- donut
@@ -176,7 +185,7 @@ def main():
                                       f"R.filter(s=>s.p==='{d.isoformat()}')")
     jsG = ",\n".join(f" {json.dumps(k)}:{{k:{json.dumps(v[0], ensure_ascii=False)},t:{json.dumps(v[1], ensure_ascii=False)},p:{json.dumps(v[2], ensure_ascii=False)},f:()=>{v[3]}}}" for k, v in G.items())
 
-    css = CSS.read_text(encoding="utf-8") + f".plot{{grid-template-columns:repeat({ncols},1fr)!important}}"
+    css = CSS.read_text(encoding="utf-8") + (f".plot{{grid-template-columns:repeat({ncols-2},1fr) 1.15fr 1fr!important}}" if quebra else f".plot{{grid-template-columns:repeat({ncols},1fr)!important}}")
     quando = agora.strftime("%d/%m/%Y, %Hh")
     consultado = agora.strftime("%d/%m/%Y às %Hh%M")
 
