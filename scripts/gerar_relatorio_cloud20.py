@@ -150,7 +150,7 @@ def main():
     segs = [("andamento", "var(--acc)", andam, "Em andamento", "Migração iniciada"),
             ("naoiniciado", "var(--navy)", nini, "Não iniciados", f"Com data até {fmt(max((s['p'] for s in nini if s['p']), default=hoje))}"),
             ("bloqueados", "var(--s2)", bloq, "Bloqueados", f"Com data até {fmt(max((s['p'] for s in bloq if s['p']), default=hoje))}"),
-            ("magalu", "var(--s3)", M, "Atendimento Magalu", "Permanecem na 2.0")]
+            ("magalu", "#86efac", M, "Atendimento Magalu", "Permanecem na 2.0")]
     off, circ, leg = 0.0, "", ""
     for op, cor_s, lst, nome, sub in segs:
         if not lst:
@@ -256,7 +256,7 @@ def main():
     <div class="card kpi" data-open="andamento"><div class="l"><i style="background:var(--acc)"></i>Em andamento</div><div class="v">{len(andam)}</div><div class="n">{lista_datas(andam)}</div></div>
     <div class="card kpi" data-open="naoiniciado"><div class="l"><i style="background:var(--navy)"></i>Não iniciados</div><div class="v">{len(nini)}</div><div class="n">{lista_datas(nini)}</div></div>
     <div class="card kpi" data-open="bloqueados"><div class="l"><i style="background:var(--s2)"></i>Bloqueados</div><div class="v">{len(bloq)}</div><div class="n">{lista_datas(bloq)}</div></div>
-    <div class="card kpi" data-open="magalu"><div class="l"><i style="background:var(--s3)"></i>Atendimento Magalu</div><div class="v">{nM}</div><div class="n">Permanecem na 2.0</div></div>
+    <div class="card kpi" data-open="magalu"><div class="l"><i style="background:#86efac"></i>Atendimento Magalu</div><div class="v">{nM}</div><div class="n">Permanecem na 2.0</div></div>
   </section>
 
   <section class="row">
