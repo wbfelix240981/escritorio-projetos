@@ -268,7 +268,7 @@ def main():
 
   <section class="row">
     <div class="card sec">
-      <div class="sh"><div><h3>Servidores na Cloud 2.0 por data de saída</h3><p>Dos {total} de hoje até os {nM} que ficam para a Magalu · clique na barra para ver quem sai</p></div><span class="tag">{hoje.strftime('%d/%m')} – {fmt(ultima)}</span></div>
+      <div class="sh"><div><h3>Servidores na Cloud 2.0 por data de saída</h3><p>Dos {total} de hoje até os {nM} que ficam para a Magalu · clique na barra para ver quem sai</p></div></div>
       <div class="plot">
         <div class="goalline" style="bottom:{gl}%"></div>
 {plot}      </div>
