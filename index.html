@@ -1392,18 +1392,19 @@ body.role-comercial #drawer-trigger {
         </div>
       </div>
 
-      <!-- TRAPEZIO COMBUSTIVEIS E COMESTIVEIS LTDA (AGUARDANDO TM) -->
-      <div class="card anim card-novo">
-        <div class="card-accent accent-novo"></div>
+      <!-- TRAPEZIO COMBUSTIVEIS E COMESTIVEIS LTDA (HOLD) -->
+      <div class="card anim is-hold">
+        <div class="card-accent accent-hold"></div>
         <div class="card-header">
-          <span class="pill pill-novo">⏳ Aguardando TM</span>
+          <span class="pill pill-hold">⏸ Hold</span>
           <span class="card-pct">0%</span>
         </div>
         <div class="card-title">Trapézio Combustíveis e Comestíveis Ltda</div>
-        <div class="novo-info" data-desde="2026-11-27">⏳ Aguardando TM — projeto ainda não iniciado</div>
+        <div class="card-hold-motivo" style="font-size:11px;color:#64748b;margin:-2px 0 6px;font-weight:700;">⏸ Aguardando definição comercial</div>
+        <div class="novo-info" data-desde="2026-11-27">⏳ Aguardando definição comercial — projeto ainda não iniciado</div>
         <div class="card-footer">
-          <div class="bar-track"><div class="bar-fill fill-novo" data-pct="0"></div></div>
-          <button class="btn-det btn-det-off" type="button" tabindex="-1">Aguardando TM</button>
+          <div class="bar-track"><div class="bar-fill fill-hold" data-pct="0"></div></div>
+          <button class="btn-det" onclick="openModal('trapezio')">Ver detalhes <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9M7 2l4.5 4.5L7 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </div>
 
@@ -4545,6 +4546,21 @@ const P = {
         ['🛠️','Implantação: Não aplicável'],
         ['📈','Consumo: Não Faturado'],
         ['📍','Status atual: Projeto iniciado — 2% (aguardando criação da lista no ClickUp)'],
+      ]}
+    ],
+  },
+  trapezio:{
+    eye:'Projeto de Cliente', title:'Trapézio Combustíveis e Comestíveis Ltda', pct:0,
+    fc:'fill-hold', grad:'linear-gradient(90deg,#94a3b8,#cbd5e1)',
+    pill:'<span class="pill pill-hold">⏸ Hold</span>',
+    tags:[['Cliente','green'],['Hold','dark'],['0%','green']],
+    completed:null,previsao:null,
+    secs:[
+      {t:'Status', rows:[
+        ['⏸','Hold — aguardando definição comercial']
+      ]},
+      {t:'Resumo do Projeto', rows:[
+        ['🚀','Início: Não iniciado'],
       ]}
     ],
   },
