@@ -92,13 +92,13 @@ def main():
 
     # ---- hero
     if risco:
-        h2 = f"{total} servidores na Cloud 2.0: {len(no_prazo)} saem até {fmt(max_ok)}, {len(fora_prazo)} saem depois e {nM} permanecem para a Magalu."
+        h2 = f"{total} nodes na Cloud 2.0<br>{nR} serão migrados<br>{nM} permanecem para a Magalu"
         status_txt, cor = f"Meta de {prazo.strftime('%d/%m')} em risco", "220,38,38"
         meses = round((ultima - prazo).days / 30.4)
         delta = (f"{meses} meses após o prazo da meta ({br(prazo)})" if meses >= 1 else f"{(ultima-prazo).days} dias após o prazo da meta ({br(prazo)})")
         delta_cor = "#f87171"
     else:
-        h2 = f"{total} servidores na Cloud 2.0: {nR} saem até {fmt(ultima)} e {nM} permanecem para a Magalu."
+        h2 = f"{total} nodes na Cloud 2.0<br>{nR} serão migrados<br>{nM} permanecem para a Magalu"
         status_txt, cor = "No prazo", "22,163,74"
         delta = f"Antes da meta de {prazo.strftime('%d/%m')} · última saída: {R[-1]['n']}"
         delta_cor = "#4ade80"
@@ -230,7 +230,7 @@ def main():
         <div class="eyebrow">Resumo</div>
         <h2>{h2}</h2>
       </div>
-      <div class="objective" data-open="magalu" style="flex-wrap:wrap">Objetivo: <b>Cloud 2.0 apenas com os {nM} servidores da Magalu</b><span style="flex-basis:100%;font-size:12.5px;color:#15803d;font-weight:600">✓ Permanecem para atender a Magalu: {mag_nomes}</span></div>
+      <div class="objective" data-open="magalu" style="flex-wrap:wrap">Objetivo: <b>migrar {nR} nodes até {prazo.strftime('%d/%m')} (meta)</b><span style="flex-basis:100%;font-size:12.5px;color:#15803d;font-weight:600">✓ {nM} nodes permanecem para atender a Magalu, ainda sem prazo definido: {mag_nomes}</span></div>
     </div>
     <div class="card forecast" data-open="aretirar">
       <div class="lbl">Última data replanejada</div>
