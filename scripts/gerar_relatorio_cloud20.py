@@ -22,7 +22,7 @@ META_NUM = 7
 BRT = timezone(timedelta(hours=-3))
 
 # Ajustes manuais (a pedido) — têm prioridade sobre o Painel de Metas
-DATA_FORCADA = {"86aknxqzy": date(2027, 7, 31)}  # srv-nvme-16: "último dia de julho de 2027" (pedido de 01/12/2026)
+DATA_FORCADA = {"86aknxqzy": date(2027, 7, 31), "86aknxxa8": date(2026, 12, 31)}  # srv-nvme-16: "último dia de julho de 2027" (pedido de 01/12/2026); srv-hdd-02: 31/12/2026 (pedido de 03/12/2026, dentro da meta)
 OBS = {
     "srv-hdd-05": "Replanejado por atraso do srv-hdd-06.",
     "br-sp-02-node01": "Saiu de impedimento em 26/11; não fica para a Magalu.",
