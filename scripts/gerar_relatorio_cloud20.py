@@ -123,7 +123,7 @@ def main():
         if restante == 0:
             cols.append(("Magazine Luiza<em>atendimento</em>", f"ficam {nM}", "magalu", restante + nM, restante, True))
         else:
-            cols.append((fmt(d) + f"<em>{em_dias(d)}</em>", f"{'migra 1' if sai == 1 else f'migram {sai}'}", "d" + d.isoformat(), restante + nM, restante, False))
+            cols.append((fmt(d), f"{'migra 1' if sai == 1 else f'migram {sai}'}", "d" + d.isoformat(), restante + nM, restante, False))
     plot = ""
     for lbl, sub, op, tv, ret, goal in cols:
         hr, hm = round(100 * ret / total, 1), round(100 * nM / total, 1)

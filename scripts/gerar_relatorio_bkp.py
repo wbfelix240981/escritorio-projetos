@@ -139,7 +139,7 @@ def main():
     for d in datas:
         _n = (d - hoje).days
         _em = "hoje" if _n <= 0 else ("em 1 dia" if _n == 1 else f"em {_n} dias")
-        cols.append(((d.strftime("%d/%m/%y") if d.year != hoje.year else d.strftime("%d/%m")) + f"<em>{_em}</em>", d.isoformat(),
+        cols.append(((d.strftime("%d/%m/%y") if d.year != hoje.year else d.strftime("%d/%m")), d.isoformat(),
                      sum(1 for a in abertas if a["p"] == d), "d"))
     cols.append(("Concluídas", None, len(concl), "ok"))  # concluídas sempre no último pilar
     mx = max(c[2] for c in cols) or 1
