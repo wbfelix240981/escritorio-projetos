@@ -203,13 +203,21 @@ def main():
                  f'        <div class="lbls"><span style="position:absolute;left:0">Hoje {hoje:%d/%m}</span>'
                  + (f'<span style="position:absolute;left:{pm}%;transform:translateX(-100%);padding-right:14px;white-space:nowrap">{len(no_prazo)} de {nR} até <b>{fmt(max_ok)}</b></span>' if max_ok and 14 < pm < 92 else '')
                  + f'<span style="position:absolute;right:0"><b>Meta {prazo:%d/%m}</b></span></div>')
-    pct_ok = round(100 * len(no_prazo) / nR) if nR else 0
+    # % atual da meta (mesma regra do painel): só os que serão migrados, sem os "fora_pct" (Atendimento Magalu)
+    _soma = 0.0
+    for _f in meta["fases"]:
+        _base = [a for a in _f.get("ativ", []) if not a.get("fora_pct")]
+        if _f.get("status") == "shipped":
+            _soma += 1
+        elif _base:
+            _soma += sum(1 for a in _base if a["status"] == "shipped") / len(_base)
+    pct_ok = round(100 * _soma / len(meta["fases"])) if meta["fases"] else 0
     _dm = (prazo - hoje).days
     dias_meta = 'Meta vencida' if _dm < 0 else ('A meta é hoje' if _dm == 0 else f'Faltam <b>{_dm} dias</b> para a meta')
     _g = {}
     for _s in fora_prazo:
         _g.setdefault(_s["p"], []).append(_s["n"])
-    _rows = [f'<div class="sr1"><i style="background:#86efac"></i><span><b>Até {prazo:%d/%m}</b> · {len(no_prazo)} de {nR} migram para a Cloud 3.0 ({pct_ok}%)</span></div>']
+    _rows = [f'<div class="sr1"><i style="background:#86efac"></i><span><b>Até {prazo:%d/%m}</b> · {len(no_prazo)} de {nR} migram · hoje {pct_ok}% concluído</span></div>']
     for _d in sorted(_g):
         _n = _g[_d]
         _rows.append(f'<div class="sr1"><i style="background:#fb923c"></i><span><b>{br(_d)}</b> · {len(_n)} {"migra" if len(_n) == 1 else "migram"} depois da meta ({", ".join(_n)})</span></div>')
