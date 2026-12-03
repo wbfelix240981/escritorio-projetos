@@ -202,9 +202,9 @@ def main():
     span_m = max((prazo - hoje).days, 1)
     pm = min(100, max(0, round(100 * (max_ok - hoje).days / span_m, 1))) if max_ok else 0
     mini_html = (f'<div class="track"><div class="done" style="width:{pm}%"></div><div class="done" style="left:{pm}%;width:{100-pm}%;background:rgba(255,255,255,.45);border-radius:0 6px 6px 0"></div><div class="pin" style="left:{pm}%"></div></div>\n'
-                 f'        <div class="lbls"><span style="position:absolute;left:0">Hoje {hoje.strftime('%d/%m')}</span>'
+                 f'        <div class="lbls"><span style="position:absolute;left:0">Hoje {hoje:%d/%m}</span>'
                  + (f'<span style="position:absolute;left:{pm}%;transform:translateX(-100%);padding-right:14px;white-space:nowrap">{len(no_prazo)} de {nR} até <b>{fmt(max_ok)}</b></span>' if max_ok and 14 < pm < 92 else '')
-                 + f'<span style="position:absolute;right:0"><b>Meta {prazo.strftime('%d/%m')}</b></span></div>')
+                 + f'<span style="position:absolute;right:0"><b>Meta {prazo:%d/%m}</b></span></div>')
     pct_ok = round(100 * len(no_prazo) / nR) if nR else 0
     _dm = (prazo - hoje).days
     dias_meta = 'Meta vencida' if _dm < 0 else ('A meta é hoje' if _dm == 0 else f'Faltam <b>{_dm} dias</b> para a meta')

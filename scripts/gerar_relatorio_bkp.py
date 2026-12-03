@@ -201,9 +201,9 @@ def main():
     pm = min(100, max(0, round(100 * (ult_ok - hoje).days / span_m, 1))) if ult_ok else 0
     n_ok = len(concl) + len(ate)
     mini_html = (f'<div class="track"><div class="done" style="width:{pm}%"></div><div class="done" style="left:{pm}%;width:{100-pm}%;background:rgba(255,255,255,.45);border-radius:0 6px 6px 0"></div><div class="pin" style="left:{pm}%"></div></div>\n'
-                 f'        <div class="lbls"><span style="position:absolute;left:0">Hoje {hoje.strftime('%d/%m')}</span>'
+                 f'        <div class="lbls"><span style="position:absolute;left:0">Hoje {hoje:%d/%m}</span>'
                  + (f'<span style="position:absolute;left:{pm}%;transform:translateX(-100%);padding-right:14px;white-space:nowrap">{n_ok} de {tot} até <b>{br(ult_ok)}</b></span>' if ult_ok and 14 < pm < 92 else '')
-                 + f'<span style="position:absolute;right:0"><b>Meta {prazo_meta.strftime('%d/%m')}</b></span></div>')
+                 + f'<span style="position:absolute;right:0"><b>Meta {prazo_meta:%d/%m}</b></span></div>')
     ult_nome = ", ".join(a["n"] for a in abertas if a["p"] == ultima) if ultima else ""
 
     css = BASE_CSS.read_text(encoding="utf-8")
@@ -268,7 +268,7 @@ def main():
 
   <section class="row">
     <div class="card sec">
-      <div class="sh"><div><h3>Nodes abertos por data final</h3><p>Data replanejada atual no Painel de Metas · clique na barra para ver quais</p></div><span class="tag">{hoje.strftime('%d/%m')} – {br(ultima)}</span></div>
+      <div class="sh"><div><h3>Nodes abertos por data final</h3><p>Data replanejada atual no Painel de Metas · clique na barra para ver quais</p></div><span class="tag">{hoje:%d/%m} – {br(ultima)}</span></div>
       <div class="plot">
 {plot}      </div>
     </div>
