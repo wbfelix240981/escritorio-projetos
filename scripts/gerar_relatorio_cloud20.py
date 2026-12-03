@@ -253,14 +253,6 @@ def main():
     </div>
   </section>
 
-  <section class="kpis k5">
-    <div class="card kpi" data-open="todos"><div class="l"><i style="background:var(--ink)"></i>Total de servidores</div><div class="v">{total}</div><div class="n">Na Cloud 2.0 hoje</div></div>
-    <div class="card kpi" data-open="andamento"><div class="l"><i style="background:var(--acc)"></i>Em andamento</div><div class="v">{len(andam)}</div><div class="n">{lista_datas(andam)}</div></div>
-    <div class="card kpi" data-open="naoiniciado"><div class="l"><i style="background:var(--navy)"></i>Não iniciados</div><div class="v">{len(nini)}</div><div class="n">{lista_datas(nini)}</div></div>
-    <div class="card kpi" data-open="bloqueados"><div class="l"><i style="background:var(--s2)"></i>Bloqueados</div><div class="v">{len(bloq)}</div><div class="n">{lista_datas(bloq)}</div></div>
-    <div class="card kpi" data-open="magalu"><div class="l"><i style="background:#86efac"></i>Atendimento Magalu</div><div class="v">{nM}</div><div class="n">Permanecem na 2.0</div></div>
-  </section>
-
   <section class="row">
     <div class="card sec">
       <div class="sh"><div><h3>Servidores na Cloud 2.0 por data de saída</h3><p>Dos {total} de hoje até os {nM} que ficam para a Magalu · clique na barra para ver quem sai</p></div><span class="tag">{hoje.strftime('%d/%m')} – {fmt(ultima)}</span></div>
