@@ -216,7 +216,7 @@ def main():
     _g = {}
     for _s in fora_prazo:
         _g.setdefault(_s["p"], []).append(_s["n"])
-    _rows = [f'<div class="sr1"><i style="background:#86efac"></i><span><b>Até {prazo:%d/%m}</b> · {len(no_prazo)} de {nR} migram · hoje {pct_ok}% concluído</span></div>']
+    _rows = [f'<div class="sr1"><i style="background:#86efac"></i><span><b>Até {prazo:%d/%m}</b> · {len(no_prazo)} de {nR} migram</span></div>']
     for _d in sorted(_g):
         _n = _g[_d]
         _rows.append(f'<div class="sr1"><i style="background:#fb923c"></i><span><b>{br(_d)}</b> · {len(_n)} {"migra" if len(_n) == 1 else "migram"} depois da meta ({", ".join(_n)})</span></div>')
@@ -272,7 +272,6 @@ def main():
           <div class="date">{meta_txt}</div>
           <div class="faltam">{dias_meta}</div>
         </div>
-        <div class="ring" style="--p:{pct_ok}"><div><b>{pct_ok}%</b></div></div>
       </div>
       <div class="mini">
         {mini_html}
