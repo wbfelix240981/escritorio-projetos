@@ -129,14 +129,16 @@ def main():
                  f'          <div class="bl2">{lbl}<small>{sub}</small></div>\n        </div>\n')
     ncols = len(cols)
     # quebra de escala: se a última data estiver muito distante da anterior, mostra "N meses depois"
+    leg_quebra = ''
     quebra = len(datas) >= 2 and (datas[-1] - datas[-2]).days > 60
     if quebra:
         meses = max(2, round((datas[-1] - datas[-2]).days / 30.4))
         gap = (f'        <div class="brk" aria-hidden="true"><i class="zl"></i><i class="zr"></i>'
-               f'<span class="bp">{meses} meses</span></div>\n')
+               f'</div>\n')
         i = plot.rindex('        <div class="col2')
         plot = plot[:i] + gap + plot[i:]
         ncols += 1
+        leg_quebra = f'<span><i style="background:none;border-left:2px dashed #9aa3b2;height:12px;width:0;border-radius:0"></i>Intervalo de {meses} meses sem saídas (de {fmt(datas[-2])} a {fmt(datas[-1])})</span>'
     gl = round(100 * nM / total, 1)
 
     # ---- donut
@@ -254,7 +256,7 @@ def main():
       <div class="plot">
         <div class="goalline" style="bottom:{gl}%"></div>
 {plot}      </div>
-      <div class="leg2"><span><i style="background:var(--navy)"></i>A retirar</span><span><i style="background:var(--s3)"></i>Atendimento Magalu (permanecem)</span><span><i style="background:none;border-top:2px dashed #16a34a;height:0;width:16px;border-radius:0"></i>Meta: {nM} servidores na 2.0</span></div>
+      <div class="leg2"><span><i style="background:var(--navy)"></i>A retirar</span><span><i style="background:var(--s3)"></i>Atendimento Magalu (permanecem)</span><span><i style="background:none;border-top:2px dashed #16a34a;height:0;width:16px;border-radius:0"></i>Meta: {nM} servidores na 2.0</span>{leg_quebra}</div>
     </div>
 
     <div class="card sec">
