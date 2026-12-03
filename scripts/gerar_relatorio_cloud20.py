@@ -221,7 +221,7 @@ def main():
     for _d in sorted(_g):
         _n = _g[_d]
         _rows.append(f'<div class="sr1"><i style="background:#fb923c"></i><span><b>{br(_d)}</b> · {len(_n)} {"migra" if len(_n) == 1 else "migram"} depois da meta ({", ".join(_n)})</span></div>')
-    _rows.append(f'<div class="sr1"><i style="background:#f87171"></i><span><b>Sem prazo</b> · {nM} {"fica" if nM == 1 else "ficam"} para a Magazine Luiza por tempo indeterminado</span></div>')
+    _rows.append(f'<div class="sr1"><i style="background:#f87171"></i><span><b>Sem prazo</b> · {nM} {"fica" if nM == 1 else "ficam"} para a Magazine Luiza, sem prazo definido</span></div>')
     story_html = "".join(_rows)
     meta_txt = f'{prazo.day} {MESES[prazo.month-1]}<small>{prazo.year}</small>'
     if fora_prazo:
