@@ -386,11 +386,10 @@ circle[data-open]:hover{stroke-width:20}
       <div class="sh"><div><h3>Servidores na Cloud 2.0</h3><p>14 hoje, por status no Painel de Metas</p></div></div>
       <div class="donutwrap">
         <div class="donut" data-open="todos">
-          <svg viewBox="0 0 150 150" width="150" height="150" role="img" aria-label="14 servidores: 4 em andamento, 4 não iniciados, 3 bloqueados, 3 atendimento magalu">
+          <svg viewBox="0 0 150 150" width="150" height="150" role="img" aria-label="14 servidores: 4 em andamento, 7 não iniciados, 3 atendimento magalu">
             <g transform="rotate(-90 75 75)" fill="none" stroke-width="16">
               <circle cx="75" cy="75" r="56" data-open="andamento" stroke="var(--acc)" stroke-dasharray="98.5 253.3" stroke-dashoffset="-0.0"/>
-              <circle cx="75" cy="75" r="56" data-open="naoiniciado" stroke="var(--navy)" stroke-dasharray="98.5 253.3" stroke-dashoffset="-100.5"/>
-              <circle cx="75" cy="75" r="56" data-open="bloqueados" stroke="var(--s2)" stroke-dasharray="73.4 278.5" stroke-dashoffset="-201.1"/>
+              <circle cx="75" cy="75" r="56" data-open="naoiniciado" stroke="var(--navy)" stroke-dasharray="173.9 177.9" stroke-dashoffset="-100.5"/>
               <circle cx="75" cy="75" r="56" data-open="magalu" stroke="#86efac" stroke-dasharray="73.4 278.5" stroke-dashoffset="-276.5"/>
             </g>
           </svg>
@@ -398,8 +397,7 @@ circle[data-open]:hover{stroke-width:20}
         </div>
         <div class="dleg">
           <div class="dl" data-open="andamento"><i style="background:var(--acc)"></i><div><b>Em andamento</b></div><em>4</em></div>
-          <div class="dl" data-open="naoiniciado"><i style="background:var(--navy)"></i><div><b>Não iniciados</b></div><em>4</em></div>
-          <div class="dl" data-open="bloqueados"><i style="background:var(--s2)"></i><div><b>Bloqueados</b></div><em>3</em></div>
+          <div class="dl" data-open="naoiniciado"><i style="background:var(--navy)"></i><div><b>Não iniciados</b></div><em>7</em></div>
           <div class="dl" data-open="magalu"><i style="background:#86efac"></i><div><b>Atendimento Magalu</b></div><em>3</em></div>
         </div>
       </div>
@@ -411,7 +409,7 @@ circle[data-open]:hover{stroke-width:20}
     <div class="tw"><table class="sched" id="sched"></table></div>
   </section>
 
-  <footer><span>Fontes: Painel de Metas 2026 · meta 07 (datas replanejadas, consultado em 03/12/2026 às 15h40) e ClickUp (meta Desmobilização Física 2.0)</span><span>Previsão = última data replanejada entre os 11 servidores a retirar</span></footer>
+  <footer><span>Fontes: Painel de Metas 2026 · meta 07 (datas replanejadas, consultado em 03/12/2026 às 15h45) e ClickUp (meta Desmobilização Física 2.0)</span><span>Previsão = última data replanejada entre os 11 servidores a retirar</span></footer>
 </div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-hidden="true" role="dialog">
@@ -420,7 +418,7 @@ circle[data-open]:hover{stroke-width:20}
 </aside>
 <script>
 const CU='https://app.clickup.com/t/';
-// Datas replanejadas: Painel de Metas 2026, meta 07 (03/12/2026 às 15h40); srv-nvme-16 em 31/07/2027, a pedido
+// Datas replanejadas: Painel de Metas 2026, meta 07 (03/12/2026 às 15h45); srv-nvme-16 em 31/07/2027, a pedido
 const S=[
  {"n": "srv-nvme-13", "f": "Storage", "st": "Não iniciado", "p": "2026-12-04", "h": ["20/11/2026"], "id": "86aknxqvz"},
  {"n": "srv-nvme-14", "f": "Storage", "st": "Não iniciado", "p": "2026-12-04", "h": ["20/11/2026"], "id": "86aknxqx6"},
@@ -440,9 +438,9 @@ const S=[
 const br=d=>d?d.split('-').reverse().join('/'):'—';
 const R=S.filter(s=>!s.m);
 const G={
- "todos":{k:"Total",t:"14 servidores na Cloud 2.0",p:"4 em andamento, 4 não iniciados, 3 bloqueados e 3 de atendimento Magalu.",f:()=>S},
+ "todos":{k:"Total",t:"14 servidores na Cloud 2.0",p:"4 em andamento, 7 não iniciados e 3 de atendimento Magalu.",f:()=>S},
  "aretirar":{k:"Servidores a retirar",t:"11 servidores a retirar",p:"Última data replanejada: 31/12/2026.",f:()=>R},
- "naoiniciado":{k:"Não iniciados",t:"4 servidores não iniciados",p:"Saem em 04/12, 25/12 e 31/12.",f:()=>R.filter(s=>s.st==='Não iniciado')},
+ "naoiniciado":{k:"Não iniciados",t:"7 servidores não iniciados",p:"Saem em 04/12, 18/12, 25/12 e 31/12.",f:()=>R.filter(s=>s.st==='Não iniciado'||s.st==='Bloqueada')},
  "andamento":{k:"Em andamento",t:"4 servidores em migração",p:"Migração já iniciada.",f:()=>R.filter(s=>s.st==='Em andamento')},
  "bloqueados":{k:"Bloqueados",t:"3 servidores com status bloqueado",p:"Status no Painel de Metas. Saem em 04/12, 18/12 e 31/12.",f:()=>R.filter(s=>s.st==='Bloqueada')},
  "magalu":{k:"Permanecem na Cloud 2.0",t:"3 servidores para atender a Magalu",p:"Atendimento Magazine Luiza · sem prazo definido · não entram na contagem do projeto",f:()=>S.filter(s=>s.m)},
