@@ -16,6 +16,8 @@ FAVICON = (Path(__file__).parent/'templates'/'favicon.html').read_text(encoding=
 
 RAIZ = Path(__file__).resolve().parent.parent
 URL = "https://raw.githubusercontent.com/wbfelix240981/Binario_Cloud_Metas_de_Diretorias/main/automation/rafael.json"
+# Em manutenção: enquanto True, o relatório publica só a página de aviso (mude para False para voltar ao relatório completo).
+MANUTENCAO = True
 SAIDA = RAIZ / "relatorios" / "bkp-fases-4-5.html"
 BASE_CSS = RAIZ / "scripts" / "templates" / "relatorio.css"
 META_NUM = 6
@@ -41,7 +43,35 @@ def carregar(local=None):
         return json.load(r)
 
 
+def pagina_manutencao():
+    agora = datetime.now(BRT)
+    html = f'''<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binario Cloud | Relatório BKP — Em manutenção</title>
+{FAVICON}
+<style>
+*{{box-sizing:border-box}}body{{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f4f6fa;font-family:Inter,'Segoe UI',system-ui,sans-serif;color:#0f1b3d}}
+.box{{max-width:460px;margin:24px;padding:44px 40px;background:#fff;border:1px solid #e3e8f0;border-radius:20px;text-align:center;box-shadow:0 10px 30px rgba(15,27,61,.06)}}
+.ic{{width:64px;height:64px;margin:0 auto 20px;border-radius:50%;background:#fff4d6;display:flex;align-items:center;justify-content:center;font-size:30px}}
+h1{{margin:0 0 10px;font-size:24px;letter-spacing:-.01em}}p{{margin:0;color:#5b6b80;font-size:15px;line-height:1.5}}
+.up{{margin-top:24px;font-size:12px;color:#8a97ab}}
+</style>
+</head>
+<body>
+<div class="box"><div class="ic">🛠️</div><h1>Relatório em manutenção</h1><p>O relatório de Migração do legado de backup (Fases 4 e 5) está passando por ajustes e voltará em breve.</p><div class="up">Atualizado em {agora.strftime('%d/%m/%Y, %Hh')}</div></div>
+</body>
+</html>
+'''
+    SAIDA.write_text(html, encoding="utf-8")
+    print(f"OK {SAIDA} — página de manutenção")
+
+
 def main():
+    if MANUTENCAO:
+        return pagina_manutencao()
     local = sys.argv[sys.argv.index("--local") + 1] if "--local" in sys.argv else None
     metas = carregar(local)
     meta = next(m for m in metas if m["num"] == META_NUM)
