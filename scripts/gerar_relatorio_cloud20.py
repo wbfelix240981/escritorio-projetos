@@ -146,9 +146,8 @@ def main():
 
     # ---- donut
     Cc = 2 * 3.14159265 * 56
-    segs = [("andamento", "var(--acc)", andam, "Em andamento", "Migração iniciada"),
+    segs = [("andamento", "var(--acc)", andam + bloq, "Em andamento", "Migração iniciada"),
             ("naoiniciado", "var(--navy)", nini, "Não iniciados", f"Com data até {fmt(max((s['p'] for s in nini if s['p']), default=hoje))}"),
-            ("bloqueados", "var(--s2)", bloq, "Bloqueados", f"Com data até {fmt(max((s['p'] for s in bloq if s['p']), default=hoje))}"),
             ("magalu", "#86efac", M, "Atendimento Magalu", "Permanecem na 2.0")]
     off, circ, leg = 0.0, "", ""
     for op, cor_s, lst, nome, sub in segs:
@@ -170,11 +169,11 @@ def main():
                                        **({"obs": s["obs"]} if s["obs"] else {})}, ensure_ascii=False) for s in S)
     G = {
         "todos": ("Total", f"{total} servidores na Cloud 2.0",
-                  f"{len(andam)} em andamento, {len(nini)} não iniciados, {len(bloq)} bloqueados e {nM} de atendimento Magalu.", "S"),
+                  f"{len(andam) + len(bloq)} em andamento, {len(nini)} não iniciados e {nM} de atendimento Magalu.", "S"),
         "aretirar": ("Servidores a retirar", f"{nR} servidores a retirar",
                      f"Última data replanejada: {br(ultima)}.", "R"),
         "naoiniciado": ("Não iniciados", f"{len(nini)} servidores não iniciados", lista_datas(nini) + ".", "R.filter(s=>s.st==='Não iniciado')"),
-        "andamento": ("Em andamento", f"{len(andam)} servidores em migração", "Migração já iniciada.", "R.filter(s=>s.st==='Em andamento')"),
+        "andamento": ("Em andamento", f"{len(andam) + len(bloq)} servidores em andamento", lista_datas(andam + bloq) + ".", "R.filter(s=>s.st==='Em andamento'||s.st==='Bloqueada')"),
         "bloqueados": ("Bloqueados", f"{len(bloq)} servidores com status bloqueado", "Status no Painel de Metas. " + lista_datas(bloq) + ".", "R.filter(s=>s.st==='Bloqueada')"),
         "magalu": ("Permanecem na Cloud 2.0", f"{nM} servidores para atender a Magalu",
                    "Atendimento Magazine Luiza · sem prazo definido · não entram na contagem do projeto", "S.filter(s=>s.m)"),
