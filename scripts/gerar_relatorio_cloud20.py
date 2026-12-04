@@ -225,7 +225,7 @@ def main():
         _p = round(100 * _c / len(_b)) if _b else 0
         _ev.append(f'<div class="ev"><div class="evh"><span>Fase {_m.group(1)} · {_rot}</span><b>{_p}%</b></div><div class="evt"><i style="width:{_p}%"></i></div><small>{_c} de {len(_b)} concluídos</small></div>')
     _pg = round(100 * _tc / _tt) if _tt else 0
-    ev_html = ('<div class="evol"><div class="evtit">Evolução das fases 2 e 3 <b>' + str(_pg) + '%</b></div>' + "".join(_ev) + '</div>') if _ev else ""
+    ev_html = (f'<div class="evol"><div class="evh"><span class="evtit">Evolução da migração (fases 2 e 3)</span><b>{_pg}%</b></div><div class="evt"><i style="width:{_pg}%"></i></div><small>{_tc} de {_tt} concluídos</small></div>') if _tt else ""
     _dm = (prazo - hoje).days
     dias_meta = 'Meta vencida' if _dm < 0 else ('A meta é hoje' if _dm == 0 else f'Faltam <b>{_dm} dias</b> para a meta')
     _g = {}
