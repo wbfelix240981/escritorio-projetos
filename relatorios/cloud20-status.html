@@ -270,6 +270,15 @@ circle[data-open]:hover{stroke-width:20}
 .forecast .sr1 i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:5px}
 .forecast .sr1 b{color:#fff;font-weight:650}
 .col2.goal .sm span{color:#fff!important}
+
+.forecast .evol{border-top:1px solid rgba(255,255,255,.14);padding-top:14px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px}
+.forecast .evtit{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9aa6c8;display:flex;justify-content:space-between}
+.forecast .evtit b{color:#fff;font-size:13px}
+.forecast .evh{display:flex;justify-content:space-between;font-size:13px;color:#c4cbe0}.forecast .evh b{color:#fff}
+.forecast .evt{height:7px;border-radius:999px;background:rgba(255,255,255,.16);margin:5px 0 3px;overflow:hidden}
+.forecast .evt i{display:block;height:100%;border-radius:999px;background:#86efac}
+.forecast .ev small{font-size:11.5px;color:#9aa6c8}
+.hero .card.lead{display:flex;flex-direction:column;justify-content:space-between}
 .plot{grid-template-columns:repeat(7,1fr)!important}</style>
 </head>
 <body>
@@ -313,6 +322,7 @@ circle[data-open]:hover{stroke-width:20}
         <div class="track"><div class="done" style="width:100%"></div><div class="done" style="left:100%;width:0%;background:rgba(255,255,255,.45);border-radius:0 6px 6px 0"></div><div class="pin" style="left:100%"></div></div>
         <div class="lbls"><span style="position:absolute;left:0">Hoje 04/12</span><span style="position:absolute;right:0"><b>Meta 31/12</b></span></div>
       </div>
+      <div class="evol"><div class="evtit">Evolução das fases 2 e 3 <b>83%</b></div><div class="ev"><div class="evh"><span>Fase 2 · Nodes</span><b>91%</b></div><div class="evt"><i style="width:91%"></i></div><small>30 de 33 concluídos</small></div><div class="ev"><div class="evh"><span>Fase 3 · Storage nodes</span><b>73%</b></div><div class="evt"><i style="width:73%"></i></div><small>22 de 30 concluídos</small></div></div>
       <div class="story"><div class="sr1"><i style="background:#86efac"></i><span><b>Até 31/12</b> · 11 migram para o novo ambiente</span></div><div class="sr1"><i style="background:#6b7280"></i><span><b>Sem prazo</b> · 3 ficam para a Magazine Luiza, sem prazo definido</span></div></div>
     </div>
   </section>
@@ -417,7 +427,7 @@ circle[data-open]:hover{stroke-width:20}
 </aside>
 <script>
 const CU='https://app.clickup.com/t/';
-// Datas replanejadas: Painel de Metas 2026, meta 07 (04/12/2026 às 11h54); srv-nvme-16 e srv-hdd-02 em 31/12/2026, a pedido
+// Datas replanejadas: Painel de Metas 2026, meta 07 (04/12/2026 às 11h56); srv-nvme-16 e srv-hdd-02 em 31/12/2026, a pedido
 const S=[
  {"n": "srv-nvme-13", "f": "Storage", "st": "Não iniciado", "p": "2026-12-04", "h": ["20/11/2026"], "id": "86aknxqvz"},
  {"n": "srv-nvme-14", "f": "Storage", "st": "Não iniciado", "p": "2026-12-04", "h": ["20/11/2026"], "id": "86aknxqx6"},

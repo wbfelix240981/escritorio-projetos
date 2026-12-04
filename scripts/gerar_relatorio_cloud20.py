@@ -211,6 +211,21 @@ def main():
         elif _base:
             _soma += sum(1 for a in _base if a["status"] == "shipped") / len(_base)
     pct_ok = round(100 * _soma / len(meta["fases"])) if meta["fases"] else 0
+    # Evolução (%) das Fases 2 e 3: concluídos / total, sem os "fora_pct" (Magalu)
+    _ev = []
+    _tt = _tc = 0
+    for _f in meta["fases"]:
+        _m = re.search(r"FASE\s*0?([23])\b", _f["n"], re.I)
+        if not _m:
+            continue
+        _b = [a for a in _f.get("ativ", []) if not a.get("fora_pct")]
+        _c = sum(1 for a in _b if a["status"] == "shipped")
+        _tt += len(_b); _tc += _c
+        _rot = "Nodes" if _m.group(1) == "2" else "Storage nodes"
+        _p = round(100 * _c / len(_b)) if _b else 0
+        _ev.append(f'<div class="ev"><div class="evh"><span>Fase {_m.group(1)} · {_rot}</span><b>{_p}%</b></div><div class="evt"><i style="width:{_p}%"></i></div><small>{_c} de {len(_b)} concluídos</small></div>')
+    _pg = round(100 * _tc / _tt) if _tt else 0
+    ev_html = ('<div class="evol"><div class="evtit">Evolução das fases 2 e 3 <b>' + str(_pg) + '%</b></div>' + "".join(_ev) + '</div>') if _ev else ""
     _dm = (prazo - hoje).days
     dias_meta = 'Meta vencida' if _dm < 0 else ('A meta é hoje' if _dm == 0 else f'Faltam <b>{_dm} dias</b> para a meta')
     _g = {}
@@ -277,6 +292,7 @@ def main():
       <div class="mini">
         {mini_html}
       </div>
+      {ev_html}
       <div class="story">{story_html}</div>
     </div>
   </section>
