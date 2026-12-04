@@ -148,7 +148,7 @@ def main():
     Cc = 2 * 3.14159265 * 56
     segs = [("andamento", "var(--acc)", andam + bloq, "Em andamento", "Migração iniciada"),
             ("naoiniciado", "var(--navy)", nini, "Não iniciados", f"Com data até {fmt(max((s['p'] for s in nini if s['p']), default=hoje))}"),
-            ("magalu", "#f87171", M, "Atendimento Magalu", "Permanecem na 2.0")]
+            ("magalu", "#86efac", M, "Atendimento Magalu", "Permanecem na 2.0")]
     off, circ, leg = 0.0, "", ""
     for op, cor_s, lst, nome, sub in segs:
         if not lst:
@@ -287,7 +287,7 @@ def main():
       <div class="plot">
         <div class="goalline" style="bottom:{gl}%"></div>
 {plot}      </div>
-      <div class="leg2"><span><i style="background:var(--navy)"></i>A retirar</span><span><i style="background:#f87171"></i>Atendimento Magalu (permanecem)</span><span><i style="background:none;border-top:2px dashed #dc2626;height:0;width:16px;border-radius:0"></i>Meta: {nM} servidores na 2.0</span></div>
+      <div class="leg2"><span><i style="background:var(--navy)"></i>A retirar</span><span><i style="background:var(--s3)"></i>Atendimento Magalu (permanecem)</span><span><i style="background:none;border-top:2px dashed #16a34a;height:0;width:16px;border-radius:0"></i>Meta: {nM} servidores na 2.0</span></div>
     </div>
 
     <div class="card sec">
