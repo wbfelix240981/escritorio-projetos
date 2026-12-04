@@ -148,7 +148,7 @@ def main():
     Cc = 2 * 3.14159265 * 56
     segs = [("andamento", "var(--acc)", andam + bloq, "Em andamento", "Migração iniciada"),
             ("naoiniciado", "var(--navy)", nini, "Não iniciados", f"Com data até {fmt(max((s['p'] for s in nini if s['p']), default=hoje))}"),
-            ("magalu", "#f87171", M, "Atendimento Magalu", "Permanecem na 2.0")]
+            ("magalu", "#6b7280", M, "Atendimento Magalu", "Permanecem na 2.0")]
     off, circ, leg = 0.0, "", ""
     for op, cor_s, lst, nome, sub in segs:
         if not lst:
@@ -221,7 +221,7 @@ def main():
     for _d in sorted(_g):
         _n = _g[_d]
         _rows.append(f'<div class="sr1"><i style="background:#fb923c"></i><span><b>{br(_d)}</b> · {len(_n)} {"migra" if len(_n) == 1 else "migram"} depois da meta ({", ".join(_n)})</span></div>')
-    _rows.append(f'<div class="sr1"><i style="background:#f87171"></i><span><b>Sem prazo</b> · {nM} {"fica" if nM == 1 else "ficam"} para a Magazine Luiza, sem prazo definido</span></div>')
+    _rows.append(f'<div class="sr1"><i style="background:#6b7280"></i><span><b>Sem prazo</b> · {nM} {"fica" if nM == 1 else "ficam"} para a Magazine Luiza, sem prazo definido</span></div>')
     story_html = "".join(_rows)
     meta_txt = f'{prazo.day} {MESES[prazo.month-1]}<small>{prazo.year}</small>'
     if fora_prazo:
