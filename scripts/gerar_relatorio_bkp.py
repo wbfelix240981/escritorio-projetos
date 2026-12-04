@@ -230,6 +230,9 @@ def main():
     ult_ok = max((a["p"] for a in ate), default=None)
     pm = min(100, max(0, round(100 * (ult_ok - hoje).days / span_m, 1))) if ult_ok else 0
     n_ok = len(concl) + len(ate)
+    _tt = len(acts); _tc = sum(1 for a in acts if a["raw"] == "shipped")
+    _pg = round(100 * _tc / _tt) if _tt else 0
+    ev_html = (f'<div class="evol"><div class="evh"><span class="evtit">Evolução da migração (fases 4 e 5)</span><b>{_pg}%</b></div><div class="evt"><i style="width:{_pg}%"></i></div><small>{_tc} de {_tt} concluídos</small></div>') if _tt else ""
     mini_html = (f'<div class="track"><div class="done" style="width:{pm}%"></div><div class="done" style="left:{pm}%;width:{100-pm}%;background:rgba(255,255,255,.45);border-radius:0 6px 6px 0"></div><div class="pin" style="left:{pm}%"></div></div>\n'
                  f'        <div class="lbls"><span style="position:absolute;left:0">Hoje {hoje:%d/%m}</span>'
                  + (f'<span style="position:absolute;left:{pm}%;transform:translateX(-100%);padding-right:14px;white-space:nowrap">{n_ok} de {tot} até <b>{br(ult_ok)}</b></span>' if ult_ok and 14 < pm < 92 else '')
@@ -281,6 +284,7 @@ def main():
       <div class="mini">
         {mini_html}
       </div>
+      {ev_html}
     </div>
   </section>
 
