@@ -17,7 +17,7 @@ FAVICON = (Path(__file__).parent/'templates'/'favicon.html').read_text(encoding=
 RAIZ = Path(__file__).resolve().parent.parent
 URL = "https://raw.githubusercontent.com/wbfelix240981/Binario_Cloud_Metas_de_Diretorias/main/automation/rafael.json"
 # Em manutenção: enquanto True, o relatório publica só a página de aviso (mude para False para voltar ao relatório completo).
-MANUTENCAO = False
+MANUTENCAO = True
 SAIDA = RAIZ / "relatorios" / "bkp-fases-4-5.html"
 BASE_CSS = RAIZ / "scripts" / "templates" / "relatorio.css"
 META_NUM = 6
