@@ -99,7 +99,7 @@ def main():
     dias_meta = "Meta vencida" if _dm < 0 else ("A meta é hoje" if _dm == 0 else f"Faltam <b>{_dm} dias</b> para a meta")
 
     # ---- gráfico (restantes por data de conclusão)
-    # barra = atividades ainda em aberto (azul-escuro) sobre a base cinza das já concluídas
+    # barra = as 10 atividades da fase: verde (concluídas) sobe e azul-escuro (pendentes) desce a cada data
     cols = [("Hoje", hoje.strftime("%d/%m"), "abertas", nA)]
     restante = nR
     for d in datas:
@@ -110,13 +110,14 @@ def main():
     if nM:
         cols.append(("Sem data", f"ficam {nM}", "semdata", nM))
     plot = ""
-    for lbl, sub, op, ret in cols:
-        hr, hm = round(100 * ret / total_all, 1), round(100 * nC / total_all, 1)
+    for lbl, sub, op, pend in cols:
+        ok = total_all - pend
+        hp, ho = round(100 * pend / total_all, 1), round(100 * ok / total_all, 1)
         extra = " sai" if op.startswith("d") else ""
-        inner = f"<span>{ret}</span>" if ret and hr > 9 else ""
+        ip = f"<span>{pend}</span>" if pend and hp > 9 else ""
         plot += (f'        <div class="col2{extra}" data-open="{op}">\n          <div class="stk">\n'
-                 f'            <div class="tv">{ret + nC}</div>\n            <div class="sr" style="height:{hr}%">{inner}</div>\n'
-                 f'            <div class="sm" style="height:{hm}%"><span>{nC}</span></div>\n          </div>\n'
+                 f'            <div class="tv" style="white-space:nowrap">{ok}/{total_all}</div>\n            <div class="sr" style="height:{hp}%">{ip}</div>\n'
+                 f'            <div class="sm" style="height:{ho}%"><span>{ok}</span></div>\n          </div>\n'
                  f'          <div class="bl2">{lbl}<small>{sub}</small></div>\n        </div>\n')
     ncols = len(cols)
     gl = round(100 * nC / total_all, 1)
@@ -156,8 +157,8 @@ def main():
                                   f"S.filter(s=>s.p==='{d.isoformat()}')")
     jsG = ",\n".join(f" {json.dumps(k)}:{{k:{json.dumps(v[0], ensure_ascii=False)},t:{json.dumps(v[1], ensure_ascii=False)},p:{json.dumps(v[2], ensure_ascii=False)},f:()=>{v[3]}}}" for k, v in G.items())
 
-    sub_graf = f"Das {total_all} atividades da fase: quantas concluem em cada data e quantas ainda restam"
-    leg_extra = f'<span><i style="background:#86efac"></i>Já concluídas</span><span><i style="background:none;border-top:2px dashed #16a34a;height:0;width:16px;border-radius:0"></i>{nC} já concluídas</span>'
+    sub_graf = f"A cada data, quantas atividades concluem: as concluídas sobem e as pendentes diminuem"
+    leg_extra = f'<span><i style="background:#86efac"></i>Concluídas</span>'
     css = CSS.read_text(encoding="utf-8") + f".plot{{grid-template-columns:repeat({ncols},1fr)!important}}"
     css += ".sm{background:#86efac!important}.sm span{color:#166534!important}"
     quando = agora.strftime("%d/%m/%Y, %Hh")
@@ -242,9 +243,9 @@ def main():
     <div class="card sec">
       <div class="sh"><div><h3>Atividades da Fase 4 por data de conclusão</h3><p>{sub_graf} · clique na barra para ver quais</p></div></div>
       <div class="plot">
-        <div class="goalline" style="bottom:{gl}%"></div>
+        
 {plot}      </div>
-      <div class="leg2"><span><i style="background:var(--navy)"></i>Em aberto</span>{leg_extra}</div>
+      <div class="leg2"><span><i style="background:var(--navy)"></i>Pendentes</span>{leg_extra}</div>
     </div>
 
     <div class="card sec">
