@@ -99,25 +99,28 @@ def main():
     dias_meta = "Meta vencida" if _dm < 0 else ("A meta é hoje" if _dm == 0 else f"Faltam <b>{_dm} dias</b> para a meta")
 
     # ---- gráfico (restantes por data de conclusão)
-    cols = [("Hoje", hoje.strftime("%d/%m"), "abertas", nA, nA, False)]
+    cols = [("Hoje", hoje.strftime("%d/%m"), "abertas", nA, nR, False)]
+    restante = nR
     for d in datas:
         sai = sum(1 for s in R if s["p"] == d)
+        restante -= sai
         sub = "conclui 1" if sai == 1 else f"concluem {sai}"
-        cols.append((fmt(d), sub, "d" + d.isoformat(), sai, sai, False))
+        cols.append((fmt(d), sub, "d" + d.isoformat(), restante + nM, restante, False))
     if nM:
         cols.append(("Sem data", f"ficam {nM}", "semdata", nM, 0, True))
     plot = ""
     for lbl, sub, op, tv, ret, goal in cols:
-        hr = round(100 * ret / nA, 1)
-        hm = round(100 * nM / nA, 1) if goal else 0
+        hr, hm = round(100 * ret / nA, 1), round(100 * nM / nA, 1)
         extra = " goal" if goal else (" sai" if op.startswith("d") else "")
         inner = f"<span>{ret}</span>" if ret and hr > 9 else ""
-        smh = f'            <div class="sm" style="height:{hm}%"><span>{nM}</span></div>\n' if goal else ""
         plot += (f'        <div class="col2{extra}" data-open="{op}">\n          <div class="stk">\n'
                  f'            <div class="tv">{tv}</div>\n            <div class="sr" style="height:{hr}%">{inner}</div>\n'
-                 + smh + f'          </div>\n          <div class="bl2">{lbl}<small>{sub}</small></div>\n        </div>\n')
+                 + (f'            <div class="sm" style="height:{hm}%"><span>{nM}</span></div>\n' if nM else '')
+                 + f'          </div>\n'
+                 f'          <div class="bl2">{lbl}<small>{sub}</small></div>\n        </div>\n')
     ncols = len(cols)
-    
+    gl = round(100 * nM / nA, 1)
+
     # ---- donut (as 10 atividades da fase por status)
     Cc = 2 * 3.14159265 * 56
     segs = [("concluidas", "#86efac", C, "Concluídas"), ("andamento", "var(--acc)", andam, "Em andamento"),
@@ -153,8 +156,8 @@ def main():
                                   f"S.filter(s=>s.p==='{d.isoformat()}')")
     jsG = ",\n".join(f" {json.dumps(k)}:{{k:{json.dumps(v[0], ensure_ascii=False)},t:{json.dumps(v[1], ensure_ascii=False)},p:{json.dumps(v[2], ensure_ascii=False)},f:()=>{v[3]}}}" for k, v in G.items())
 
-    sub_graf = f"Das {nA} em aberto hoje, quantas concluem em cada data" + (f" · {nM} ainda sem data" if nM else "")
-    leg_extra = f'<span><i style="background:var(--s3)"></i>Sem data</span>' if nM else ""
+    sub_graf = f"Das {nA} de hoje até as {nM} sem data" if nM else f"{nA} em aberto hoje, por data de conclusão"
+    leg_extra = f'<span><i style="background:var(--s3)"></i>Sem data</span><span><i style="background:none;border-top:2px dashed #16a34a;height:0;width:16px;border-radius:0"></i>Restam {nM} sem data</span>' if nM else ""
     css = CSS.read_text(encoding="utf-8") + f".plot{{grid-template-columns:repeat({ncols},1fr)!important}}"
     quando = agora.strftime("%d/%m/%Y, %Hh")
     consultado = agora.strftime("%d/%m/%Y às %Hh%M")
@@ -238,9 +241,9 @@ def main():
     <div class="card sec">
       <div class="sh"><div><h3>Atividades em aberto por data de conclusão</h3><p>{sub_graf} · clique na barra para ver quais</p></div></div>
       <div class="plot">
-        
+        {"" if not nM else f'<div class="goalline" style="bottom:{gl}%"></div>'}
 {plot}      </div>
-      <div class="leg2"><span><i style="background:var(--navy)"></i>Atividades</span>{leg_extra}</div>
+      <div class="leg2"><span><i style="background:var(--navy)"></i>Com data</span>{leg_extra}</div>
     </div>
 
     <div class="card sec">
