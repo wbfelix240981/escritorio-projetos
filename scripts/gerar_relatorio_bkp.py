@@ -111,10 +111,11 @@ def main():
     plot = ""
     for lbl, sub, op, tv, ret, goal in cols:
         hr, hm = round(100 * ret / nA, 1), round(100 * nM / nA, 1)
+        tvh = str(tv) if (tv or goal) else '<span style="color:#16a34a">&#10003; 0</span>'
         extra = " goal" if goal else (" sai" if op.startswith("d") else "")
         inner = f"<span>{ret}</span>" if ret and hr > 9 else ""
         plot += (f'        <div class="col2{extra}" data-open="{op}">\n          <div class="stk">\n'
-                 f'            <div class="tv">{tv}</div>\n            <div class="sr" style="height:{hr}%">{inner}</div>\n'
+                 f'            <div class="tv">{tvh}</div>\n            <div class="sr" style="height:{hr}%">{inner}</div>\n'
                  + (f'            <div class="sm" style="height:{hm}%"><span>{nM}</span></div>\n' if nM else '')
                  + f'          </div>\n'
                  f'          <div class="bl2">{lbl}<small>{sub}</small></div>\n        </div>\n')
