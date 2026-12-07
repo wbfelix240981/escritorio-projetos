@@ -93,6 +93,7 @@ def main():
         return "Concluem em " + (t[0] if len(t) == 1 else ", ".join(t[:-1]) + " e " + t[-1])
 
     mag_chips = "".join(f'<span>{escape(re.sub(r" ambiente (novo|antigo)", "", x["n"]).replace("Adição ", ""))}</span>' for x in M)
+    sd_html = (f'        <div class="orow"><span class="olab ok">Sem data</span><span class="otxt">{nM} {"atividade ainda" if nM == 1 else "atividades ainda"} <b>sem data definida</b></span></div>\n        <div class="chips2">{mag_chips}</div>') if nM else ""
     meta_txt = f'{prazo.day} {MESES[prazo.month-1]}<small>{prazo.year}</small>'
     _dm = (prazo - hoje).days
     dias_meta = "Meta vencida" if _dm < 0 else ("A meta é hoje" if _dm == 0 else f"Faltam <b>{_dm} dias</b> para a meta")
@@ -114,7 +115,8 @@ def main():
         inner = f"<span>{ret}</span>" if ret and hr > 9 else ""
         plot += (f'        <div class="col2{extra}" data-open="{op}">\n          <div class="stk">\n'
                  f'            <div class="tv">{tv}</div>\n            <div class="sr" style="height:{hr}%">{inner}</div>\n'
-                 f'            <div class="sm" style="height:{hm}%"><span>{nM}</span></div>\n          </div>\n'
+                 + (f'            <div class="sm" style="height:{hm}%"><span>{nM}</span></div>\n' if nM else '')
+                 + f'          </div>\n'
                  f'          <div class="bl2">{lbl}<small>{sub}</small></div>\n        </div>\n')
     ncols = len(cols)
     gl = round(100 * nM / nA, 1)
@@ -154,6 +156,8 @@ def main():
                                   f"S.filter(s=>s.p==='{d.isoformat()}')")
     jsG = ",\n".join(f" {json.dumps(k)}:{{k:{json.dumps(v[0], ensure_ascii=False)},t:{json.dumps(v[1], ensure_ascii=False)},p:{json.dumps(v[2], ensure_ascii=False)},f:()=>{v[3]}}}" for k, v in G.items())
 
+    sub_graf = f"Das {nA} de hoje até as {nM} sem data" if nM else f"{nA} em aberto hoje, por data de conclusão"
+    leg_extra = f'<span><i style="background:var(--s3)"></i>Sem data</span><span><i style="background:none;border-top:2px dashed #16a34a;height:0;width:16px;border-radius:0"></i>Restam {nM} sem data</span>' if nM else ""
     css = CSS.read_text(encoding="utf-8") + f".plot{{grid-template-columns:repeat({ncols},1fr)!important}}"
     quando = agora.strftime("%d/%m/%Y, %Hh")
     consultado = agora.strftime("%d/%m/%Y às %Hh%M")
@@ -214,8 +218,7 @@ def main():
       <div class="split" aria-hidden="true"><i class="s1" style="flex:{nA}"></i><i class="s3" style="flex:{nC}"></i></div>
       <div class="objective obj2" data-open="semdata">
         <div class="orow"><span class="olab">Objetivo</span><span class="otxt">Migrar os nodes de backup e os clientes para o ambiente novo até <b>{prazo.strftime('%d/%m')}</b> (meta)</span></div>
-        <div class="orow"><span class="olab ok">Sem data</span><span class="otxt">{nM} atividades ainda <b>sem data definida</b></span></div>
-        <div class="chips2">{mag_chips}</div>
+{sd_html}
       </div>
     </div>
     <div class="card forecast" data-open="abertas">
@@ -236,11 +239,11 @@ def main():
 
   <section class="row">
     <div class="card sec">
-      <div class="sh"><div><h3>Atividades em aberto por data de conclusão</h3><p>Das {nA} de hoje até as {nM} sem data · clique na barra para ver quais</p></div></div>
+      <div class="sh"><div><h3>Atividades em aberto por data de conclusão</h3><p>{sub_graf} · clique na barra para ver quais</p></div></div>
       <div class="plot">
-        <div class="goalline" style="bottom:{gl}%"></div>
+        {"" if not nM else f'<div class="goalline" style="bottom:{gl}%"></div>'}
 {plot}      </div>
-      <div class="leg2"><span><i style="background:var(--navy)"></i>Com data</span><span><i style="background:var(--s3)"></i>Sem data</span><span><i style="background:none;border-top:2px dashed #16a34a;height:0;width:16px;border-radius:0"></i>Restam {nM} sem data</span></div>
+      <div class="leg2"><span><i style="background:var(--navy)"></i>Com data</span>{leg_extra}</div>
     </div>
 
     <div class="card sec">
