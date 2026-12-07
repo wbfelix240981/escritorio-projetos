@@ -157,8 +157,9 @@ def main():
     jsG = ",\n".join(f" {json.dumps(k)}:{{k:{json.dumps(v[0], ensure_ascii=False)},t:{json.dumps(v[1], ensure_ascii=False)},p:{json.dumps(v[2], ensure_ascii=False)},f:()=>{v[3]}}}" for k, v in G.items())
 
     sub_graf = f"Das {total_all} atividades da fase: quantas concluem em cada data e quantas ainda restam"
-    leg_extra = f'<span><i style="background:var(--s3)"></i>Já concluídas</span><span><i style="background:none;border-top:2px dashed #16a34a;height:0;width:16px;border-radius:0"></i>{nC} já concluídas</span>'
+    leg_extra = f'<span><i style="background:#86efac"></i>Já concluídas</span><span><i style="background:none;border-top:2px dashed #16a34a;height:0;width:16px;border-radius:0"></i>{nC} já concluídas</span>'
     css = CSS.read_text(encoding="utf-8") + f".plot{{grid-template-columns:repeat({ncols},1fr)!important}}"
+    css += ".sm{background:#86efac!important}.sm span{color:#166534!important}"
     quando = agora.strftime("%d/%m/%Y, %Hh")
     consultado = agora.strftime("%d/%m/%Y às %Hh%M")
 
