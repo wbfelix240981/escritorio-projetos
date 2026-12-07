@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Gera relatorios/bkp-fase4.html: relatório executivo da Fase 4 (Migração de Nodes Backup / clientes)
+Gera relatorios/bkp-fases-4-5.html: relatório executivo da Fase 4 (Migração de Nodes Backup / clientes)
 da meta 06 do Rafael no Painel de Metas 2026. Mesmo modelo visual do relatório Node (Cloud 2.0).
 
 Fonte: automation/rafael.json do repositório público do Painel de Metas.
@@ -16,7 +16,7 @@ META_GERAL = date(2026, 12, 31)
 FAVICON = (Path(__file__).parent / "templates" / "favicon.html").read_text(encoding="utf-8")
 RAIZ = Path(__file__).resolve().parent.parent
 URL = "https://raw.githubusercontent.com/wbfelix240981/Binario_Cloud_Metas_de_Diretorias/main/automation/rafael.json"
-SAIDA = RAIZ / "relatorios" / "bkp-fase4.html"
+SAIDA = RAIZ / "relatorios" / "bkp-fases-4-5.html"
 CSS = RAIZ / "scripts" / "templates" / "relatorio.css"
 META_NUM = 6
 FASE_NUM = 4
