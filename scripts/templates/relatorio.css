@@ -272,3 +272,5 @@ circle[data-open]:hover{stroke-width:20}
 .forecast .evt i{display:block;height:100%;border-radius:999px;background:#86efac}
 .forecast .ev small{font-size:11.5px;color:#9aa6c8}
 .hero .card.lead{display:flex;flex-direction:column;justify-content:space-between}
+.flow .st.fin{background:#f0fdf4;border-color:#bbf7d0}.flow .st.fin b{color:#15803d}
+.split .s3{background:#86efac}
