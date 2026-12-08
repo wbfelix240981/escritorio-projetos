@@ -12,8 +12,8 @@ from datetime import datetime, timezone, timedelta, date
 from html import escape
 from pathlib import Path
 
-META_GERAL = date(2026, 12, 31)
-JUN27 = date(2027, 6, 30)   # nodes 01, 03 e 06: ficam para junho/2027 (fora da meta)
+META_GERAL = date(2027, 6, 30)
+JUN27 = date(2027, 6, 30)   # nodes 01, 03 e 06: previstos para junho/2027 (= data da meta)
 FAVICON = (Path(__file__).parent / "templates" / "favicon.html").read_text(encoding="utf-8")
 RAIZ = Path(__file__).resolve().parent.parent
 URL = "https://raw.githubusercontent.com/wbfelix240981/Binario_Cloud_Metas_de_Diretorias/main/automation/rafael.json"
@@ -73,7 +73,7 @@ def main():
         if jun:
             vig = JUN27
         S.append({"n": a["n"], "f": ambiente(a["n"]), "st": STATUS.get(a["status"], a["status"]), "p": None if conc else vig,
-                  "h": [] if conc else [d for d in hist if d != vig], "id": a["id"], "c": conc, "m": jun or ((not conc) and vig is None)})
+                  "h": [] if conc else [d for d in hist if d != vig], "id": a["id"], "c": conc, "m": (not conc) and vig is None})
     C = [s for s in S if s["c"]]
     R = sorted([s for s in S if not s["c"] and not s["m"]], key=lambda s: (s["p"], s["n"]))
     M = sorted([s for s in S if s["m"]], key=lambda s: s["n"])
@@ -116,11 +116,12 @@ def main():
     plot = ""
     for lbl, sub, op, tv, ret, goal in cols:
         hr, hm = round(100 * ret / nA, 1), round(100 * nM / nA, 1)
+        tvh = str(tv) if (tv or goal) else '<span style="color:#16a34a">&#10003; 0</span>'
         extra = " goal" if goal else (" sai" if op.startswith("d") else "")
         inner = f"<span>{ret}</span>" if ret and hr > 9 else ""
         plot += (f'        <div class="col2{extra}" data-open="{op}">\n          <div class="stk">\n'
-                 f'            <div class="tv">{tv}</div>\n            <div class="sr" style="height:{hr}%">{inner}</div>\n'
-                 f'            <div class="sm" style="height:{hm}%"><span>{nM}</span></div>\n          </div>\n'
+                 f'            <div class="tv">{tvh}</div>\n            <div class="sr" style="height:{hr}%">{inner}</div>\n'
+                 + (f'            <div class="sm" style="height:{hm}%"><span>{nM}</span></div>\n' if nM else '') + '          </div>\n'
                  f'          <div class="bl2">{lbl}<small>{sub}</small></div>\n        </div>\n')
     ncols = len(cols)
     gl = round(100 * nM / nA, 1) if nA else 0
@@ -176,11 +177,11 @@ def main():
     _base = total_all - nM
     pg = round(100 * nC / _base) if _base else 0
     ev_html = (f'<div class="evol"><div class="evh"><span class="evtit">Evolução da Fase 4</span><b>{pg}%</b></div>'
-               f'<div class="evt"><i style="width:{pg}%"></i></div><small>{nC} de {_base} concluídas (sem os {nM} de junho/27)</small></div>')
+               f'<div class="evt"><i style="width:{pg}%"></i></div><small>{nC} de {_base} concluídas</small></div>')
     g = {}
     for s in fora_prazo:
         g.setdefault(s["p"], []).append(s["n"])
-    rows = [f'<div class="sr1"><i style="background:#86efac"></i><span><b>Até {prazo:%d/%m}</b> · {len(no_prazo)} de {nR} atividades com data concluem</span></div>']
+    rows = [f'<div class="sr1"><i style="background:#86efac"></i><span><b>Até {prazo:%d/%m/%y}</b> · {len(no_prazo)} de {nR} atividades em aberto concluem</span></div>']
     for d in sorted(g):
         n = g[d]
         verbo = "conclui" if len(n) == 1 else "concluem"
@@ -217,12 +218,12 @@ def main():
       <div class="flow">
         <div class="st" data-open="todos"><b>{total_all}</b><span>atividades na Fase 4</span></div>
         <i class="arr">→</i>
-        <div class="st mig" data-open="todos"><b>{total_all - nM}</b><span>serão concluídas na Fase 4</span></div>
-        <div class="st mag" data-open="semdata"><b>{nM}</b><span>ficam para junho/27</span></div>
+        <div class="st mig" data-open="abertas"><b>{nA}</b><span>a concluir até {prazo:%d/%m/%y}</span></div>
+        <div class="st fin" data-open="concluidas"><b>{nC}</b><span>já concluídas</span></div>
       </div>
-      <div class="split" aria-hidden="true"><i class="s1" style="flex:{total_all - nM}"></i><i class="s2" style="flex:{nM}"></i></div>
+      <div class="split" aria-hidden="true"><i class="s1" style="flex:{nA}"></i><i class="s3" style="flex:{nC}"></i></div>
       <div class="objective obj2" data-open="semdata">
-        <div class="orow"><span class="olab">Objetivo</span><span class="otxt">Concluir <b>{total_all - nM} atividades</b> da Fase 4 (nodes de backup e clientes) até <b>{prazo.strftime('%d/%m')}</b> (meta)</span></div>
+        <div class="orow"><span class="olab">Objetivo</span><span class="otxt">Concluir as <b>{nA} atividades</b> em aberto da Fase 4 (nodes de backup e clientes) até <b>{prazo.strftime('%d/%m/%Y')}</b> (meta)</span></div>
 {sd_html}
       </div>
     </div>
