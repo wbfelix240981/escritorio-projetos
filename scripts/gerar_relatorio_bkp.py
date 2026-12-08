@@ -61,7 +61,7 @@ def main():
     def fmt(d):
         return d.strftime("%d/%m") if d.year == hoje.year else d.strftime("%d/%m/%y")
 
-    # ---- atividades da fase 4
+    # ---- nodes da fase 4
     S = []
     for a in fase["ativ"]:
         hist = [d_ms(x) for x in a.get("date_history", []) if x]
@@ -74,6 +74,7 @@ def main():
             vig = JUN27
         S.append({"n": a["n"], "f": ambiente(a["n"]), "st": STATUS.get(a["status"], a["status"]), "p": None if conc else vig,
                   "h": [] if conc else [d for d in hist if d != vig], "id": a["id"], "c": conc, "m": (not conc) and vig is None})
+    S = [s for s in S if s["n"].startswith("Adição node")]   # só os nodes (sem "Migração backup de clientes")
     C = [s for s in S if s["c"]]
     R = sorted([s for s in S if not s["c"] and not s["m"]], key=lambda s: (s["p"], s["n"]))
     M = sorted([s for s in S if s["m"]], key=lambda s: s["n"])
@@ -103,7 +104,7 @@ def main():
     dias_meta = "Meta vencida" if _dm < 0 else ("A meta é hoje" if _dm == 0 else f"Faltam <b>{_dm} dias</b> para a meta")
 
     # ---- gráfico (restantes por data de conclusão)
-    # modelo do relatório Node: barras = atividades que ainda restam; base cinza = as que ficam para junho/27
+    # modelo do relatório Node: barras = nodes que ainda restam; base cinza = as que ficam para junho/27
     cols = [("Hoje", hoje.strftime("%d/%m"), "abertas", nA, nR, False, "")]
     restante = nR
     for d in datas:
@@ -127,7 +128,7 @@ def main():
     ncols = len(cols)
     gl = round(100 * nM / nA, 1) if nA else 0
 
-    # ---- donut (as 10 atividades da fase por status)
+    # ---- donut (as 10 nodes da fase por status)
     Cc = 2 * 3.14159265 * 56
     segs = [("concluidas", "#86efac", C, "Concluídas"), ("andamento", "var(--acc)", andam, "Em andamento"),
             ("naoiniciado", "var(--navy)", nini, "Não iniciadas"), ("semdata", "#6b7280", M, "Junho/27")]
@@ -146,19 +147,19 @@ def main():
                                        "h": [d.strftime("%d/%m/%Y") for d in s["h"]], "id": s["id"],
                                        **({"m": 1} if s["m"] else {}), **({"c": 1} if s["c"] else {})}, ensure_ascii=False) for s in S)
     G = {
-        "todos": ("Fase 4", f"{total_all} atividades da Fase 4", f"{nC} concluídas e {nA} em aberto.", "S"),
-        "abertas": ("Em aberto", f"{nA} atividades em aberto", f"{nR} com data até a meta ou depois e {nM} em junho/27.", "S.filter(s=>!s.c)"),
-        "concluidas": ("Concluídas", f"{nC} atividades concluídas", "Status no Painel de Metas.", "S.filter(s=>s.c)"),
-        "naoiniciado": ("Não iniciadas", f"{len(nini)} atividades não iniciadas com data", lista_datas(nini) + ".", "S.filter(s=>s.st==='Não iniciado'&&!s.m)"),
-        "andamento": ("Em andamento", f"{len(andam)} atividades em andamento", lista_datas(andam) + ".", "S.filter(s=>s.st==='Em andamento')"),
+        "todos": ("Fase 4", f"{total_all} nodes da Fase 4", f"{nC} concluídas e {nA} em aberto.", "S"),
+        "abertas": ("Em aberto", f"{nA} nodes em aberto", f"{nR} com data até a meta ou depois e {nM} em junho/27.", "S.filter(s=>!s.c)"),
+        "concluidas": ("Concluídas", f"{nC} nodes concluídas", "Status no Painel de Metas.", "S.filter(s=>s.c)"),
+        "naoiniciado": ("Não iniciadas", f"{len(nini)} nodes não iniciadas com data", lista_datas(nini) + ".", "S.filter(s=>s.st==='Não iniciado'&&!s.m)"),
+        "andamento": ("Em andamento", f"{len(andam)} nodes em andamento", lista_datas(andam) + ".", "S.filter(s=>s.st==='Em andamento')"),
         "semdata": ("Junho/27", f"{nM} nodes ficam para junho de 2027", "Fora da meta de 31/12.", "S.filter(s=>s.m)"),
     }
     restante = nR
     for d in datas:
         sai = sum(1 for s in R if s["p"] == d)
         restante -= sai
-        pl = f"Restar{'ão' if restante + nM > 1 else 'á'} {restante + nM} atividade{'s' if restante + nM > 1 else ''} em aberto."
-        G["d" + d.isoformat()] = (f"Conclusão em {fmt(d)}", f"{sai} atividade{'s concluem' if sai > 1 else ' conclui'} em {fmt(d)}", pl,
+        pl = f"Restar{'ão' if restante + nM > 1 else 'á'} {restante + nM} node{'s' if restante + nM > 1 else ''} em aberto."
+        G["d" + d.isoformat()] = (f"Conclusão em {fmt(d)}", f"{sai} node{'s concluem' if sai > 1 else ' conclui'} em {fmt(d)}", pl,
                                   f"S.filter(s=>s.p==='{d.isoformat()}')")
     jsG = ",\n".join(f" {json.dumps(k)}:{{k:{json.dumps(v[0], ensure_ascii=False)},t:{json.dumps(v[1], ensure_ascii=False)},p:{json.dumps(v[2], ensure_ascii=False)},f:()=>{v[3]}}}" for k, v in G.items())
 
@@ -182,7 +183,7 @@ def main():
     g = {}
     for s in fora_prazo:
         g.setdefault(s["p"], []).append(s["n"])
-    rows = [f'<div class="sr1"><i style="background:#86efac"></i><span><b>Até {prazo:%d/%m/%y}</b> · {len(no_prazo)} de {nR} atividades em aberto concluem</span></div>']
+    rows = [f'<div class="sr1"><i style="background:#86efac"></i><span><b>Até {prazo:%d/%m/%y}</b> · {len(no_prazo)} de {nR} nodes em aberto concluem</span></div>']
     for d in sorted(g):
         n = g[d]
         verbo = "conclui" if len(n) == 1 else "concluem"
@@ -217,14 +218,14 @@ def main():
     <div class="card lead">
       <div class="eyebrow">Resumo</div>
       <div class="flow">
-        <div class="st mig" data-open="todos"><b>{total_all}</b><span>atividades na Fase 4</span></div>
+        <div class="st mig" data-open="todos"><b>{total_all}</b><span>nodes na Fase 4</span></div>
         <i class="arr">→</i>
         <div class="st" data-open="abertas"><b>{nA}</b><span>a concluir até {prazo:%d/%m/%y}</span></div>
         <div class="st fin" data-open="concluidas"><b>{nC}</b><span>já concluídas</span></div>
       </div>
       <div class="split" aria-hidden="true"><i class="s1" style="flex:{nA}"></i><i class="s3" style="flex:{nC}"></i></div>
       <div class="objective obj2" data-open="semdata">
-        <div class="orow"><span class="olab">Objetivo</span><span class="otxt">Concluir as <b>{nA} atividades</b> em aberto da Fase 4 (nodes de backup e clientes) até <b>{prazo.strftime('%d/%m/%Y')}</b> (meta)</span></div>
+        <div class="orow"><span class="olab">Objetivo</span><span class="otxt">Concluir os <b>{nA} nodes</b> em aberto da Fase 4 (adição de nodes de backup) até <b>{prazo.strftime('%d/%m/%Y')}</b> (meta)</span></div>
 {sd_html}
       </div>
     </div>
@@ -246,7 +247,7 @@ def main():
 
   <section class="row">
     <div class="card sec">
-      <div class="sh"><div><h3>Atividades em aberto da Fase 4 por data de conclusão</h3><p>{sub_graf} · clique na barra para ver quais</p></div></div>
+      <div class="sh"><div><h3>Nodes em aberto da Fase 4 por data de conclusão</h3><p>{sub_graf} · clique na barra para ver quais</p></div></div>
       <div class="plot">
         {"" if not nM else f'<div class="goalline" style="bottom:{gl}%"></div>'}
 {plot}      </div>
@@ -254,14 +255,14 @@ def main():
     </div>
 
     <div class="card sec">
-      <div class="sh"><div><h3>Atividades da Fase 4</h3><p>{total_all} no total, por status no Painel de Metas</p></div></div>
+      <div class="sh"><div><h3>Nodes da Fase 4</h3><p>{total_all} no total, por status no Painel de Metas</p></div></div>
       <div class="donutwrap">
         <div class="donut" data-open="todos">
-          <svg viewBox="0 0 150 150" width="150" height="150" role="img" aria-label="{total_all} atividades: {aria}">
+          <svg viewBox="0 0 150 150" width="150" height="150" role="img" aria-label="{total_all} nodes: {aria}">
             <g transform="rotate(-90 75 75)" fill="none" stroke-width="16">
 {circ}            </g>
           </svg>
-          <div class="c"><b>{total_all}</b><span>atividades</span></div>
+          <div class="c"><b>{total_all}</b><span>nodes</span></div>
         </div>
         <div class="dleg">
 {leg}        </div>
@@ -270,7 +271,7 @@ def main():
   </section>
 
   <section class="card sec" style="margin-bottom:20px">
-    <div class="sh"><div><h3>Cronograma das atividades em aberto</h3><p>Data vigente no Painel de Metas · clique em uma linha para detalhes</p></div><span class="tag">{nA} atividades</span></div>
+    <div class="sh"><div><h3>Cronograma dos nodes em aberto</h3><p>Data vigente no Painel de Metas · clique em uma linha para detalhes</p></div><span class="tag">{nA} nodes</span></div>
     <div class="tw"><table class="sched" id="sched"></table></div>
   </section>
 
@@ -297,7 +298,7 @@ function hist(s){{ if(!s.h.length) return ''; return s.h.map(esc).join(' → ')+
 function stc(s){{ return s.c?'st ok':(s.st==='Em andamento'?'st ok':(s.m?'st i':'st')); }}
 function tabela(list){{
   const rows=list.map(s=>'<tr><td><a href="'+CU+s.id+'" target="_blank" rel="noopener">'+esc(s.n)+'</a>'+(s.h.length?'<small>Replanejado: '+hist(s)+'</small>':'')+'</td><td>'+s.f+'</td><td><span class="'+stc(s)+'">'+s.st+'</span></td><td><span class="st">'+(s.c?'Concluída':dd(s))+'</span></td></tr>').join('');
-  return '<table class="srvl"><thead><tr><th>Atividade</th><th>Ambiente</th><th>Status</th><th>Conclusão</th></tr></thead><tbody>'+rows+'</tbody></table><p style="font-size:12px;color:var(--mut);margin-top:14px">Clique no nome da atividade para abrir o card no ClickUp.</p>';
+  return '<table class="srvl"><thead><tr><th>Node</th><th>Ambiente</th><th>Status</th><th>Conclusão</th></tr></thead><tbody>'+rows+'</tbody></table><p style="font-size:12px;color:var(--mut);margin-top:14px">Clique no nome da node para abrir o card no ClickUp.</p>';
 }}
 function abrir(k){{
   let g=G[k];
@@ -310,7 +311,7 @@ function abrir(k){{
 function fechar(){{ $('drawer').classList.remove('on'); $('scrim').classList.remove('on'); $('drawer').setAttribute('aria-hidden','true'); }}
 (function(){{
   const t=$('sched');
-  let html='<thead><tr><th>Conclusão</th><th>Atividade</th><th>Ambiente</th><th>Status</th><th>Histórico de datas</th></tr></thead><tbody>';
+  let html='<thead><tr><th>Conclusão</th><th>Node</th><th>Ambiente</th><th>Status</th><th>Histórico de datas</th></tr></thead><tbody>';
   S.filter(s=>!s.c).forEach(s=>{{
     html+='<tr data-open="srv:'+esc(s.n)+'"><td class="dt">'+dd(s)+'</td><td><b>'+esc(s.n)+'</b></td><td>'+s.f+'</td><td><span class="'+stc(s)+'">'+s.st+'</span></td><td class="hs2">'+(s.h.length?s.h.map(esc).join(' → ')+' → '+dd(s)+' <span class="rp">'+s.h.length+'×</span>':'—')+'</td></tr>';
   }});
@@ -328,7 +329,7 @@ document.addEventListener('keydown',e=>{{ if(e.key==='Escape') fechar(); }});
 </html>
 """
     SAIDA.write_text(html, encoding="utf-8")
-    print(f"OK {SAIDA} — {total_all} atividades ({nC} concluídas, {nR} com data, {nM} sem data)")
+    print(f"OK {SAIDA} — {total_all} nodes ({nC} concluídas, {nR} com data, {nM} sem data)")
 
 
 if __name__ == "__main__":
