@@ -110,11 +110,14 @@ def main():
     _u = max([d for d in ate if d], default=hoje)
     ate_lbl = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][_u.month - 1] + _u.strftime("/%y")
 
+    # mesma escala (px por node) nos dois gráficos
+    un = 150 / max(cols_n[0][1], cols_b[0][1], 1)
+
     def bars(cols, base):
-        mx, out = max(cols[0][1], 1), ""
+        out = ""
         for lbl, tv, ret in cols:
-            hr, hb = round(150 * ret / mx), round(150 * base / mx)
-            out += (f'<div class="c"><div class="tv">{tv}</div><div class="stk">' + (f'<div class="sr" style="height:{hr}px">{ret}</div>' if ret else '')
+            hr, hb = round(un * ret), round(un * base)
+            out += (f'<div class="c"><div class="tv">{tv}</div><div class="stk">' + (f'<div class="sr" style="height:{hr}px">{ret if hr >= 14 else ""}</div>' if ret else '')
                     + f'<div class="sm" style="height:{hb}px">{base}</div></div><div class="bl">{lbl}</div></div>')
         return out
 
