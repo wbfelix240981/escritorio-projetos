@@ -104,29 +104,28 @@ def main():
     dias_meta = "Meta vencida" if _dm < 0 else ("A meta é hoje" if _dm == 0 else f"Faltam <b>{_dm} dias</b> para a meta")
 
     # ---- gráfico (restantes por data de conclusão)
-    # modelo do relatório Node: barras = nodes que ainda restam; base cinza = as que ficam para junho/27
-    cols = [("Hoje", hoje.strftime("%d/%m"), "abertas", nA, nR, False, "")]
+    # barras = os nodes da fase (iguais à rosca): concluídos (verde) sobem e pendentes (azul-escuro) descem a cada data
+    cols = [("Hoje", hoje.strftime("%d/%m"), "abertas", nA, "")]
     restante = nR
     for d in datas:
         sai = sum(1 for s in R if s["p"] == d)
         restante -= sai
         sub = "conclui 1" if sai == 1 else f"concluem {sai}"
         nomes = ", ".join(sorted(re.sub(r"^(Adição |Migração backup de )", "", re.sub(r" ambiente (novo|antigo)", "", x["n"])) for x in R if x["p"] == d))
-        cols.append((fmt(d), sub, "d" + d.isoformat(), restante + nM, restante, False, nomes))
+        cols.append((fmt(d), sub, "d" + d.isoformat(), restante + nM, nomes))
     if nM:
-        cols.append(("Sem data", f"ficam {nM}", "semdata", nM, 0, True, ""))
+        cols.append(("Sem data", f"ficam {nM}", "semdata", nM, ""))
     plot = ""
-    for lbl, sub, op, tv, ret, goal, nomes in cols:
-        hr, hm = round(100 * ret / nA, 1), round(100 * nM / nA, 1)
-        tvh = str(tv) if (tv or goal) else '<span style="color:#16a34a">&#10003; 0</span>'
-        extra = " goal" if goal else (" sai" if op.startswith("d") else "")
-        inner = f"<span>{ret}</span>" if ret and hr > 9 else ""
+    for lbl, sub, op, pend, nomes in cols:
+        ok = total_all - pend
+        hp, ho = round(100 * pend / total_all, 1), round(100 * ok / total_all, 1)
+        extra = " sai" if op.startswith("d") else ""
+        ip = f"<span>{pend}</span>" if pend and hp > 9 else ""
         plot += (f'        <div class="col2{extra}" data-open="{op}">\n          <div class="stk">\n'
-                 f'            <div class="tv">{tvh}</div>\n            <div class="sr" style="height:{hr}%">{inner}</div>\n'
-                 + (f'            <div class="sm" style="height:{hm}%"><span>{nM}</span></div>\n' if nM else '') + '          </div>\n'
+                 f'            <div class="tv" style="white-space:nowrap">{ok}/{total_all}</div>\n            <div class="sr" style="height:{hp}%">{ip}</div>\n'
+                 f'            <div class="sm" style="height:{ho}%"><span>{ok}</span></div>\n          </div>\n'
                  f'          <div class="bl2">{lbl}<small>{sub}</small><span style="display:block;margin-top:6px;font-size:10.5px;font-weight:500;color:var(--mut);line-height:1.3;white-space:normal">{nomes}</span></div>\n        </div>\n')
     ncols = len(cols)
-    gl = round(100 * nM / nA, 1) if nA else 0
 
     # ---- donut (as 10 nodes da fase por status)
     Cc = 2 * 3.14159265 * 56
@@ -163,9 +162,9 @@ def main():
                                   f"S.filter(s=>s.p==='{d.isoformat()}')")
     jsG = ",\n".join(f" {json.dumps(k)}:{{k:{json.dumps(v[0], ensure_ascii=False)},t:{json.dumps(v[1], ensure_ascii=False)},p:{json.dumps(v[2], ensure_ascii=False)},f:()=>{v[3]}}}" for k, v in G.items())
 
-    sub_graf = f"Das {nA} em aberto hoje até os {nM} que ficam para junho/27" if nM else f"{nA} em aberto hoje, por data de conclusão"
-    leg_extra = f'<span><i style="background:var(--s3)"></i>Junho/27</span><span><i style="background:none;border-top:2px dashed #16a34a;height:0;width:16px;border-radius:0"></i>Restam {nM} em junho/27</span>' if nM else ""
-    css = CSS.read_text(encoding="utf-8") + f".plot{{grid-template-columns:repeat({ncols},1fr)!important}}"
+    sub_graf = "Os 9 nodes da fase, em ordem de data: os concluídos sobem e os pendentes diminuem"
+    leg_extra = '<span><i style="background:#86efac"></i>Concluídos</span>'
+    css = CSS.read_text(encoding="utf-8") + f".plot{{grid-template-columns:repeat({ncols},1fr)!important}}.sm{{background:#86efac!important}}.sm span{{color:#166534!important}}"
     quando = agora.strftime("%d/%m/%Y, %Hh")
     consultado = agora.strftime("%d/%m/%Y às %Hh%M")
 
@@ -247,11 +246,11 @@ def main():
 
   <section class="row">
     <div class="card sec">
-      <div class="sh"><div><h3>Nodes em aberto da Fase 4 por data de conclusão</h3><p>{sub_graf} · clique na barra para ver quais</p></div></div>
+      <div class="sh"><div><h3>Evolução dos nodes da Fase 4 por data de conclusão</h3><p>{sub_graf} · clique na barra para ver quais</p></div></div>
       <div class="plot">
-        {"" if not nM else f'<div class="goalline" style="bottom:{gl}%"></div>'}
+        
 {plot}      </div>
-      <div class="leg2"><span><i style="background:var(--navy)"></i>Com data</span>{leg_extra}</div>
+      <div class="leg2"><span><i style="background:var(--navy)"></i>Pendentes</span>{leg_extra}</div>
     </div>
 
     <div class="card sec">
