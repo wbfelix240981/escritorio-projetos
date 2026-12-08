@@ -115,10 +115,11 @@ def main():
     un = 150 / max(cols_n[0][1], cols_b[0][1], 1)
 
     def bars(cols, base):
-        out = f'<div class="gl" style="bottom:{34 + round(un * base)}px"></div>'
+        out = f'<div class="gl" style="bottom:{32 + round(un * base)}px"></div>'
         for lbl, tv, ret in cols:
             hr, hb = round(un * ret), round(un * base)
-            out += (f'<div class="c"><div class="tv">{tv}</div><div class="stk">' + (f'<div class="sr" style="height:{hr}px">{ret if hr >= 14 else ""}</div>' if ret else '')
+            fs = ';font-size:11px' if hr < 14 else ''
+            out += (f'<div class="c"><div class="tv">{tv}</div><div class="stk">' + (f'<div class="sr" style="height:{hr}px{fs}">{ret if hr >= 10 else ""}</div>' if ret else '')
                     + f'<div class="sm" style="height:{hb}px">{base}</div></div><div class="bl">{lbl}</div></div>')
         return out
 
