@@ -32,8 +32,8 @@ h1{font-size:34px;font-weight:800;letter-spacing:-.01em}h1 span{font-weight:400;
 .sbar{display:flex;height:24px;gap:3px}.sbar i{font-style:normal;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;min-width:26px}.sbar i:first-child{border-radius:4px 0 0 4px}.sbar i:last-child{border-radius:0 4px 4px 0}
 .leg{display:flex;gap:22px;margin-top:8px;font-size:14px;font-weight:600}.leg b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.leg em{font-style:normal;font-weight:400;color:#5b6783}
 .chart{background:#f3f5f8;border-radius:16px;padding:16px 26px;margin-top:10px;height:408px}.chart h3{font-size:20px}.chart p{font-size:14px;color:#8b95ad;margin-top:4px}
-.plot{display:flex;align-items:flex-end;justify-content:space-around;height:250px;margin-top:10px;border-bottom:1px solid #cfd5e1}.c{display:flex;flex-direction:column;align-items:center;width:70px}.tv{font-size:20px;font-weight:800;color:#44506b;margin-bottom:6px}.stk{display:flex;flex-direction:column;width:64px}
-.sr{background:#0f1b3d;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;border-radius:5px 5px 0 0}.sm{background:#9ca3af;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.plot{display:flex;align-items:flex-end;justify-content:space-around;height:275px;margin-top:10px;border-bottom:1px solid #cfd5e1}.c{display:flex;flex-direction:column;align-items:center;width:70px}.tv{font-size:20px;font-weight:800;color:#44506b;margin-bottom:6px}.stk{display:flex;flex-direction:column;width:64px}
+.sr{background:#0f1b3d;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;border-radius:5px 5px 0 0}.sm{background:#9ca3af;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
 .lbs{display:flex;justify-content:space-around;margin-top:8px}.bl{font-size:20px;color:#44506b;text-align:center;position:absolute}
 .plot{position:relative}.gl{position:absolute;left:0;right:0;border-top:2px dashed #16a34a;z-index:2;pointer-events:none}
 .lg{display:flex;gap:30px;margin-top:22px;font-size:14px;color:#44506b}.lg b{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px}
@@ -112,14 +112,14 @@ def main():
     ate_lbl = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][_u.month - 1] + _u.strftime("/%y")
 
     # mesma escala (px por node) nos dois gráficos
-    un = 150 / max(cols_n[0][1], cols_b[0][1], 1)
+    un = 190 / max(cols_n[0][1], cols_b[0][1], 1)
 
     def bars(cols, base):
         out = f'<div class="gl" style="bottom:{32 + round(un * base)}px"></div>'
         for lbl, tv, ret in cols:
             hr, hb = round(un * ret), round(un * base)
-            fs = ';font-size:11px' if hr < 14 else ''
-            out += (f'<div class="c"><div class="tv">{tv}</div><div class="stk">' + (f'<div class="sr" style="height:{hr}px{fs}">{ret if hr >= 10 else ""}</div>' if ret else '')
+            fs = ''
+            out += (f'<div class="c"><div class="tv">{tv}</div><div class="stk">' + (f'<div class="sr" style="height:{hr}px{fs}">{ret if hr >= 12 else ""}</div>' if ret else '')
                     + f'<div class="sm" style="height:{hb}px">{base}</div></div><div class="bl">{lbl}</div></div>')
         return out
 
