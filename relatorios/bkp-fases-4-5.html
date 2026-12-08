@@ -281,7 +281,7 @@ circle[data-open]:hover{stroke-width:20}
 .hero .card.lead{display:flex;flex-direction:column;justify-content:space-between}
 .flow .st.fin{background:#f0fdf4;border-color:#bbf7d0}.flow .st.fin b{color:#15803d}
 .split .s3{background:#86efac}
-.plot{grid-template-columns:repeat(4,1fr)!important}.sm{background:#86efac!important}.sm span{color:#166534!important}</style>
+.plot{grid-template-columns:repeat(4,1fr)!important}</style>
 </head>
 <body>
 <div class="wrap">
@@ -330,43 +330,43 @@ circle[data-open]:hover{stroke-width:20}
 
   <section class="row">
     <div class="card sec">
-      <div class="sh"><div><h3>Evolução dos nodes da Fase 4 por data de conclusão</h3><p>Os 9 nodes da fase, em ordem de data: os concluídos sobem e os pendentes diminuem · clique na barra para ver quais</p></div></div>
+      <div class="sh"><div><h3>Nodes da Fase 4 por data de conclusão</h3><p>Dos 5 em aberto hoje até os 3 que ficam para junho/27 · clique na barra para ver quais</p></div></div>
       <div class="plot">
-        
+        <div class="goalline" style="bottom:60.0%"></div>
         <div class="col2" data-open="abertas">
           <div class="stk">
-            <div class="tv" style="white-space:nowrap">4/9</div>
-            <div class="sr" style="height:55.6%"><span>5</span></div>
-            <div class="sm" style="height:44.4%"><span>4</span></div>
+            <div class="tv">5</div>
+            <div class="sr" style="height:40.0%"><span>2</span></div>
+            <div class="sm" style="height:60.0%"><span>3</span></div>
           </div>
           <div class="bl2">Hoje<small>08/12</small><span style="display:block;margin-top:6px;font-size:10.5px;font-weight:500;color:var(--mut);line-height:1.3;white-space:normal"></span></div>
         </div>
         <div class="col2 sai" data-open="d2026-12-18">
           <div class="stk">
-            <div class="tv" style="white-space:nowrap">5/9</div>
-            <div class="sr" style="height:44.4%"><span>4</span></div>
-            <div class="sm" style="height:55.6%"><span>5</span></div>
+            <div class="tv">4</div>
+            <div class="sr" style="height:20.0%"><span>1</span></div>
+            <div class="sm" style="height:60.0%"><span>3</span></div>
           </div>
           <div class="bl2">18/12<small>conclui 1</small><span style="display:block;margin-top:6px;font-size:10.5px;font-weight:500;color:var(--mut);line-height:1.3;white-space:normal">node 02</span></div>
         </div>
         <div class="col2 sai" data-open="d2027-01-29">
           <div class="stk">
-            <div class="tv" style="white-space:nowrap">6/9</div>
-            <div class="sr" style="height:33.3%"><span>3</span></div>
-            <div class="sm" style="height:66.7%"><span>6</span></div>
+            <div class="tv">3</div>
+            <div class="sr" style="height:0.0%"></div>
+            <div class="sm" style="height:60.0%"><span>3</span></div>
           </div>
           <div class="bl2">29/01/27<small>conclui 1</small><span style="display:block;margin-top:6px;font-size:10.5px;font-weight:500;color:var(--mut);line-height:1.3;white-space:normal">node 04</span></div>
         </div>
-        <div class="col2 sai" data-open="d2027-06-30">
+        <div class="col2 goal" data-open="junho">
           <div class="stk">
-            <div class="tv" style="white-space:nowrap">9/9</div>
+            <div class="tv">3</div>
             <div class="sr" style="height:0.0%"></div>
-            <div class="sm" style="height:100.0%"><span>9</span></div>
+            <div class="sm" style="height:60.0%"><span>3</span></div>
           </div>
-          <div class="bl2">30/06/27<small>concluem 3</small><span style="display:block;margin-top:6px;font-size:10.5px;font-weight:500;color:var(--mut);line-height:1.3;white-space:normal">node 01, node 03, node 06</span></div>
+          <div class="bl2">Junho/27<small>ficam 3</small><span style="display:block;margin-top:6px;font-size:10.5px;font-weight:500;color:var(--mut);line-height:1.3;white-space:normal">node 01, node 03, node 06</span></div>
         </div>
       </div>
-      <div class="leg2"><span><i style="background:var(--navy)"></i>Pendentes</span><span><i style="background:#86efac"></i>Concluídos</span></div>
+      <div class="leg2"><span><i style="background:var(--navy)"></i>Com data</span><span><i style="background:var(--s3)"></i>Junho/27</span><span><i style="background:none;border-top:2px dashed #16a34a;height:0;width:16px;border-radius:0"></i>Restam 3 em junho/27</span></div>
     </div>
 
     <div class="card sec">
@@ -404,7 +404,7 @@ circle[data-open]:hover{stroke-width:20}
 </aside>
 <script>
 const CU='https://app.clickup.com/t/';
-// Fase 4 da meta 06 (Painel de Metas 2026), consultado em 08/12/2026 às 10h24
+// Fase 4 da meta 06 (Painel de Metas 2026), consultado em 08/12/2026 às 10h25
 const S=[
  {"n": "Adição node 02 ambiente antigo", "f": "Ambiente antigo", "st": "Em andamento", "p": "2026-12-18", "h": ["19/10/2026", "06/11/2026", "27/11/2026"], "id": "86ak7y8wj"},
  {"n": "Adição node 04 ambiente antigo", "f": "Ambiente antigo", "st": "Não iniciado", "p": "2027-01-29", "h": ["30/11/2026"], "id": "86ak7ypvq"},
@@ -425,6 +425,7 @@ const G={
  "naoiniciado":{k:"Não iniciadas",t:"4 nodes não iniciadas com data",p:"Concluem em 29/01/27 e 30/06/27.",f:()=>S.filter(s=>s.st==='Não iniciado'&&!s.m)},
  "andamento":{k:"Em andamento",t:"1 nodes em andamento",p:"Concluem em 18/12.",f:()=>S.filter(s=>s.st==='Em andamento')},
  "semdata":{k:"Junho/27",t:"0 nodes ficam para junho de 2027",p:"Fora da meta de 31/12.",f:()=>S.filter(s=>s.m)},
+ "junho":{k:"Junho/27",t:"3 nodes ficam para junho/27",p:"Nodes previstos para junho de 2027.",f:()=>S.filter(s=>!s.c&&s.p>='2027-06-01')},
  "d2026-12-18":{k:"Conclusão em 18/12",t:"1 node conclui em 18/12",p:"Restarão 4 nodes em aberto.",f:()=>S.filter(s=>s.p==='2026-12-18')},
  "d2027-01-29":{k:"Conclusão em 29/01/27",t:"1 node conclui em 29/01/27",p:"Restarão 3 nodes em aberto.",f:()=>S.filter(s=>s.p==='2027-01-29')},
  "d2027-06-30":{k:"Conclusão em 30/06/27",t:"3 nodes concluem em 30/06/27",p:"Restará 0 node em aberto.",f:()=>S.filter(s=>s.p==='2027-06-30')}
