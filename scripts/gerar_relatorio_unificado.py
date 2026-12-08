@@ -35,6 +35,7 @@ h1{font-size:34px;font-weight:800;letter-spacing:-.01em}h1 span{font-weight:400;
 .plot{display:flex;align-items:flex-end;justify-content:space-around;height:250px;margin-top:10px;border-bottom:1px solid #cfd5e1}.c{display:flex;flex-direction:column;align-items:center;width:70px}.tv{font-size:20px;font-weight:800;color:#44506b;margin-bottom:6px}.stk{display:flex;flex-direction:column;width:64px}
 .sr{background:#0f1b3d;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;border-radius:5px 5px 0 0}.sm{background:#9ca3af;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
 .lbs{display:flex;justify-content:space-around;margin-top:8px}.bl{font-size:20px;color:#44506b;text-align:center;position:absolute}
+.plot{position:relative}.gl{position:absolute;left:0;right:0;border-top:2px dashed #16a34a;z-index:2;pointer-events:none}
 .lg{display:flex;gap:30px;margin-top:22px;font-size:14px;color:#44506b}.lg b{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px}
 .c .bl{position:static;margin-top:10px;white-space:nowrap}
 
@@ -114,7 +115,7 @@ def main():
     un = 150 / max(cols_n[0][1], cols_b[0][1], 1)
 
     def bars(cols, base):
-        out = ""
+        out = f'<div class="gl" style="bottom:{34 + round(un * base)}px"></div>'
         for lbl, tv, ret in cols:
             hr, hb = round(un * ret), round(un * base)
             out += (f'<div class="c"><div class="tv">{tv}</div><div class="stk">' + (f'<div class="sr" style="height:{hr}px">{ret if hr >= 14 else ""}</div>' if ret else '')
