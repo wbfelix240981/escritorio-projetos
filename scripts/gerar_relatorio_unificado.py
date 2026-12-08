@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""
+Gera relatorios/desmobilizacao-fisica.html: relatório unificado "Desmobilização física | Backup + Cloud 2.0"
+  - Cloud 2.0: meta 07 do Rafael (fases 2 e 3)  - Backup: meta 06 do Rafael (fase 4, só "Adição node")
+Fonte: automation/rafael.json do Painel de Metas 2026.   Uso: python3 scripts/gerar_relatorio_unificado.py [--local rafael.json]
+Também grava redirecionamentos nos endereços antigos (cloud20-status.html e bkp-fases-4-5.html).
+"""
+import base64, json, re, sys, urllib.request
+from datetime import datetime, timezone, timedelta, date
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+URL = "https://raw.githubusercontent.com/wbfelix240981/Binario_Cloud_Metas_de_Diretorias/main/automation/rafael.json"
+SAIDA = RAIZ / "relatorios" / "desmobilizacao-fisica.html"
+FAVICON = (Path(__file__).parent / "templates" / "favicon.html").read_text(encoding="utf-8")
+LOGO = base64.b64encode((Path(__file__).parent / "templates" / "logo.svg").read_bytes()).decode()
+BRT = timezone(timedelta(hours=-3))
+META_NODE, META_BKP = date(2026, 12, 31), date(2027, 6, 30)
+DATA_FORCADA = {"86aknxqzy": date(2026, 12, 31), "86aknxxa8": date(2026, 12, 31)}  # ajustes manuais (srv-nvme-16 e srv-hdd-02)
+CSS = """
+*{box-sizing:border-box;margin:0}body{background:#fff;max-width:1640px;margin:0 auto;font-family:"Segoe UI",Inter,Arial,sans-serif;color:#0f1b3d;padding:30px 40px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;height:70px}.top img{height:46px}.ttl{display:flex;align-items:center;gap:18px}
+h1{font-size:34px;font-weight:800;letter-spacing:-.01em}h1 span{font-weight:400;color:#8b95ad}.upd{text-align:right;font-size:13px;color:#8b95ad}.upd b{display:block;font-size:17px;font-weight:400;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:6px}
+.hero{background:#0f1b3d;color:#fff;border-radius:16px;height:136px;padding:16px 26px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.hero .k{font-size:12px;letter-spacing:.14em;font-weight:700;color:#8fa3ff;text-transform:uppercase}.hero .d{font-size:44px;font-weight:800;margin-top:10px}.hero .d small{font-size:21px;font-weight:400;color:#c4cbe0}.hero .f{font-size:15px;color:#c4cbe0;margin-top:6px}.hero .f b{color:#fff}
+.hero .ev{text-align:right}.hero .ev .p{font-size:38px;font-weight:800;margin-top:2px}.hero .tr{height:10px;border-radius:9px;background:rgba(255,255,255,.18);margin-top:6px;overflow:hidden}.hero .tr i{display:block;height:100%;background:#4ade80;border-radius:9px}.hero .ev small{display:block;text-align:left;margin-top:6px;font-size:13px;color:#c4cbe0}
+.panel{background:#f3f5f8;border-radius:16px;padding:14px 20px;margin-top:10px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.t{background:#fff;border:1px solid #e2e6ee;border-radius:10px;padding:8px 18px}.t b{display:block;font-size:31px;line-height:1.1}.t span{font-size:15px;color:#5b6783}
+.t.g{background:#ecfdf3;border-color:#bbf7d0}.t.g b{color:#16a34a}.t.b{background:#eef2ff;border-color:#c7d7fb}.t.b b{color:#1d4ed8}
+.sec{font-size:12px;letter-spacing:.14em;font-weight:700;color:#2f56e8;text-transform:uppercase;margin:12px 0 6px}
+.sbar{display:flex;height:24px;gap:3px}.sbar i{font-style:normal;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;min-width:26px}.sbar i:first-child{border-radius:4px 0 0 4px}.sbar i:last-child{border-radius:0 4px 4px 0}
+.leg{display:flex;gap:22px;margin-top:8px;font-size:14px;font-weight:600}.leg b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.leg em{font-style:normal;font-weight:400;color:#5b6783}
+.chart{background:#f3f5f8;border-radius:16px;padding:16px 26px;margin-top:10px;height:408px}.chart h3{font-size:20px}.chart p{font-size:14px;color:#8b95ad;margin-top:4px}
+.plot{display:flex;align-items:flex-end;justify-content:space-around;height:250px;margin-top:10px;border-bottom:1px solid #cfd5e1}.c{display:flex;flex-direction:column;align-items:center;width:70px}.tv{font-size:20px;font-weight:800;color:#44506b;margin-bottom:6px}.stk{display:flex;flex-direction:column;width:64px}
+.sr{background:#0f1b3d;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;border-radius:5px 5px 0 0}.sm{background:#9ca3af;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.lbs{display:flex;justify-content:space-around;margin-top:8px}.bl{font-size:20px;color:#44506b;text-align:center;position:absolute}
+.lg{display:flex;gap:30px;margin-top:22px;font-size:14px;color:#44506b}.lg b{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px}
+.c .bl{position:static;margin-top:10px;white-space:nowrap}
+
+@media(max-width:1100px){.grid{grid-template-columns:1fr}.hero{height:auto}.tiles{grid-template-columns:repeat(2,1fr)}body{padding:20px}}
+.chart{height:auto;padding-bottom:20px}
+"""
+
+
+def d_ms(ms):
+    return (datetime.fromtimestamp(ms / 1000, timezone.utc) + timedelta(hours=12)).date() if ms else None
+
+
+def carregar(local=None):
+    if local:
+        return json.load(open(local, encoding="utf-8"))
+    with urllib.request.urlopen(URL, timeout=30) as r:
+        return json.load(r)
+
+
+def vigente(a, usar_nova=True):
+    hist = [d_ms(x) for x in a.get("date_history", []) if x]
+    if usar_nova and a.get("nova_previsao"):
+        return d_ms(a["nova_previsao"])
+    return hist[-1] if hist else d_ms(a.get("due"))
+
+
+def main():
+    local = sys.argv[sys.argv.index("--local") + 1] if "--local" in sys.argv else None
+    metas = carregar(local)
+    m7 = next(m for m in metas if m["num"] == 7)
+    m6 = next(m for m in metas if m["num"] == 6)
+    agora = datetime.now(BRT)
+    hoje = agora.date()
+    fmt = lambda d: d.strftime("%d/%m") if d.year == hoje.year else d.strftime("%d/%m/%y")
+
+    # ---------- Cloud 2.0 (meta 07)
+    aberto, magalu, concl, total_f = [], 0, 0, 0
+    for f in m7["fases"]:
+        fase_ev = re.search(r"FASE\s*0?([23])\b", f["n"], re.I)
+        for a in f["ativ"]:
+            fora = bool(a.get("fora_pct"))
+            if fase_ev and not fora:
+                total_f += 1
+                concl += a["status"] == "shipped"
+            if a["status"] == "shipped":
+                continue
+            if fora:
+                magalu += 1
+            else:
+                aberto.append(DATA_FORCADA.get(a["id"]) or vigente(a, False))
+    nR, nM = len(aberto), magalu
+    ev_n = round(100 * concl / total_f) if total_f else 0
+    cols_n, rest = [("Hoje", nR + nM, nR)], nR
+    for d in sorted({d for d in aberto if d}):
+        rest -= sum(1 for x in aberto if x == d)
+        cols_n.append((fmt(d), rest + nM, rest))
+    cols_n.append(("Magalu", nM, 0))
+
+    # ---------- Backup (meta 06, fase 4, só "Adição node")
+    f4 = next(f for f in m6["fases"] if re.match(r"FASE0*4\b", f["n"]))
+    nodes = [a for a in f4["ativ"] if a["n"].startswith("Adição node")]
+    conc_b = sum(1 for a in nodes if a["status"] == "shipped")
+    ab_b = [vigente(a) for a in nodes if a["status"] != "shipped"]
+    ev_b = round(100 * conc_b / len(nodes)) if nodes else 0
+    jun = [d for d in ab_b if d and d >= date(2027, 6, 1)]
+    ate = [d for d in ab_b if not d or d < date(2027, 6, 1)]
+    nA, nJ, nRJ = len(ab_b), len(jun), len(ate)
+    cols_b, rest = [("Hoje", nA, nRJ)], nRJ
+    for d in sorted({d for d in ate if d}):
+        rest -= sum(1 for x in ate if x == d)
+        cols_b.append((fmt(d), rest + nJ, rest))
+    cols_b.append(("Jun/27", nJ, 0))
+    _u = max([d for d in ate if d], default=hoje)
+    ate_lbl = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][_u.month - 1] + _u.strftime("/%y")
+
+    def bars(cols, base):
+        mx, out = max(cols[0][1], 1), ""
+        for lbl, tv, ret in cols:
+            hr, hb = round(150 * ret / mx), round(150 * base / mx)
+            out += (f'<div class="c"><div class="tv">{tv}</div><div class="stk">' + (f'<div class="sr" style="height:{hr}px">{ret}</div>' if ret else '')
+                    + f'<div class="sm" style="height:{hb}px">{base}</div></div><div class="bl">{lbl}</div></div>')
+        return out
+
+    def stat(segs):
+        return (''.join(f'<i style="flex:{v};background:{c}">{v}</i>' for _, v, c in segs if v),
+                ''.join(f'<span><b style="background:{c}"></b>{n} <em>{v}</em></span>' for n, v, c in segs if v))
+    sn, ln = stat([("Concluídos", concl, "#4ade80"), ("Em andamento", nR, "#2563eb"), ("Atendimento Magalu", nM, "#6b7280")])
+    sb, lb = stat([("Concluídas", conc_b, "#4ade80"), ("Em andamento", nA, "#2563eb")])
+    dias = lambda d: (d - hoje).days
+    quando = agora.strftime("%d/%m/%y, %Hh")
+
+    html = f"""<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binario Cloud | Desmobilização física – Backup + Cloud 2.0</title>
+{FAVICON}
+<style>{CSS}</style></head><body>
+<div class="top"><div class="ttl"><img src="data:image/svg+xml;base64,{LOGO}" alt="Binario Cloud"><h1>Desmobilização física <span>| Backup + Cloud 2.0</span></h1></div><div class="upd">Atualizado em:<b>{quando}</b></div></div>
+<div class="grid">
+<div>
+ <div class="hero"><div><div class="k">Cloud 2.0 · Migração para Cloud 3.0</div><div class="d">{META_NODE.day} {['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][META_NODE.month-1]} <small>{META_NODE.year}</small></div><div class="f">Meta de conclusão · faltam <b>{dias(META_NODE)} dias</b></div></div>
+  <div class="ev"><div class="k" style="text-align:left">Evolução · fases 2 e 3</div><div class="p">{ev_n}%</div><div class="tr"><i style="width:{ev_n}%"></i></div><small>{concl} de {total_f} concluídos</small></div></div>
+ <div class="panel"><div class="tiles"><div class="t g"><b>{concl}</b><span>já migrados</span></div><div class="t"><b>{nR + nM}</b><span>na Cloud 2.0</span></div><div class="t b"><b>{nR}</b><span>migram até {META_NODE:%d/%m}</span></div><div class="t"><b>{nM}</b><span>ficam p/ Magalu</span></div></div>
+  <div class="sec">Status no Painel de Metas · {concl + nR + nM} nodes</div><div class="sbar">{sn}</div><div class="leg">{ln}</div></div>
+ <div class="chart"><h3>Nodes na Cloud 2.0 por data de saída</h3><p>Nodes restantes após cada data de saída · hoje = {hoje:%d/%m}</p><div class="plot">{bars(cols_n, nM)}</div><div class="lg"><span><b style="background:#0f1b3d"></b>A retirar</span><span><b style="background:#9ca3af"></b>Atendimento Magalu (permanece)</span></div></div>
+</div>
+<div>
+ <div class="hero"><div><div class="k">Backup · Fase 4 (adição de nodes)</div><div class="d">{META_BKP.day} jun <small>{META_BKP.year}</small></div><div class="f">Meta de conclusão · faltam <b>{dias(META_BKP)} dias</b></div></div>
+  <div class="ev"><div class="k" style="text-align:left">Evolução da Fase 4</div><div class="p">{ev_b}%</div><div class="tr"><i style="width:{ev_b}%"></i></div><small>{conc_b} de {len(nodes)} concluídas</small></div></div>
+ <div class="panel"><div class="tiles"><div class="t g"><b>{conc_b}</b><span>concluídas</span></div><div class="t"><b>{nA}</b><span>em aberto</span></div><div class="t b"><b>{nRJ}</b><span>saem até {ate_lbl}</span></div><div class="t"><b>{nJ}</b><span>previstos jun/27</span></div></div>
+  <div class="sec">Status no Painel de Metas · {conc_b + nA} nodes</div><div class="sbar">{sb}</div><div class="leg">{lb}</div></div>
+ <div class="chart"><h3>Nodes da Fase 4 em aberto por data de conclusão</h3><p>Nodes em aberto após cada data de conclusão · hoje = {hoje:%d/%m}</p><div class="plot">{bars(cols_b, nJ)}</div><div class="lg"><span><b style="background:#0f1b3d"></b>Com data definida</span><span><b style="background:#9ca3af"></b>Previstos para junho/27</span></div></div>
+</div></div></body></html>"""
+    SAIDA.write_text(html, encoding="utf-8")
+    redir = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Binario Cloud | Desmobilização física</title><meta http-equiv="refresh" content="0; url=desmobilizacao-fisica.html"><link rel="canonical" href="desmobilizacao-fisica.html"></head><body><p>Relatório movido: <a href="desmobilizacao-fisica.html">Desmobilização física | Backup + Cloud 2.0</a></p></body></html>'
+    for nome in ("cloud20-status.html", "bkp-fases-4-5.html"):
+        (RAIZ / "relatorios" / nome).write_text(redir, encoding="utf-8")
+    print(f"OK {SAIDA} — Cloud 2.0: {concl}/{total_f} ({ev_n}%), {nR} migram, {nM} Magalu · Backup: {conc_b}/{len(nodes)} ({ev_b}%), {nA} em aberto")
+
+
+if __name__ == "__main__":
+    main()
