@@ -281,6 +281,9 @@ circle[data-open]:hover{stroke-width:20}
 .hero .card.lead{display:flex;flex-direction:column;justify-content:space-between}
 .flow .st.fin{background:#f0fdf4;border-color:#bbf7d0}.flow .st.fin b{color:#15803d}
 .split .s3{background:#86efac}
+.hero>.card{min-width:0}
+.flow4{gap:8px}.flow4 .st{min-width:0;padding:12px 12px}.flow4 .st b{font-size:36px}.flow4 .st span{font-size:11.5px}.flow4 .arr{font-size:16px}
+.flow4 .st span{white-space:normal!important;overflow-wrap:break-word}
 .plot{grid-template-columns:repeat(7,1fr)!important}</style>
 </head>
 <body>
@@ -292,18 +295,20 @@ circle[data-open]:hover{stroke-width:20}
       <div><h1>Desmobilização da Cloud 2.0</h1></div>
     </div>
     <div class="chips">
-      <span class="chip">Atualizado em <b>08/12/2026, 09h</b></span>
+      <span class="chip">Atualizado em <b>08/12/2026, 15h</b></span>
     </div>
   </div>
 
   <section class="hero">
     <div class="card lead">
       <div class="eyebrow">Resumo</div>
-      <div class="flow">
-        <div class="st" data-open="todos"><b>14</b><span>nodes na Cloud 2.0</span></div>
+      <div class="flow flow4">
+        <div class="st fin" style="cursor:default"><b>52</b><span>já migrados</span></div>
+        <i class="arr">+</i>
+        <div class="st" data-open="todos"><b>14</b><span>ainda na Cloud 2.0</span></div>
         <i class="arr">→</i>
-        <div class="st mig" data-open="aretirar"><b>11</b><span>serão migrados para Cloud 3.0</span></div>
-        <div class="st mag" data-open="magalu"><b>3</b><span>permanecem para a Magalu</span></div>
+        <div class="st mig" data-open="aretirar"><b>11</b><span>serão migrados para a Cloud 3.0</span></div>
+        <div class="st mag" data-open="magalu"><b>3</b><span>ficam para a Magalu</span></div>
       </div>
       <div class="split" aria-hidden="true"><i class="s1" style="flex:11"></i><i class="s2" style="flex:3"></i></div>
       <div class="objective obj2" data-open="magalu">
@@ -429,7 +434,7 @@ circle[data-open]:hover{stroke-width:20}
 </aside>
 <script>
 const CU='https://app.clickup.com/t/';
-// Datas replanejadas: Painel de Metas 2026, meta 07 (08/12/2026 às 09h53); srv-nvme-16 e srv-hdd-02 em 31/12/2026, a pedido
+// Datas replanejadas: Painel de Metas 2026, meta 07 (08/12/2026 às 15h20); srv-nvme-16 e srv-hdd-02 em 31/12/2026, a pedido
 const S=[
  {"n": "srv-nvme-13", "f": "Storage", "st": "Não iniciado", "p": "2026-12-04", "h": ["20/11/2026"], "id": "86aknxqvz"},
  {"n": "srv-nvme-14", "f": "Storage", "st": "Não iniciado", "p": "2026-12-04", "h": ["20/11/2026"], "id": "86aknxqx6"},

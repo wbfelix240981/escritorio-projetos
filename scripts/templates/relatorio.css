@@ -274,3 +274,6 @@ circle[data-open]:hover{stroke-width:20}
 .hero .card.lead{display:flex;flex-direction:column;justify-content:space-between}
 .flow .st.fin{background:#f0fdf4;border-color:#bbf7d0}.flow .st.fin b{color:#15803d}
 .split .s3{background:#86efac}
+.hero>.card{min-width:0}
+.flow4{gap:8px}.flow4 .st{min-width:0;padding:12px 12px}.flow4 .st b{font-size:36px}.flow4 .st span{font-size:11.5px}.flow4 .arr{font-size:16px}
+.flow4 .st span{white-space:normal!important;overflow-wrap:break-word}

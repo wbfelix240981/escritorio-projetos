@@ -268,11 +268,13 @@ def main():
   <section class="hero">
     <div class="card lead">
       <div class="eyebrow">Resumo</div>
-      <div class="flow">
-        <div class="st" data-open="todos"><b>{total}</b><span>nodes na Cloud 2.0</span></div>
+      <div class="flow flow4">
+        <div class="st fin" style="cursor:default"><b>{_tc}</b><span>já migrados</span></div>
+        <i class="arr">+</i>
+        <div class="st" data-open="todos"><b>{total}</b><span>ainda na Cloud 2.0</span></div>
         <i class="arr">→</i>
-        <div class="st mig" data-open="aretirar"><b>{nR}</b><span>serão migrados para Cloud 3.0</span></div>
-        <div class="st mag" data-open="magalu"><b>{nM}</b><span>permanecem para a Magalu</span></div>
+        <div class="st mig" data-open="aretirar"><b>{nR}</b><span>serão migrados para a Cloud 3.0</span></div>
+        <div class="st mag" data-open="magalu"><b>{nM}</b><span>ficam para a Magalu</span></div>
       </div>
       <div class="split" aria-hidden="true"><i class="s1" style="flex:{nR}"></i><i class="s2" style="flex:{nM}"></i></div>
       <div class="objective obj2" data-open="magalu">
