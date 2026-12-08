@@ -69,7 +69,7 @@ def main():
         if a.get("nova_previsao"):
             vig = d_ms(a["nova_previsao"])
         conc = a["status"] == "shipped"
-        jun = (not conc) and bool(re.search(r"node 0[136] ambiente novo", a["n"]))
+        jun = False   # cada node usa a data real do Painel de Metas
         if jun:
             vig = JUN27
         S.append({"n": a["n"], "f": ambiente(a["n"]), "st": STATUS.get(a["status"], a["status"]), "p": None if conc else vig,
@@ -104,17 +104,18 @@ def main():
 
     # ---- gráfico (restantes por data de conclusão)
     # modelo do relatório Node: barras = atividades que ainda restam; base cinza = as que ficam para junho/27
-    cols = [("Hoje", hoje.strftime("%d/%m"), "abertas", nA, nR, False)]
+    cols = [("Hoje", hoje.strftime("%d/%m"), "abertas", nA, nR, False, "")]
     restante = nR
     for d in datas:
         sai = sum(1 for s in R if s["p"] == d)
         restante -= sai
         sub = "conclui 1" if sai == 1 else f"concluem {sai}"
-        cols.append((fmt(d), sub, "d" + d.isoformat(), restante + nM, restante, False))
+        nomes = ", ".join(sorted(re.sub(r"^(Adição |Migração backup de )", "", re.sub(r" ambiente (novo|antigo)", "", x["n"])) for x in R if x["p"] == d))
+        cols.append((fmt(d), sub, "d" + d.isoformat(), restante + nM, restante, False, nomes))
     if nM:
-        cols.append(("Junho/27", f"ficam {nM}", "semdata", nM, 0, True))
+        cols.append(("Sem data", f"ficam {nM}", "semdata", nM, 0, True, ""))
     plot = ""
-    for lbl, sub, op, tv, ret, goal in cols:
+    for lbl, sub, op, tv, ret, goal, nomes in cols:
         hr, hm = round(100 * ret / nA, 1), round(100 * nM / nA, 1)
         tvh = str(tv) if (tv or goal) else '<span style="color:#16a34a">&#10003; 0</span>'
         extra = " goal" if goal else (" sai" if op.startswith("d") else "")
@@ -122,7 +123,7 @@ def main():
         plot += (f'        <div class="col2{extra}" data-open="{op}">\n          <div class="stk">\n'
                  f'            <div class="tv">{tvh}</div>\n            <div class="sr" style="height:{hr}%">{inner}</div>\n'
                  + (f'            <div class="sm" style="height:{hm}%"><span>{nM}</span></div>\n' if nM else '') + '          </div>\n'
-                 f'          <div class="bl2">{lbl}<small>{sub}</small></div>\n        </div>\n')
+                 f'          <div class="bl2">{lbl}<small>{sub}</small><span style="display:block;margin-top:6px;font-size:10.5px;font-weight:500;color:var(--mut);line-height:1.3;white-space:normal">{nomes}</span></div>\n        </div>\n')
     ncols = len(cols)
     gl = round(100 * nM / nA, 1) if nA else 0
 
@@ -216,9 +217,9 @@ def main():
     <div class="card lead">
       <div class="eyebrow">Resumo</div>
       <div class="flow">
-        <div class="st" data-open="todos"><b>{total_all}</b><span>atividades na Fase 4</span></div>
+        <div class="st mig" data-open="todos"><b>{total_all}</b><span>atividades na Fase 4</span></div>
         <i class="arr">→</i>
-        <div class="st mig" data-open="abertas"><b>{nA}</b><span>a concluir até {prazo:%d/%m/%y}</span></div>
+        <div class="st" data-open="abertas"><b>{nA}</b><span>a concluir até {prazo:%d/%m/%y}</span></div>
         <div class="st fin" data-open="concluidas"><b>{nC}</b><span>já concluídas</span></div>
       </div>
       <div class="split" aria-hidden="true"><i class="s1" style="flex:{nA}"></i><i class="s3" style="flex:{nC}"></i></div>
