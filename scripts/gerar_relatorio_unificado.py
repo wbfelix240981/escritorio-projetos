@@ -133,18 +133,19 @@ def main():
 <div class="top"><div class="ttl"><img src="data:image/svg+xml;base64,{LOGO}" alt="Binario Cloud"><h1>Desmobilização física <span>| Backup + Cloud 2.0</span></h1></div><div class="upd">Atualizado em:<b>{quando}</b></div></div>
 <div class="grid">
 <div>
- <div class="hero"><div><div class="k">Cloud 2.0 · Migração para Cloud 3.0</div><div class="d">{META_NODE.day} {['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][META_NODE.month-1]} <small>{META_NODE.year}</small></div><div class="f">Meta de conclusão · faltam <b>{dias(META_NODE)} dias</b></div></div>
-  <div class="ev"><div class="k" style="text-align:left">Evolução · fases 2 e 3</div><div class="p">{ev_n}%</div><div class="tr"><i style="width:{ev_n}%"></i></div><small>{concl} de {total_f} concluídos</small></div></div>
- <div class="panel"><div class="tiles"><div class="t g"><b>{concl}</b><span>já migrados</span></div><div class="t"><b>{nR + nM}</b><span>na Cloud 2.0</span></div><div class="t b"><b>{nR}</b><span>migram até {META_NODE:%d/%m}</span></div><div class="t"><b>{nM}</b><span>ficam p/ Magalu</span></div></div>
-  <div class="sec">Status no Painel de Metas · {concl + nR + nM} nodes</div><div class="sbar">{sn}</div><div class="leg">{ln}</div></div>
- <div class="chart"><h3>Nodes na Cloud 2.0 por data de saída</h3><p>Nodes restantes após cada data de saída · hoje = {hoje:%d/%m}</p><div class="plot">{bars(cols_n, nM)}</div><div class="lg"><span><b style="background:#0f1b3d"></b>A retirar</span><span><b style="background:#9ca3af"></b>Atendimento Magalu (permanece)</span></div></div>
-</div>
-<div>
- <div class="hero"><div><div class="k">Backup · Fase 4 (adição de nodes)</div><div class="d">{META_BKP.day} jun <small>{META_BKP.year}</small></div><div class="f">Meta de conclusão · faltam <b>{dias(META_BKP)} dias</b></div></div>
-  <div class="ev"><div class="k" style="text-align:left">Evolução da Fase 4</div><div class="p">{ev_b}%</div><div class="tr"><i style="width:{ev_b}%"></i></div><small>{conc_b} de {len(nodes)} concluídas</small></div></div>
+ <div class="hero"><div><div class="k">Backup</div><div class="d">{META_BKP.day} jun <small>{META_BKP.year}</small></div><div class="f">Meta de conclusão · faltam <b>{dias(META_BKP)} dias</b></div></div>
+  <div class="ev"><div class="p">{ev_b}%</div><div class="tr"><i style="width:{ev_b}%"></i></div><small>{conc_b} de {len(nodes)} concluídas</small></div></div>
  <div class="panel"><div class="tiles"><div class="t g"><b>{conc_b}</b><span>concluídas</span></div><div class="t"><b>{nA}</b><span>em aberto</span></div><div class="t b"><b>{nRJ}</b><span>saem até {ate_lbl}</span></div><div class="t"><b>{nJ}</b><span>previstos jun/27</span></div></div>
   <div class="sec">Status no Painel de Metas · {conc_b + nA} nodes</div><div class="sbar">{sb}</div><div class="leg">{lb}</div></div>
  <div class="chart"><h3>Nodes da Fase 4 em aberto por data de conclusão</h3><p>Nodes em aberto após cada data de conclusão · hoje = {hoje:%d/%m}</p><div class="plot">{bars(cols_b, nJ)}</div><div class="lg"><span><b style="background:#0f1b3d"></b>Com data definida</span><span><b style="background:#9ca3af"></b>Previstos para junho/27</span></div></div>
+
+</div>
+<div>
+ <div class="hero"><div><div class="k">Cloud 2.0 · Migração para Cloud 3.0</div><div class="d">{META_NODE.day} {['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][META_NODE.month-1]} <small>{META_NODE.year}</small></div><div class="f">Meta de conclusão · faltam <b>{dias(META_NODE)} dias</b></div></div>
+  <div class="ev"><div class="p">{ev_n}%</div><div class="tr"><i style="width:{ev_n}%"></i></div><small>{concl} de {total_f} concluídos</small></div></div>
+ <div class="panel"><div class="tiles"><div class="t g"><b>{concl}</b><span>já migrados</span></div><div class="t"><b>{nR + nM}</b><span>na Cloud 2.0</span></div><div class="t b"><b>{nR}</b><span>migram até {META_NODE:%d/%m}</span></div><div class="t"><b>{nM}</b><span>ficam p/ Magalu</span></div></div>
+  <div class="sec">Status no Painel de Metas · {concl + nR + nM} nodes</div><div class="sbar">{sn}</div><div class="leg">{ln}</div></div>
+ <div class="chart"><h3>Nodes na Cloud 2.0 por data de saída</h3><p>Nodes restantes após cada data de saída · hoje = {hoje:%d/%m}</p><div class="plot">{bars(cols_n, nM)}</div><div class="lg"><span><b style="background:#0f1b3d"></b>A retirar</span><span><b style="background:#9ca3af"></b>Atendimento Magalu (permanece)</span></div></div>
 </div></div></body></html>"""
     SAIDA.write_text(html, encoding="utf-8")
     redir = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Binario Cloud | Desmobilização física</title><meta http-equiv="refresh" content="0; url=desmobilizacao-fisica.html"><link rel="canonical" href="desmobilizacao-fisica.html"></head><body><p>Relatório movido: <a href="desmobilizacao-fisica.html">Desmobilização física | Backup + Cloud 2.0</a></p></body></html>'
