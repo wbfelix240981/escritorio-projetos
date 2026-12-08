@@ -13,6 +13,7 @@ from html import escape
 from pathlib import Path
 
 META_GERAL = date(2026, 12, 31)
+JUN27 = date(2027, 6, 30)   # nodes 01, 03 e 06: ficam para junho/2027 (fora da meta)
 FAVICON = (Path(__file__).parent / "templates" / "favicon.html").read_text(encoding="utf-8")
 RAIZ = Path(__file__).resolve().parent.parent
 URL = "https://raw.githubusercontent.com/wbfelix240981/Binario_Cloud_Metas_de_Diretorias/main/automation/rafael.json"
@@ -68,8 +69,11 @@ def main():
         if a.get("nova_previsao"):
             vig = d_ms(a["nova_previsao"])
         conc = a["status"] == "shipped"
+        jun = (not conc) and bool(re.search(r"node 0[136] ambiente novo", a["n"]))
+        if jun:
+            vig = JUN27
         S.append({"n": a["n"], "f": ambiente(a["n"]), "st": STATUS.get(a["status"], a["status"]), "p": None if conc else vig,
-                  "h": [] if conc else [d for d in hist if d != vig], "id": a["id"], "c": conc, "m": (not conc) and vig is None})
+                  "h": [] if conc else [d for d in hist if d != vig], "id": a["id"], "c": conc, "m": jun or ((not conc) and vig is None)})
     C = [s for s in S if s["c"]]
     R = sorted([s for s in S if not s["c"] and not s["m"]], key=lambda s: (s["p"], s["n"]))
     M = sorted([s for s in S if s["m"]], key=lambda s: s["n"])
@@ -88,44 +92,43 @@ def main():
     def lista_datas(lst):
         ds = sorted({s["p"] for s in lst if s["p"]})
         if not ds:
-            return "Sem data"
+            return "Junho/27"
         t = [fmt(d) for d in ds]
         return "Concluem em " + (t[0] if len(t) == 1 else ", ".join(t[:-1]) + " e " + t[-1])
 
     mag_chips = "".join(f'<span>{escape(re.sub(r" ambiente (novo|antigo)", "", x["n"]).replace("Adição ", ""))}</span>' for x in M)
-    sd_html = (f'        <div class="orow"><span class="olab ok">Sem data</span><span class="otxt">{nM} {"atividade ainda" if nM == 1 else "atividades ainda"} <b>sem data definida</b></span></div>\n        <div class="chips2">{mag_chips}</div>') if nM else ""
+    sd_html = (f'        <div class="orow"><span class="olab ok">Junho/27</span><span class="otxt">{nM} {"node ficam" if nM == 1 else "nodes ficam"} para <b>junho de 2027</b></span></div>\n        <div class="chips2">{mag_chips}</div>') if nM else ""
     meta_txt = f'{prazo.day} {MESES[prazo.month-1]}<small>{prazo.year}</small>'
     _dm = (prazo - hoje).days
     dias_meta = "Meta vencida" if _dm < 0 else ("A meta é hoje" if _dm == 0 else f"Faltam <b>{_dm} dias</b> para a meta")
 
     # ---- gráfico (restantes por data de conclusão)
-    # barra = as 10 atividades da fase: verde (concluídas) sobe e azul-escuro (pendentes) desce a cada data
-    cols = [("Hoje", hoje.strftime("%d/%m"), "abertas", nA)]
+    # modelo do relatório Node: barras = atividades que ainda restam; base cinza = as que ficam para junho/27
+    cols = [("Hoje", hoje.strftime("%d/%m"), "abertas", nA, nR, False)]
     restante = nR
     for d in datas:
         sai = sum(1 for s in R if s["p"] == d)
         restante -= sai
         sub = "conclui 1" if sai == 1 else f"concluem {sai}"
-        cols.append((fmt(d), sub, "d" + d.isoformat(), restante + nM))
+        cols.append((fmt(d), sub, "d" + d.isoformat(), restante + nM, restante, False))
     if nM:
-        cols.append(("Sem data", f"ficam {nM}", "semdata", nM))
+        cols.append(("Junho/27", f"ficam {nM}", "semdata", nM, 0, True))
     plot = ""
-    for lbl, sub, op, pend in cols:
-        ok = total_all - pend
-        hp, ho = round(100 * pend / total_all, 1), round(100 * ok / total_all, 1)
-        extra = " sai" if op.startswith("d") else ""
-        ip = f"<span>{pend}</span>" if pend and hp > 9 else ""
+    for lbl, sub, op, tv, ret, goal in cols:
+        hr, hm = round(100 * ret / nA, 1), round(100 * nM / nA, 1)
+        extra = " goal" if goal else (" sai" if op.startswith("d") else "")
+        inner = f"<span>{ret}</span>" if ret and hr > 9 else ""
         plot += (f'        <div class="col2{extra}" data-open="{op}">\n          <div class="stk">\n'
-                 f'            <div class="tv" style="white-space:nowrap">{ok}/{total_all}</div>\n            <div class="sr" style="height:{hp}%">{ip}</div>\n'
-                 f'            <div class="sm" style="height:{ho}%"><span>{ok}</span></div>\n          </div>\n'
+                 f'            <div class="tv">{tv}</div>\n            <div class="sr" style="height:{hr}%">{inner}</div>\n'
+                 f'            <div class="sm" style="height:{hm}%"><span>{nM}</span></div>\n          </div>\n'
                  f'          <div class="bl2">{lbl}<small>{sub}</small></div>\n        </div>\n')
     ncols = len(cols)
-    gl = round(100 * nC / total_all, 1)
+    gl = round(100 * nM / nA, 1) if nA else 0
 
     # ---- donut (as 10 atividades da fase por status)
     Cc = 2 * 3.14159265 * 56
     segs = [("concluidas", "#86efac", C, "Concluídas"), ("andamento", "var(--acc)", andam, "Em andamento"),
-            ("naoiniciado", "var(--navy)", nini, "Não iniciadas"), ("semdata", "#6b7280", M, "Sem data")]
+            ("naoiniciado", "var(--navy)", nini, "Não iniciadas"), ("semdata", "#6b7280", M, "Junho/27")]
     off, circ, leg = 0.0, "", ""
     for op, cor_s, lst, nome in segs:
         if not lst:
@@ -142,11 +145,11 @@ def main():
                                        **({"m": 1} if s["m"] else {}), **({"c": 1} if s["c"] else {})}, ensure_ascii=False) for s in S)
     G = {
         "todos": ("Fase 4", f"{total_all} atividades da Fase 4", f"{nC} concluídas e {nA} em aberto.", "S"),
-        "abertas": ("Em aberto", f"{nA} atividades em aberto", f"{nR} com data e {nM} sem data.", "S.filter(s=>!s.c)"),
+        "abertas": ("Em aberto", f"{nA} atividades em aberto", f"{nR} com data até a meta ou depois e {nM} em junho/27.", "S.filter(s=>!s.c)"),
         "concluidas": ("Concluídas", f"{nC} atividades concluídas", "Status no Painel de Metas.", "S.filter(s=>s.c)"),
         "naoiniciado": ("Não iniciadas", f"{len(nini)} atividades não iniciadas com data", lista_datas(nini) + ".", "S.filter(s=>s.st==='Não iniciado'&&!s.m)"),
         "andamento": ("Em andamento", f"{len(andam)} atividades em andamento", lista_datas(andam) + ".", "S.filter(s=>s.st==='Em andamento')"),
-        "semdata": ("Sem data", f"{nM} atividades sem data definida", "Ainda não planejadas no Painel de Metas.", "S.filter(s=>s.m)"),
+        "semdata": ("Junho/27", f"{nM} nodes ficam para junho de 2027", "Fora da meta de 31/12.", "S.filter(s=>s.m)"),
     }
     restante = nR
     for d in datas:
@@ -157,10 +160,9 @@ def main():
                                   f"S.filter(s=>s.p==='{d.isoformat()}')")
     jsG = ",\n".join(f" {json.dumps(k)}:{{k:{json.dumps(v[0], ensure_ascii=False)},t:{json.dumps(v[1], ensure_ascii=False)},p:{json.dumps(v[2], ensure_ascii=False)},f:()=>{v[3]}}}" for k, v in G.items())
 
-    sub_graf = f"A cada data, quantas atividades concluem: as concluídas sobem e as pendentes diminuem"
-    leg_extra = f'<span><i style="background:#86efac"></i>Concluídas</span>'
+    sub_graf = f"Das {nA} em aberto hoje até os {nM} que ficam para junho/27" if nM else f"{nA} em aberto hoje, por data de conclusão"
+    leg_extra = f'<span><i style="background:var(--s3)"></i>Junho/27</span><span><i style="background:none;border-top:2px dashed #16a34a;height:0;width:16px;border-radius:0"></i>Restam {nM} em junho/27</span>' if nM else ""
     css = CSS.read_text(encoding="utf-8") + f".plot{{grid-template-columns:repeat({ncols},1fr)!important}}"
-    css += ".sm{background:#86efac!important}.sm span{color:#166534!important}"
     quando = agora.strftime("%d/%m/%Y, %Hh")
     consultado = agora.strftime("%d/%m/%Y às %Hh%M")
 
@@ -171,19 +173,20 @@ def main():
                  f'        <div class="lbls"><span style="position:absolute;left:0">Hoje {hoje:%d/%m}</span>'
                  + (f'<span style="position:absolute;left:{pm}%;transform:translateX(-100%);padding-right:14px;white-space:nowrap">{len(no_prazo)} de {nR} até <b>{fmt(max_ok)}</b></span>' if max_ok and 14 < pm < 92 else '')
                  + f'<span style="position:absolute;right:0"><b>Meta {prazo:%d/%m}</b></span></div>')
-    pg = round(100 * nC / total_all) if total_all else 0
+    _base = total_all - nM
+    pg = round(100 * nC / _base) if _base else 0
     ev_html = (f'<div class="evol"><div class="evh"><span class="evtit">Evolução da Fase 4</span><b>{pg}%</b></div>'
-               f'<div class="evt"><i style="width:{pg}%"></i></div><small>{nC} de {total_all} concluídas</small></div>')
+               f'<div class="evt"><i style="width:{pg}%"></i></div><small>{nC} de {_base} concluídas (sem os {nM} de junho/27)</small></div>')
     g = {}
     for s in fora_prazo:
         g.setdefault(s["p"], []).append(s["n"])
-    rows = [f'<div class="sr1"><i style="background:#86efac"></i><span><b>Até {prazo:%d/%m}</b> · {len(no_prazo)} de {nA} atividades em aberto concluem</span></div>']
+    rows = [f'<div class="sr1"><i style="background:#86efac"></i><span><b>Até {prazo:%d/%m}</b> · {len(no_prazo)} de {nR} atividades com data concluem</span></div>']
     for d in sorted(g):
         n = g[d]
         verbo = "conclui" if len(n) == 1 else "concluem"
         rows.append(f'<div class="sr1"><i style="background:#fb923c"></i><span><b>{br(d)}</b> · {len(n)} {verbo} depois da meta ({", ".join(n)})</span></div>')
     if nM:
-        rows.append(f'<div class="sr1"><i style="background:#6b7280"></i><span><b>Sem data</b> · {nM} {"atividade" if nM == 1 else "atividades"} ainda sem data definida</span></div>')
+        rows.append(f'<div class="sr1"><i style="background:#6b7280"></i><span><b>Junho/27</b> · {nM} {"node fica" if nM == 1 else "nodes ficam"} para junho de 2027</span></div>')
     story_html = "".join(rows)
 
     html = f"""<!DOCTYPE html>
@@ -214,12 +217,12 @@ def main():
       <div class="flow">
         <div class="st" data-open="todos"><b>{total_all}</b><span>atividades na Fase 4</span></div>
         <i class="arr">→</i>
-        <div class="st mig" data-open="abertas"><b>{nA}</b><span>a concluir</span></div>
-        <div class="st fin" data-open="concluidas"><b>{nC}</b><span>já concluídas</span></div>
+        <div class="st mig" data-open="todos"><b>{total_all - nM}</b><span>serão concluídas na Fase 4</span></div>
+        <div class="st mag" data-open="semdata"><b>{nM}</b><span>ficam para junho/27</span></div>
       </div>
-      <div class="split" aria-hidden="true"><i class="s1" style="flex:{nA}"></i><i class="s3" style="flex:{nC}"></i></div>
+      <div class="split" aria-hidden="true"><i class="s1" style="flex:{total_all - nM}"></i><i class="s2" style="flex:{nM}"></i></div>
       <div class="objective obj2" data-open="semdata">
-        <div class="orow"><span class="olab">Objetivo</span><span class="otxt">Migrar os nodes de backup e os clientes para o ambiente novo até <b>{prazo.strftime('%d/%m')}</b> (meta)</span></div>
+        <div class="orow"><span class="olab">Objetivo</span><span class="otxt">Concluir <b>{total_all - nM} atividades</b> da Fase 4 (nodes de backup e clientes) até <b>{prazo.strftime('%d/%m')}</b> (meta)</span></div>
 {sd_html}
       </div>
     </div>
@@ -241,11 +244,11 @@ def main():
 
   <section class="row">
     <div class="card sec">
-      <div class="sh"><div><h3>Atividades da Fase 4 por data de conclusão</h3><p>{sub_graf} · clique na barra para ver quais</p></div></div>
+      <div class="sh"><div><h3>Atividades em aberto da Fase 4 por data de conclusão</h3><p>{sub_graf} · clique na barra para ver quais</p></div></div>
       <div class="plot">
-        
+        {"" if not nM else f'<div class="goalline" style="bottom:{gl}%"></div>'}
 {plot}      </div>
-      <div class="leg2"><span><i style="background:var(--navy)"></i>Pendentes</span>{leg_extra}</div>
+      <div class="leg2"><span><i style="background:var(--navy)"></i>Com data</span>{leg_extra}</div>
     </div>
 
     <div class="card sec">
@@ -282,15 +285,16 @@ const S=[
 {jsS}
 ];
 const br=d=>d?d.split('-').reverse().join('/'):'Sem data';
+const dd=s=>s.m?'Junho/27':br(s.p);
 const G={{
 {jsG}
 }};
 const $=id=>document.getElementById(id);
 function esc(s){{return String(s).replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]))}}
-function hist(s){{ if(!s.h.length) return ''; return s.h.map(esc).join(' → ')+' → <b>'+br(s.p)+'</b>'; }}
+function hist(s){{ if(!s.h.length) return ''; return s.h.map(esc).join(' → ')+' → <b>'+dd(s)+'</b>'; }}
 function stc(s){{ return s.c?'st ok':(s.st==='Em andamento'?'st ok':(s.m?'st i':'st')); }}
 function tabela(list){{
-  const rows=list.map(s=>'<tr><td><a href="'+CU+s.id+'" target="_blank" rel="noopener">'+esc(s.n)+'</a>'+(s.h.length?'<small>Replanejado: '+hist(s)+'</small>':'')+'</td><td>'+s.f+'</td><td><span class="'+stc(s)+'">'+s.st+'</span></td><td><span class="st">'+(s.c?'Concluída':br(s.p))+'</span></td></tr>').join('');
+  const rows=list.map(s=>'<tr><td><a href="'+CU+s.id+'" target="_blank" rel="noopener">'+esc(s.n)+'</a>'+(s.h.length?'<small>Replanejado: '+hist(s)+'</small>':'')+'</td><td>'+s.f+'</td><td><span class="'+stc(s)+'">'+s.st+'</span></td><td><span class="st">'+(s.c?'Concluída':dd(s))+'</span></td></tr>').join('');
   return '<table class="srvl"><thead><tr><th>Atividade</th><th>Ambiente</th><th>Status</th><th>Conclusão</th></tr></thead><tbody>'+rows+'</tbody></table><p style="font-size:12px;color:var(--mut);margin-top:14px">Clique no nome da atividade para abrir o card no ClickUp.</p>';
 }}
 function abrir(k){{
@@ -306,7 +310,7 @@ function fechar(){{ $('drawer').classList.remove('on'); $('scrim').classList.rem
   const t=$('sched');
   let html='<thead><tr><th>Conclusão</th><th>Atividade</th><th>Ambiente</th><th>Status</th><th>Histórico de datas</th></tr></thead><tbody>';
   S.filter(s=>!s.c).forEach(s=>{{
-    html+='<tr data-open="srv:'+esc(s.n)+'"><td class="dt">'+br(s.p)+'</td><td><b>'+esc(s.n)+'</b></td><td>'+s.f+'</td><td><span class="'+stc(s)+'">'+s.st+'</span></td><td class="hs2">'+(s.h.length?s.h.map(esc).join(' → ')+' → '+br(s.p)+' <span class="rp">'+s.h.length+'×</span>':'—')+'</td></tr>';
+    html+='<tr data-open="srv:'+esc(s.n)+'"><td class="dt">'+dd(s)+'</td><td><b>'+esc(s.n)+'</b></td><td>'+s.f+'</td><td><span class="'+stc(s)+'">'+s.st+'</span></td><td class="hs2">'+(s.h.length?s.h.map(esc).join(' → ')+' → '+dd(s)+' <span class="rp">'+s.h.length+'×</span>':'—')+'</td></tr>';
   }});
   html+='</tbody>'; t.innerHTML=html;
 }})();
