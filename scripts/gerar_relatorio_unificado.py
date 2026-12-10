@@ -17,6 +17,7 @@ LOGO = base64.b64encode((Path(__file__).parent / "templates" / "logo.svg").read_
 BRT = timezone(timedelta(hours=-3))
 META_NODE, META_BKP = date(2026, 12, 31), date(2027, 6, 30)
 DATA_FORCADA = {"86aknxqzy": date(2026, 12, 31), "86aknxxa8": date(2026, 12, 31)}  # ajustes manuais (srv-nvme-16 e srv-hdd-02)
+REMAP = {date(2026, 12, 4): date(2026, 12, 18)}  # ajuste manual: previsões vencidas em 04/12 passam a 18/12
 CSS = """
 *{box-sizing:border-box;margin:0}body{background:#fff;max-width:1640px;margin:0 auto;font-family:"Segoe UI",Inter,Arial,sans-serif;color:#0f1b3d;padding:30px 40px 40px}
 .top{display:flex;align-items:center;justify-content:space-between;height:70px}.top img{height:46px}.ttl{display:flex;align-items:center;gap:18px}
@@ -85,7 +86,8 @@ def main():
             if fora:
                 magalu += 1
             else:
-                aberto.append(DATA_FORCADA.get(a["id"]) or vigente(a, False))
+                dt_a = DATA_FORCADA.get(a["id"]) or vigente(a, False)
+                aberto.append(REMAP.get(dt_a, dt_a))
     nR, nM = len(aberto), magalu
     ev_n = round(100 * concl / total_f) if total_f else 0
     cols_n, rest = [("Hoje", nR + nM, nR)], nR
