@@ -69,6 +69,7 @@ PROJECTS = {
 # Projetos sem 'Previsão término' (removida a pedido em 02/12/2026)
 PREVISAO_OCULTA = {"desmob20"}
 INICIO_FIXO = {
+    "trapezio": "2026-12-14",  # início real em 14/12/2026 (tarefas do template foram criadas antes)
     # "fspsce": início removido em 2026-11-27 (Não iniciado)
 }
 
