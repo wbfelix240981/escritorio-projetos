@@ -55,6 +55,7 @@ PROJECTS = {
     "gslopes":          "1400550000004296",
     "digicon":          "1400550000004258",
     "r4digital":        "1400550000004767",
+    "trapezio":         "1400550000005997",  # 2026-12-14: iniciado e vinculado à lista Trapezio (saiu do Hold)
     # "fspsce" removido em 2026-11-24: colocado em HOLD (aguardando assinatura de contrato). Reativar aqui quando sair do Hold.
     # "psdovidro" removido intencionalmente: projeto foi finalizado manualmente
     # em 2026-08-31 por decisão do escritório de projetos, mesmo com 2 tarefas
