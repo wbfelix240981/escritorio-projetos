@@ -1392,6 +1392,23 @@ body.role-comercial #drawer-trigger {
         </div>
       </div>
 
+      <!-- ALGAR TELECOM - FASE 2 - MONITORAMENTO (início de projeto - aguardando TM) -->
+      <div class="card anim">
+        <div class="card-accent accent-green"></div>
+        <div class="card-header">
+          <span class="pill pill-prog">● Em progresso</span>
+          <span class="card-pct">2%</span>
+        </div>
+        <div class="card-title">ALGAR TELECOM - Fase 2 - Monitoramento</div>
+        <div class="card-inicio" style="font-size:11px;color:#8a94a6;margin:-2px 0 6px;font-weight:600;">🚀 Início: <span class="inicio-valor">15/12/2026</span></div>
+        <div class="card-impl" style="font-size:11px;color:#8a94a6;margin:-2px 0 2px;font-weight:600;">🛠️ Implantação:<span class="impl-status" style="margin-left:6px;padding:1px 7px;border-radius:99px;font-size:10px;font-weight:800;background:#fff4e0;color:#b26a00;">Não Faturado</span></div><div class="card-cons" style="font-size:11px;color:#8a94a6;margin:-2px 0 6px;font-weight:600;">📈 Consumo:<span class="cons-status" style="margin-left:6px;padding:1px 7px;border-radius:99px;font-size:10px;font-weight:800;background:#fff4e0;color:#b26a00;">Não Faturado</span></div>
+        <div class="novo-info" data-desde="2026-12-15">⏳ Projeto iniciado — aguardando TM</div>
+        <div class="card-footer">
+          <div class="bar-track"><div class="bar-fill fill-green" data-pct="2"></div></div>
+          <button class="btn-det" onclick="openModal('algarfase2')">Ver detalhes <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9M7 2l4.5 4.5L7 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+
       <!-- TRAPEZIO COMBUSTIVEIS E COMESTIVEIS LTDA -->
       <div class="card anim">
         <div class="card-accent accent-green"></div>
@@ -4548,6 +4565,21 @@ const P = {
         ['🛠️','Implantação: Não aplicável'],
         ['📈','Consumo: Não Faturado'],
         ['📍','Status atual: Projeto iniciado — 2% (aguardando criação da lista no ClickUp)'],
+      ]}
+    ],
+  },
+  algarfase2:{
+    eye:'Projeto de Cliente', title:'ALGAR TELECOM - Fase 2 - Monitoramento', pct:2,
+    fc:'fill-green', grad:'linear-gradient(90deg,#2e7d32,#43a047)',
+    pill:'<span class="pill pill-prog">● Em progresso</span>',
+    tags:[['Cliente','green'],['Em progresso','green'],['2%','green']],
+    completed:null,previsao:null,
+    secs:[
+      {t:'Resumo do Projeto', rows:[
+        ['🚀','Início: 15/12/2026'],
+        ['🛠️','Implantação: Não Faturado'],
+        ['📈','Consumo: Não Faturado'],
+        ['📍','Status atual: Projeto iniciado — 2% (aguardando TM)'],
       ]}
     ],
   },
