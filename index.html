@@ -105,6 +105,8 @@ body.page-internal #drawer-trigger:hover { background: #f4f6fb; border-color: #c
 .dr-submenu-item:hover { background: rgba(255,255,255,.06); color: rgba(255,255,255,.75); }
 .dr-submenu-item.active { color: #fff; border-left-color: #3498db; background: rgba(52,152,219,.15); }
 
+#btn-logout{display:block;width:100%;margin:0 0 10px;padding:9px 12px;border-radius:10px;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff;font:700 12px "Sora",sans-serif;cursor:pointer;text-align:left;transition:all .18s}
+#btn-logout:hover{background:rgba(231,76,60,.35);border-color:#e74c3c}
 .dr-footer { padding: 16px 22px; border-top: 1px solid rgba(255,255,255,.07); font-size: 10px; color: rgba(255,255,255,.28); line-height: 1.7; }
 
 /* PÁGINAS */
@@ -971,7 +973,7 @@ body.role-comercial #drawer-trigger {
       </div>
     </div>
   </nav>
-  <div class="dr-footer">Binario Cloud · Escritório de Projetos</div>
+  <div class="dr-footer"><button type="button" id="btn-logout" onclick="doLogout()" title="Sair do painel">⎋ Sair</button><div>Binario Cloud · Escritório de Projetos</div></div>
 </div>
 <div id="drawer-backdrop" onclick="closeDrawer()"></div>
 
@@ -8597,6 +8599,12 @@ function doLogin() {
     document.getElementById('lf-p').value = '';
     document.getElementById('lf-p').focus();
   }
+}
+
+function doLogout() {
+  sessionStorage.removeItem('bc-auth');
+  sessionStorage.removeItem('bc-role');
+  location.reload();
 }
 
 function applyRoleRestrictions(role) {
