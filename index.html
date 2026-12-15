@@ -59,6 +59,15 @@ body.page-internal #drawer-trigger { background: #fff; border-color: #e2e5f0; co
 body.page-internal #drawer-trigger:hover { background: #f4f6fb; border-color: #c8cde8; box-shadow: 0 6px 20px rgba(0,0,0,.12); }
 .trig-svg { transition: opacity .2s; }
 
+/* Menu lateral fixo (desktop): sempre visível, conteúdo deslocado */
+@media (min-width: 901px) {
+  #drawer { transform: none !important; box-shadow: none; border-right: 1px solid rgba(255,255,255,.08); }
+  #drawer-backdrop { display: none !important; }
+  #drawer-trigger, .dr-close { display: none !important; }
+  body { padding-left: var(--drawer-w); }
+  .topbar { padding-left: 32px !important; }
+}
+
 #drawer-backdrop { position: fixed; inset: 0; z-index: 400; background: rgba(6,15,46,.45); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity .28s; }
 #drawer-backdrop.open { opacity: 1; pointer-events: all; }
 
