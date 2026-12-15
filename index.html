@@ -838,7 +838,6 @@ body.role-comercial #drawer-trigger {
   display: none !important;
 }
 
-.dr-submenu-item.dr-disabled{opacity:.4;cursor:not-allowed;pointer-events:none;filter:grayscale(1);}
 </style>
 </head>
 <body>
@@ -931,7 +930,7 @@ body.role-comercial #drawer-trigger {
     </div>
 
     <!-- Status da Migração -->
-    <div class="dr-submenu-container" id="menu-group-status">
+    <div class="dr-submenu-container" id="menu-group-status" style="display:none">
       <div class="dr-item dr-submenu-toggle" onclick="toggleSubmenu('status-menu')">
         <div style="display:flex;align-items:center;gap:10px;flex:1;">
           <div class="dr-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
@@ -940,14 +939,6 @@ body.role-comercial #drawer-trigger {
         <span class="toggle-icon">▼</span>
       </div>
       <div class="dr-submenu" id="status-menu">
-        <div class="dr-submenu-item dr-disabled" id="nav-status-migracao" title="Desabilitado" aria-disabled="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-          Status migração 2>3
-        </div>
-        <div class="dr-submenu-item dr-disabled" id="nav-controle-migracao" title="Desabilitado" aria-disabled="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-          Controle de Migração
-        </div>
         <div class="dr-submenu-item" id="nav-controle-migracao-storware" style="display:none" onclick="navTo('controle-migracao-storware','active-purple')">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
           Controle de Migração Storware
