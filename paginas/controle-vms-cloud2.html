@@ -187,11 +187,11 @@ const INTERNAL=['binario.cloud','sre.binario.cloud','sre-testes','domain-cloud2'
 const CL=[
  {id:'off',n:'Desligada',c:'--off',t:'Aguardando exclusão ou decisão'},
  {id:'desl',n:'Pode desligar',c:'--desl',t:'Liberada, ainda ligada'},
- {id:'mig',n:'Migrar',c:'--mig',t:'Vai para a Cloud 3.0'},
+ {id:'mig',n:'Migrar',c:'--fica',t:'Vai para a Cloud 3.0'},
  {id:'migt',n:'Migrar (travado)',c:'--trav',t:'Cliente vai migrar, mas o bloco de IP está travado'},
  {id:'cse',n:'Levantamento CSE',c:'--cse',t:'Sem informação para decidir'},
  {id:'nao',n:'Não pode desligar',c:'--nao',t:'Sem definição ou aguardando prazo'},
- {id:'fica',n:'Fica',c:'--fica',t:'Plataforma e clientes'}];
+ {id:'fica',n:'Fica',c:'--mig',t:'Plataforma e clientes'}];
 const CI=Object.fromEntries(CL.map(c=>[c.id,c]));CI.fim={id:'fim',n:'Concluída',c:'--dim',t:''};
 let S=JSON.parse($('seed').textContent);
 try{const l=localStorage.getItem(KEY);if(l){const L=JSON.parse(l);if(L.inv&&L.seedId===S.seedId){S=L}else if(L.notes){Object.entries(L.notes).forEach(([key,n])=>{const sn=S.notes[key];if(!sn||(n.upd||'')>(sn.upd||''))S.notes[key]=n})}}}catch(e){}
