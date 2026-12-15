@@ -942,6 +942,14 @@ body.role-comercial #drawer-trigger {
       </div>
     </div>
 
+    <!-- Controle de Migração (somente admin) -->
+    <div class="dr-submenu-container" id="menu-group-ctrlmig" style="display:none">
+      <div class="dr-submenu-item" id="nav-controle-vms" onclick="navTo('controle-vms','active-purple')" style="margin:2px 0;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        Controle de Migração
+      </div>
+    </div>
+
     <!-- Status da Migração -->
     <div class="dr-submenu-container" id="menu-group-status" style="display:none">
       <div class="dr-item dr-submenu-toggle" onclick="toggleSubmenu('status-menu')">
@@ -4011,6 +4019,14 @@ document.addEventListener('page-changed', function(e) {
 });
 </script>
 
+<!-- CONTROLE DE VMs CLOUD 2.0 (somente admin) -->
+<div id="controle-vms" class="page">
+  <div class="topbar" role="banner"><div class="tb-heading">Controle de Migração <span>| Controle de VMs Cloud 2.0</span></div></div>
+  <div class="page-content" style="padding:0;max-width:none;">
+    <iframe id="controle-vms-frame" title="Controle de VMs Cloud 2.0" data-src="paginas/controle-vms-cloud2.html" style="width:100%;height:calc(100vh - 64px);border:0;display:block;background:#0d1117;"></iframe>
+  </div>
+</div>
+
 <!-- CAPACITY 3.0 -->
 <div id="controle-migracao" class="page">
   <div class="topbar" role="banner"><div class="tb-heading">Controle de Migração <span>| Binario Cloud</span></div></div>
@@ -4248,6 +4264,8 @@ function navTo(id, cls) {
     id = 'clientes';
     cls = 'active-blue';
   }
+  if (id === 'controle-vms' && sessionStorage.getItem('bc-role') !== 'admin') { id = 'clientes'; cls = 'active-blue'; }
+  if (id === 'controle-vms') { const fr = document.getElementById('controle-vms-frame'); if (fr && !fr.getAttribute('src')) fr.setAttribute('src', fr.dataset.src); }
   closeDrawer();
   document.querySelectorAll('.dr-item, .dr-submenu-item').forEach(i => i.classList.remove('active-blue','active-green','active-purple','active'));
   const el = document.getElementById('nav-' + id);
@@ -8614,6 +8632,8 @@ function doLogout() {
 
 function applyRoleRestrictions(role) {
   document.body.classList.toggle('role-comercial', role === 'comercial');
+  var g = document.getElementById('menu-group-ctrlmig');
+  if (g) g.style.display = (role === 'admin') ? '' : 'none';
 }
 
 function showCover() {
