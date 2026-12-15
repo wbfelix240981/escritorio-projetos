@@ -39,7 +39,7 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust
   --shadow: 0 2px 12px rgba(0,0,0,.08);
   --shadow-hover: 0 12px 32px rgba(0,0,0,.15);
   --card-h: 160px;
-  --drawer-w: 292px;
+  --drawer-w: 260px;
 }
 
 body { font-family:'Sora',sans-serif; background:var(--bg); min-height:100vh; color:var(--text-dark); overflow-x:hidden; }
@@ -91,8 +91,8 @@ body.page-internal #drawer-trigger:hover { background: #f4f6fb; border-color: #c
 .dr-item-sub   { font-size: 10px; color: rgba(255,255,255,.32); font-weight: 500; }
 .dr-item.active-blue .dr-item-label, .dr-item.active-green .dr-item-label { color: #fff; }
 .dr-item.active-blue .dr-item-sub,   .dr-item.active-green .dr-item-sub   { color: rgba(255,255,255,.55); }
-.dr-item-text{display:flex;align-items:baseline;gap:6px;white-space:nowrap;min-width:0}
-.dr-item-text .dr-item-sub{font-size:9.5px}
+.dr-item-text{min-width:0}
+.dr-item-text .dr-item-label{white-space:nowrap}
 .dr-divider { height: 1px; background: rgba(255,255,255,.07); margin: 6px 12px; }
 
 .dr-submenu-container { position: relative; }
@@ -580,7 +580,6 @@ img, svg { max-width: 100%; }
     padding: 6px 12px !important; font-size: 11px !important; z-index: 200;
   }
   #drawer { width: 270px !important; }
-  .dr-item-text { white-space: normal; flex-wrap: wrap; }
 
   /* Topbar */
   .topbar { padding: 0 10px 0 110px !important; height: 52px !important; }
