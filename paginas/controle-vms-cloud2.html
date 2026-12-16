@@ -65,7 +65,7 @@ main{max-width:1480px;margin:0 auto;padding:28px max(3vw,16px) 60px;display:grid
 .lg strong{font-weight:500;display:block}
 .lg small{color:var(--mut);font-size:12px}
 .lg b{text-align:right;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
-.cli{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cli{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .cl{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:16px}
 .cl header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .cl h3{font-size:15px}
@@ -150,10 +150,9 @@ textarea:hover{border-color:var(--line);background:var(--bg)}
 .vmc{min-width:190px}
 th:last-child,td[data-l="Observação"]{min-width:260px}
 
-.cori{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media(max-width:900px){.cori{grid-template-columns:minmax(0,1fr)}}
-.cl li.warn{border-color:var(--redt)}
-.cl .alr{margin-top:12px;font-size:13px;color:var(--redt);font-weight:600}
+
+.cl li>span:first-child{min-width:0;overflow-wrap:anywhere}
+.cl li .cls{white-space:normal;max-width:46%;flex-shrink:0;text-align:left;line-height:1.25}
 </style>
 </head>
 <body>
@@ -169,7 +168,6 @@ th:last-child,td[data-l="Observação"]{min-width:260px}
   <div class="donut"><div class="ring" id="ring"><svg viewBox="0 0 120 120" id="rsvg"></svg><div class="mid"><b id="mid"></b><span id="midl"></span></div></div><div class="leg" id="leg"></div><div class="side" id="kpis"></div></div>
  </section>
  <section class="card"><h2>Clientes travados por IP <span>VMs de outros domínios ocupando o bloco do cliente</span></h2><div class="cli" id="cli"></div></section>
- <section class="card"><h2 id="cori-h">Bloco da Coriolis <span>projeto coriolis-projects e ocupação do bloco de IP</span></h2><div class="cori" id="cori"></div></section>
  <section class="card tb">
   <div class="tbh">
    <div class="r"><h2 id="lt" tabindex="-1">VMs</h2><span class="msg" id="msg"></span></div>
@@ -276,14 +274,8 @@ function render(){
  $('mid').textContent=FC?cnt(FC):todo;$('midl').textContent=FC?CI[FC].n:'precisam de ação';
  $('leg').innerHTML=vis.map(c=>{const n=cnt(c.id),pc=n/all.length*100;return '<button class="lg" type="button" data-c="'+c.id+'" aria-pressed="'+(FC===c.id)+'" style="--c:var('+c.c+')"><i></i><span><strong>'+esc(c.n)+'</strong><small>'+esc(c.t)+'</small><span class="lpct"><i style="width:'+pc.toFixed(1)+'%"></i></span></span><b>'+n+'</b></button>'}).join('');
  $('kpis').innerHTML='<div><b>'+all.length+'</b><span>VMs no inventário · '+on+' ligadas</span></div><div class="'+(alert?'warn':'')+'"><b>'+alert+'</b><span>'+(alert?'desligadas há mais de '+ALERTA+' dias: podem ser excluídas':'nenhuma desligada há mais de '+ALERTA+' dias')+'</span></div>';
- $('cli').innerHTML=CLIENTS.map(cl=>{const bl=all.filter(r=>!cl.doms.includes(r.v[0])&&r.v[6].split(' ').some(i=>i&&blk(i)===cl.block));
+ $('cli').innerHTML=CLIENTS.concat([{name:'Coriolis',block:'45.225.26',doms:['sre.binario.cloud']}]).map(cl=>{const bl=all.filter(r=>!cl.doms.includes(r.v[0])&&r.v[6].split(' ').some(i=>i&&blk(i)===cl.block));
   return '<div class="cl'+(bl.length?'':' free')+'"><header><div><h3>'+esc(cl.name)+'</h3><small class="ipb">'+esc(cl.block)+'.0/24</small></div><div style="text-align:right"><div class="cnt">'+(bl.length||'Livre')+'</div><small class="sm">'+(bl.length?'VMs travando':'bloco liberado')+'</small></div></header>'+(bl.length?'<ul>'+bl.map(r=>'<li><span>'+esc(r.v[3])+'<span class="sm mono">'+esc(r.v[6].split(' ').filter(i=>blk(i)===cl.block).join(', '))+'</span></span><span class="cls" style="--c:var('+CI[r.c[0]].c+')">'+esc(CI[r.c[0]].n)+'</span></li>').join('')+'</ul>':'')+'</div>'}).join('');
- {const CP='coriolis-projects',CB='45.225.26',st=r=>r.v[4]==='ACTIVE'?'Ligada':'Desligada'+(offDays(r.v)!=null?' há '+offDays(r.v)+' dias':''),ipOf=(r,b)=>r.v[6].split(' ').filter(i=>i&&(!b||blk(i)===b)).join(', ')||'sem IP público';
-  const mine=all.filter(r=>r.v[1]===CP),inB=all.filter(r=>r.v[6].split(' ').some(i=>i&&blk(i)===CB)),others=inB.filter(r=>r.v[1]!==CP),mineIn=inB.length-others.length;
-  const trav=mine.map(r=>({r,cl:CLIENTS.find(c=>r.v[6].split(' ').some(i=>i&&blk(i)===c.block))})).filter(x=>x.cl);
-  const li=(r,sub,w)=>'<li'+(w?' class="warn"':'')+'><span>'+esc(r.v[3])+'<span class="sm mono">'+esc(sub)+'</span><span class="sm">'+esc(st(r))+'</span></span><span class="cls" style="--c:var('+CI[r.c[0]].c+')">'+esc(CI[r.c[0]].n)+'</span></li>';
-  $('cori').innerHTML='<div class="cl"><header><div><h3>VMs da Coriolis</h3><small class="ipb">'+CP+' · '+esc(mine[0]?mine[0].v[0]:'')+'</small></div><div style="text-align:right"><div class="cnt" style="color:var(--fg)">'+mine.length+'</div><small class="sm">VMs · '+mine.filter(r=>r.v[4]==='ACTIVE').length+' ligadas</small></div></header><ul>'+mine.map(r=>li(r,ipOf(r),trav.some(x=>x.r===r))).join('')+'</ul>'+(trav.length?'<div class="alr">'+trav.map(x=>esc(x.r.v[3])+' ('+esc(ipOf(x.r,x.cl.block))+') trava o bloco do cliente '+esc(x.cl.name)).join('<br>')+'</div>':'')+'</div>'
-  +'<div class="cl"><header><div><h3>Bloco '+CB+'.0/24</h3><small class="ipb">ocupação do bloco da Coriolis</small></div><div style="text-align:right"><div class="cnt" style="color:var(--fg)">'+inB.length+'</div><small class="sm">VMs · '+mineIn+' da Coriolis · '+others.length+' de outros</small></div></header><ul>'+others.map(r=>li(r,ipOf(r,CB)+' · '+r.v[0],false)).join('')+'</ul></div>'}
  const fill=(id,l,t,lab)=>{const s=$(id),cur=s.value;s.innerHTML='<option value="">'+t+'</option>'+l.map(x=>'<option value="'+esc(x)+'"'+(x===cur?' selected':'')+'>'+esc(lab?lab(x):x)+'</option>').join('')};
  fill('fcl',vis.map(c=>c.id),'Todas as classificações',x=>CI[x].n);$('fcl').value=FC;
  fill('fdom',[...new Set(all.map(r=>r.v[0]))].sort(),'Todos os domínios');fill('fnode',[...new Set(all.map(r=>r.v[2]))].sort(),'Todos os nodes',x=>x.replace('br-sp-02-',''));{const s=$('fnode'),o=document.createElement('option');o.value='__mover';o.textContent='Mover para o node01 ('+all.filter(mover).length+')';s.insertBefore(o,s.options[1]);if(FN==='__mover')s.value='__mover'}
