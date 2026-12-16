@@ -193,7 +193,7 @@ const CL=[
  {id:'mig',n:'Migrar',c:'--fica',t:'Vai para a Cloud 3.0'},
  {id:'migt',n:'Migrar (travado)',c:'--trav',t:'Cliente vai migrar, mas o bloco de IP está travado'},
  {id:'cse',n:'Levantamento CSE',c:'--cse',t:'Sem informação para decidir'},
- {id:'nao',n:'Não pode desligar',c:'--nao',t:'Sem definição ou aguardando prazo'},
+ {id:'nao',n:'Máquina sendo usada para Migration',c:'--nao',t:'Em uso pelo processo de migração'},
  {id:'fica',n:'Fica',c:'--mig',t:'Plataforma e clientes'}];
 const CI=Object.fromEntries(CL.map(c=>[c.id,c]));CI.fim={id:'fim',n:'Concluída',c:'--dim',t:''};
 let S=JSON.parse($('seed').textContent);
@@ -218,7 +218,7 @@ function base(r){const v=r.v,n=S.notes[k(v)]||{},dec=n.dec||'',obs=(n.obs||'').t
  const bl=CLIENTS.filter(c=>pub.some(i=>blk(i)===c.block)).map(c=>c.name),hold=bl.length?', segura IP de '+bl.join(' e '):'';
  if(!on){const d=offDays(v);if(d==null)return['nao','Desligada, sem data'+hold];if(d>15)return['desl','Desligada há '+d+' dias'+hold];return['nao','Desligada há '+d+' dias'+hold]}
  if(bl.length)return['mig','Ligada no bloco de '+bl.join(' e ')+': precisa sair'];
- return['nao','Ligada, ninguém definiu']}
+ return['nao','Ligada, em uso na migração']}
 const MOVE=['mig','migt','cse','fica'];
 function mover(r){return MOVE.includes(r.c[0])&&r.v[2]!=='br-sp-02-node01'}
 function classify(r){const c=base(r);if(r.v[0]==='Default')return['fica','Plataforma (Default): fica'];if(r.v[4]==='SHUTOFF'&&c[0]!=='fim')return['off','Antes: '+(CI[c[0]]?CI[c[0]].n:c[0])+' · '+c[1]];return c}
