@@ -22,7 +22,7 @@ gone=[k for k in old if k not in nk]
 dt=re.search(r'(\d{4})(\d{2})(\d{2})',sys.argv[1]).groups()
 ts=openpyxl.load_workbook(f,read_only=True).properties.created
 d['inv']={'date':'-'.join(dt),'ts':ts.strftime('%Y-%m-%dT%H:%M:%SZ') if ts else '','file':fname,'vms':new}
-d['seedId']=fname; d['rv']=d.get('rv',3)+1
+d['rv']=d.get('rv',3)+1; d['seedId']=fname+'#'+str(d['rv'])  # muda a cada atualização: o navegador descarta o cache antigo e mantém as notas
 js=json.dumps(d,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 open(p,'w').write(s[:m.start(2)]+js+s[m.end(2):])
 print('total',len(new),'novos',len(novos),'sairam',len(gone),'mudou',len(mud),collections.Counter(v[4] for v in new))
