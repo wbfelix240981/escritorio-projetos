@@ -1416,10 +1416,10 @@ body.role-comercial #drawer-trigger {
       </div>
 
       <!-- ALGAR TELECOM - FASE 2 - MONITORAMENTO (início de projeto - aguardando TM) -->
-      <div class="card anim is-hold">
-        <div class="card-accent accent-hold"></div>
+      <div class="card anim card-novo">
+        <div class="card-accent accent-green"></div>
         <div class="card-header">
-          <span class="pill pill-hold">⏳ Aguardando TM</span>
+          <span class="pill pill-novo">⏳ Aguardando TM</span>
           <span class="card-pct">0%</span>
         </div>
         <div class="card-title">ALGAR TELECOM - Fase 2 - Monitoramento</div>
@@ -1427,7 +1427,7 @@ body.role-comercial #drawer-trigger {
         <div class="card-impl" style="font-size:11px;color:#8a94a6;margin:-2px 0 2px;font-weight:600;">🛠️ Implantação:<span class="impl-status" style="margin-left:6px;padding:1px 7px;border-radius:99px;font-size:10px;font-weight:800;background:#fff4e0;color:#b26a00;">Não Faturado</span></div><div class="card-cons" style="font-size:11px;color:#8a94a6;margin:-2px 0 6px;font-weight:600;">📈 Consumo:<span class="cons-status" style="margin-left:6px;padding:1px 7px;border-radius:99px;font-size:10px;font-weight:800;background:#fff4e0;color:#b26a00;">Não Faturado</span></div>
         <div class="novo-info" data-desde="2026-12-15">⏳ Aguardando TM — projeto ainda não iniciado</div>
         <div class="card-footer">
-          <div class="bar-track"><div class="bar-fill fill-hold" data-pct="0"></div></div>
+          <div class="bar-track"><div class="bar-fill fill-green" data-pct="0"></div></div>
           <button class="btn-det" onclick="openModal('algarfase2')">Ver detalhes <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9M7 2l4.5 4.5L7 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </div>
@@ -8957,18 +8957,18 @@ document.addEventListener('page-changed',()=>setTimeout(compactarCards,400));
 setTimeout(compactarCards,600); setTimeout(compactarCards,1500);
 </script>
 <style id="novos-clientes-css">
-#clientes .card-novo{ background:linear-gradient(180deg,#fff,#f6f8fb); }
+
 #clientes .accent-novo{ background:linear-gradient(90deg,#94a3b8,#cbd5e1) !important; }
 #clientes .pill-novo{ background:#e8edf4; color:#5b6b80; }
-#clientes .card-novo .card-pct{ color:#a3afbf !important; }
-#clientes .novo-info{ font-size:11px; font-weight:700; color:#5b6b80; background:rgba(15,23,42,.04); border:1px dashed #cbd5e1; border-radius:10px; padding:9px 10px; margin-bottom:8px; }
+
+#clientes .novo-info{ font-size:11px; font-weight:700; color:#475569; background:#e2e8f0; border:1px solid #cbd5e1; border-radius:10px; padding:9px 10px; margin-bottom:8px; }
 #clientes .fill-novo{ background:#cbd5e1 !important; width:0 !important; }
 #clientes .btn-det-off{ opacity:.55; cursor:default !important; pointer-events:none; }
 /* Cards aguardando TM: pulsam para chamar atenção */
 @keyframes aguardaPulso{ 0%,100%{ box-shadow:0 0 0 0 rgba(245,158,11,0), 0 2px 10px rgba(15,23,42,.06); border-color:#e6ebf2; } 50%{ box-shadow:0 0 0 4px rgba(245,158,11,.38), 0 6px 22px rgba(245,158,11,.28); border-color:#f59e0b; } }
 @keyframes aguardaPill{ 0%,100%{ background:#e8edf4; color:#5b6b80; } 50%{ background:#fde68a; color:#92400e; } }
-#clientes .card-novo{ border:1.5px solid #e6ebf2; animation:aguardaPulso 1.6s ease-in-out infinite; }
-#clientes .card-novo .pill-novo{ animation:aguardaPill 1.6s ease-in-out infinite; }
+#clientes .card-novo{ background:#fff; border:1px solid #e6ebf2; animation:none; }
+#clientes .card-novo .pill-novo{ animation:none; }
 @media (prefers-reduced-motion: reduce){ #clientes .card-novo, #clientes .card-novo .pill-novo{ animation:none; } }
 </style>
 <style id="fin2-css">
