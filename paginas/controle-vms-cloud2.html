@@ -146,8 +146,8 @@ textarea:hover{border-color:var(--line);background:var(--bg)}
 .pi.all{border-bottom:1px solid var(--line);border-radius:0;padding-bottom:8px}
 .kpis{display:grid}
 
-.vmc{min-width:210px;max-width:320px}.vm b{overflow-wrap:anywhere}
-th:last-child,td[data-l="Observação"]{min-width:320px;width:30%}
+.vm b{overflow-wrap:anywhere}
+th:last-child,td[data-l="Observação"]{min-width:260px}
 </style>
 </head>
 <body>
@@ -285,7 +285,7 @@ function draw(all){all=all||rows();
  list.forEach(r=>{const v=r.v,key=k(v),n=S.notes[key]||{},c=CI[r.c[0]],on=v[4]==='ACTIVE',d=offDays(v);
   if(c.id!==last){const g=list.filter(x=>x.c[0]===c.id);html+='<tr class="gr" style="--c:var('+c.c+')"><td colspan="7"><i></i>'+esc(c.n)+'<span>'+g.length+' VMs</span></td></tr>';last=c.id}
   html+='<tr data-k="'+esc(key)+'" style="--c:var('+c.c+')"><td class="vmc" data-l="VM"><div class="vm"><div><b>'+esc(v[3])+'</b><span class="sm">'+esc(v[5])+'</span></div></div></td>'
-  +'<td data-l="Classificação"><span class="cls'+(c.id==='off'&&d>ALERTA?' alerta" title="Desligada há '+d+' dias: pode ser excluída':'')+'">'+(c.id==='off'&&d>ALERTA?'Desligada a + de '+ALERTA+' dias':esc(c.n))+'</span><span class="sm" style="margin-top:5px">'+esc(r.c[1])+'</span></td>'
+  +'<td data-l="Classificação"><span class="cls'+(c.id==='off'&&d>ALERTA?' alerta" title="Desligada há '+d+' dias: pode ser excluída':'')+'">'+esc(c.n)+'</span><span class="sm" style="margin-top:5px">'+esc(r.c[1])+'</span></td>'
   +'<td data-l="Domínio">'+esc(v[0])+'<span class="sm">'+esc(v[1])+'</span></td>'
   +'<td data-l="Node"><span class="mono">'+esc(String(v[2]).replace('br-sp-02-',''))+'</span>'+(mover(r)?'<br><span class="tag" title="Está no '+esc(String(v[2]).replace('br-sp-02-',''))+'; precisa ir para o node01">mover para o node01</span>':'')+''+'</td>'
   +'<td data-l="Status"><span class="st"><i style="background:var('+(on?'--mig':v[4]==='SHUTOFF'?'--off':'--nao')+')"></i>'+(on?'Ligada':v[4]==='SHUTOFF'?'Desligada':esc(v[4]==='ERROR'?'Em erro':v[4]))+'</span>'+(v[4]==='SHUTOFF'&&v[10]?'<span class="sm" style="white-space:nowrap" title="Desligada desde '+esc(v[10])+'">há '+(d!=null?d+(d===1?' dia':' dias'):'?')+' · '+esc(v[10].split(',')[0].slice(0,5))+'</span>':'')+'</td>'
