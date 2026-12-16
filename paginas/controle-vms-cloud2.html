@@ -225,7 +225,7 @@ function base(r){const v=r.v,n=S.notes[k(v)]||{},dec=n.dec||'',obs=(n.obs||'').t
  if(v[0]==='Default')return['fica','Plataforma (Default)'];
  if(!INTERNAL.includes(v[0]))return['fica','VM de cliente'];
  const bl=CLIENTS.filter(c=>pub.some(i=>blk(i)===c.block)).map(c=>c.name),hold=bl.length?', segura IP de '+bl.join(' e '):'';
- if(!on){const d=offDays(v);if(d==null)return['nao','Desligada, sem data'+hold];if(d>15)return['desl','Desligada há '+d+' dias'+hold];return['nao','Desligada há '+d+' dias'+hold]}
+ if(!on){if(v[4]==='ERROR')return['nao','Em erro: VM de teste da migração'];const d=offDays(v);if(d==null)return['nao','Desligada, sem data'+hold];if(d>15)return['desl','Desligada há '+d+' dias'+hold];return['nao','Desligada há '+d+' dias'+hold]}
  if(bl.length)return['mig','Ligada no bloco de '+bl.join(' e ')+': precisa sair'];
  return['nao','Ligada, em uso na migração']}
 const MOVE=['mig','migt','cse','fica'];
