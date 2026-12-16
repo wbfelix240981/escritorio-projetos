@@ -4274,7 +4274,7 @@ function navTo(id, cls) {
     cls = 'active-blue';
   }
   if (id === 'controle-vms' && sessionStorage.getItem('bc-role') !== 'admin') { id = 'clientes'; cls = 'active-blue'; }
-  if (id === 'controle-vms') { const fr = document.getElementById('controle-vms-frame'); if (fr && !fr.getAttribute('src')) fr.setAttribute('src', fr.dataset.src); }
+  if (id === 'controle-vms') { const fr = document.getElementById('controle-vms-frame'); if (fr && !fr.getAttribute('src')) fr.setAttribute('src', fr.dataset.src + '?t=' + Date.now()); }
   closeDrawer();
   document.querySelectorAll('.dr-item, .dr-submenu-item').forEach(i => i.classList.remove('active-blue','active-green','active-purple','active'));
   const el = document.getElementById('nav-' + id);
