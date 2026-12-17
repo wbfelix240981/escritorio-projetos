@@ -157,6 +157,8 @@ th:last-child,td[data-l="Observação"]{min-width:260px}
 .cl li.own{border-left:3px solid var(--mig)}
 
 .cl li .mono{white-space:normal;overflow-wrap:anywhere}
+
+.cl .prev{margin:10px 0 2px;padding:7px 10px;border-radius:8px;background:color-mix(in srgb,var(--fica) 10%,transparent);color:var(--fg);font-size:12.5px}
 </style>
 </head>
 <body>
@@ -278,9 +280,10 @@ function render(){
  $('mid').textContent=FC?cnt(FC):todo;$('midl').textContent=FC?CI[FC].n:'precisam de ação';
  $('leg').innerHTML=vis.map(c=>{const n=cnt(c.id),pc=n/all.length*100;return '<button class="lg" type="button" data-c="'+c.id+'" aria-pressed="'+(FC===c.id)+'" style="--c:var('+c.c+')"><i></i><span><strong>'+esc(c.n)+'</strong><small>'+esc(c.t)+'</small><span class="lpct"><i style="width:'+pc.toFixed(1)+'%"></i></span></span><b>'+n+'</b></button>'}).join('');
  $('kpis').innerHTML='<div><b>'+all.length+'</b><span>VMs no inventário · '+on+' ligadas</span></div><div class="'+(alert?'warn':'')+'"><b>'+alert+'</b><span>'+(alert?'desligadas há mais de '+ALERTA+' dias: podem ser excluídas':'nenhuma desligada há mais de '+ALERTA+' dias')+'</span></div>';
-  $('cli').innerHTML=CLIENTS.concat([{name:'Coriolis',block:'45.225.26',doms:['sre.binario.cloud']}]).map(cl=>{const inB=all.filter(r=>r.v[6].split(' ').some(i=>i&&blk(i)===cl.block)),bl=inB.filter(r=>!cl.doms.includes(r.v[0])),own=inB.filter(r=>cl.doms.includes(r.v[0]));
+  const PREV={'Coriolis':'04/01/2027','Grupo Raízes':'08/01/2027'};
+ $('cli').innerHTML=CLIENTS.concat([{name:'Coriolis',block:'45.225.26',doms:['sre.binario.cloud']}]).map(cl=>{const inB=all.filter(r=>r.v[6].split(' ').some(i=>i&&blk(i)===cl.block)),bl=inB.filter(r=>!cl.doms.includes(r.v[0])),own=inB.filter(r=>cl.doms.includes(r.v[0]));
   const li=(r,mine)=>'<li'+(mine?' class="own"':'')+'><span>'+esc(r.v[3])+'<span class="sm mono">'+esc(r.v[6].split(' ').filter(i=>blk(i)===cl.block).join(', '))+'</span><span class="sm">'+(mine?'VM do '+(cl.name==='Coriolis'?'projeto Coriolis':'cliente'):esc(r.v[0]))+'</span></span><span class="cls" style="--c:var('+CI[r.c[0]].c+')">'+esc(CI[r.c[0]].n)+'</span></li>';
-  return '<div class="cl'+(bl.length?'':' free')+'"><header><div><h3>'+esc(cl.name)+'</h3><small class="ipb">'+esc(cl.block)+'.0/24</small><small class="sm" style="display:block">'+inB.length+' VMs no bloco · '+own.length+' do '+(cl.name==='Coriolis'?'projeto':'cliente')+'</small></div><div style="text-align:right"><div class="cnt">'+(bl.length||'Livre')+'</div><small class="sm">'+(bl.length?'VMs travando':'bloco liberado')+'</small></div></header>'+(inB.length?'<ul>'+bl.map(r=>li(r,false)).join('')+own.map(r=>li(r,true)).join('')+'</ul>':'')+'</div>'}).join('');
+  return '<div class="cl'+(bl.length?'':' free')+'"><header><div><h3>'+esc(cl.name)+'</h3><small class="ipb">'+esc(cl.block)+'.0/24</small><small class="sm" style="display:block">'+inB.length+' VMs no bloco · '+own.length+' do '+(cl.name==='Coriolis'?'projeto':'cliente')+'</small></div><div style="text-align:right"><div class="cnt">'+(bl.length||'Livre')+'</div><small class="sm">'+(bl.length?'VMs travando':'bloco liberado')+'</small></div></header>'+(PREV[cl.name]?'<div class="prev">📅 Previsão de migração: <b>'+PREV[cl.name]+'</b></div>':'')+(inB.length?'<ul>'+bl.map(r=>li(r,false)).join('')+own.map(r=>li(r,true)).join('')+'</ul>':'')+'</div>'}).join('');
  const fill=(id,l,t,lab)=>{const s=$(id),cur=s.value;s.innerHTML='<option value="">'+t+'</option>'+l.map(x=>'<option value="'+esc(x)+'"'+(x===cur?' selected':'')+'>'+esc(lab?lab(x):x)+'</option>').join('')};
  fill('fcl',vis.map(c=>c.id),'Todas as classificações',x=>CI[x].n);$('fcl').value=FC;
  fill('fdom',[...new Set(all.map(r=>r.v[0]))].sort(),'Todos os domínios');fill('fnode',[...new Set(all.map(r=>r.v[2]))].sort(),'Todos os nodes',x=>x.replace('br-sp-02-',''));{const s=$('fnode'),o=document.createElement('option');o.value='__mover';o.textContent='Mover para o node01 ('+all.filter(mover).length+')';s.insertBefore(o,s.options[1]);if(FN==='__mover')s.value='__mover'}
