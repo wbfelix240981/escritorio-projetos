@@ -269,7 +269,7 @@ function closePop(){$('pop').hidden=true;POPK=null}
 
 function render(){
  const all=rows(),cnt=id=>all.filter(r=>r.c[0]===id).length,on=all.filter(r=>r.v[4]==='ACTIVE').length,todo=all.filter(r=>r.c[0]!=='fica').length,alert=all.filter(r=>r.c[0]==='off'&&offDays(r.v)>ALERTA).length;
- const _t=S.inv.ts?new Date(S.inv.ts):null;$('inv').innerHTML='Atualizado em <b>'+(_t&&!isNaN(_t)?_t.toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).replace(',',''):esc(fmtD(S.inv.date)))+'</b>';
+ const _t=S.inv.ts?new Date(S.inv.ts):null;$('inv').innerHTML='Atualizado em <b>'+(_t&&!isNaN(_t)?(x=>x.day+'/'+x.month+'/'+x.year+' '+x.hour+'h')(Object.fromEntries(new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',hourCycle:'h23'}).formatToParts(_t).map(q=>[q.type,q.value]))):esc(fmtD(S.inv.date)))+'</b>';
  $('lead').textContent='Fonte: '+(S.inv.file||'');
  const vis=CL.filter(c=>cnt(c.id)>0||FC===c.id);
  let off=0;const C=2*Math.PI*48,gap=vis.length>1?1.6:0;
