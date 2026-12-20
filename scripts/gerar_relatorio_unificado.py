@@ -38,7 +38,7 @@ h1{font-size:34px;font-weight:800;letter-spacing:-.01em}h1 span{font-weight:400;
 .lbs{display:flex;justify-content:space-around;margin-top:8px}.bl{font-size:20px;color:#44506b;text-align:center;position:absolute}
 .plot{position:relative}.gl{position:absolute;left:0;right:0;border-top:2px dashed #16a34a;z-index:2;pointer-events:none}
 .lg{display:flex;gap:30px;margin-top:22px;font-size:14px;color:#44506b}.lg b{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px}
-.c .bl{position:static;margin-top:10px;white-space:nowrap}
+.c .bl{position:static;margin-top:10px;white-space:nowrap}.bl small{display:block;font-size:13px;color:#8b95ad;margin-top:-2px}
 .sa{background:#dc2626;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;border-radius:5px 5px 0 0}.sa+.sr{border-radius:0}
 .al{margin-top:12px;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px 14px;font-size:14px;color:#7f1d1d}.al b{color:#b91c1c}.al ul{margin:6px 0 0 18px;padding:0}.al li{margin:2px 0}
 [data-n]{cursor:pointer}[data-n]:hover{filter:brightness(1.2);outline:2px solid #2f56e8;outline-offset:-2px}.t[data-n]:hover{outline-offset:0}
@@ -172,7 +172,7 @@ def main():
             hr, hb, ha = round(un * ret), round(un * base), round(un * atr)
             out += (f'<div class="c"><div class="tv">{tv}</div><div class="stk">' + (f'<div class="sa"{lk("Atrasados · " + nome, l_atr)} style="height:{ha}px">{atr if ha >= 12 else ""}</div>' if atr else '')
                     + (f'<div class="sr"{lk(rot + " · " + nome, l_ret)} style="height:{hr}px">{ret if hr >= 12 else ""}</div>' if ret else '')
-                    + f'<div class="sm"{lk("Permanecem · " + nome, l_base)} style="height:{hb}px">{base}</div></div><div class="bl">{lbl}</div></div>')
+                    + f'<div class="sm"{lk("Permanecem · " + nome, l_base)} style="height:{hb}px">{base}</div></div><div class="bl">{lbl}<small{"" if lbl == "Hoje" else " style=visibility:hidden"}>{hoje:%d/%m}</small></div></div>')
         return out
 
     def stat(segs):
