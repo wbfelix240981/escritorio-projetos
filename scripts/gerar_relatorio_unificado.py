@@ -99,7 +99,7 @@ def main():
     cols_n, rest = [("Hoje", nR + nM, nR - aN, aN)], nR
     for d in sorted({d for d in aberto if d and d >= hoje}):
         rest -= sum(1 for x in aberto if x == d)
-        cols_n.append((fmt(d), rest + nM, rest - aN, aN))
+        cols_n.append((fmt(d), rest - aN + nM, rest - aN, 0))
     cols_n.append(("Magalu", nM, 0, 0))
 
     # ---------- Backup (meta 06, fase 4, só "Adição node")
@@ -117,7 +117,7 @@ def main():
     cols_b, rest = [("Hoje", nA, nRJ - aB, aB)], nRJ
     for d in sorted({d for d in ate if d and d >= hoje}):
         rest -= sum(1 for x in ate if x == d)
-        cols_b.append((fmt(d), rest + nJ, rest - aB, aB))
+        cols_b.append((fmt(d), rest - aB + nJ, rest - aB, 0))
     cols_b.append(("Jun/27", nJ, 0, 0))
     _u = max([d for d in ate if d], default=hoje)
     ate_lbl = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][_u.month - 1] + _u.strftime("/%y")
@@ -138,6 +138,9 @@ def main():
         return f'<div class="al" style="min-height:{altura}px"><b>⚠ {tit}</b><ul>{itens}</ul></div>'
 
     LEG_ATR = '<span><b style="background:#dc2626"></b>Atrasados (previsão vencida)</span>'
+    NOTA = " · em vermelho: atrasados (previsão vencida), fora das colunas seguintes"
+    nota_n = NOTA if aN else ""
+    nota_b = NOTA if aB else ""
     leg_n = LEG_ATR if aN else ""
     leg_b = LEG_ATR if aB else ""
 
@@ -169,14 +172,14 @@ def main():
   <div class="ev"><div class="p">{ev_n}%</div><div class="tr"><i style="width:{ev_n}%"></i></div><small>{concl} de {total_f} concluídos</small></div></div>
  <div class="panel"><div class="tiles"><div class="t g"><b>{concl}</b><span>já migrados</span></div><div class="t"><b>{nR + nM}</b><span>na Cloud 2.0</span></div><div class="t b"><b>{nR}</b><span>migram até {META_NODE:%d/%m}</span></div><div class="t"><b>{nM}</b><span>ficam p/ Magalu</span></div></div>
   <div class="sec">Status no Painel de Metas · {concl + nR + nM} nodes</div><div class="sbar">{sn}</div><div class="leg">{ln}</div>{alerta(atr_n, "nodes")}</div>
- <div class="chart"><h3>Nodes na Cloud 2.0 por data de saída</h3><p>Nodes restantes após cada data de saída · hoje = {hoje:%d/%m}</p><div class="plot">{bars(cols_n, nM)}</div><div class="lg"><span><b style="background:#0f1b3d"></b>A retirar</span>{leg_n}<span><b style="background:#9ca3af"></b>Atendimento Magalu (permanece)</span></div></div>
+ <div class="chart"><h3>Nodes na Cloud 2.0 por data de saída</h3><p>Nodes restantes após cada data de saída · hoje = {hoje:%d/%m}{nota_n}</p><div class="plot">{bars(cols_n, nM)}</div><div class="lg"><span><b style="background:#0f1b3d"></b>A retirar</span>{leg_n}<span><b style="background:#9ca3af"></b>Atendimento Magalu (permanece)</span></div></div>
 </div>
 <div>
  <div class="hero"><div><div class="k">Backup</div><div class="d">{META_BKP.day} jun <small>{META_BKP.year}</small></div><div class="f">Meta de conclusão · faltam <b>{dias(META_BKP)} dias</b></div></div>
   <div class="ev"><div class="p">{ev_b}%</div><div class="tr"><i style="width:{ev_b}%"></i></div><small>{conc_b} de {len(nodes)} concluídas</small></div></div>
  <div class="panel"><div class="tiles"><div class="t g"><b>{conc_b}</b><span>concluídas</span></div><div class="t"><b>{nA}</b><span>em aberto</span></div><div class="t b"><b>{nRJ}</b><span>saem até {ate_lbl}</span></div><div class="t"><b>{nJ}</b><span>previstos jun/27</span></div></div>
   <div class="sec">Status no Painel de Metas · {conc_b + nA} nodes</div><div class="sbar">{sb}</div><div class="leg">{lb}</div>{alerta(atr_b, "nodes")}</div>
- <div class="chart"><h3>Nodes da Fase 4 em aberto por data de conclusão</h3><p>Nodes em aberto após cada data de conclusão · hoje = {hoje:%d/%m}</p><div class="plot">{bars(cols_b, nJ)}</div><div class="lg"><span><b style="background:#0f1b3d"></b>Com data definida</span>{leg_b}<span><b style="background:#9ca3af"></b>Previstos para junho/27</span></div></div>
+ <div class="chart"><h3>Nodes da Fase 4 em aberto por data de conclusão</h3><p>Nodes em aberto após cada data de conclusão · hoje = {hoje:%d/%m}{nota_b}</p><div class="plot">{bars(cols_b, nJ)}</div><div class="lg"><span><b style="background:#0f1b3d"></b>Com data definida</span>{leg_b}<span><b style="background:#9ca3af"></b>Previstos para junho/27</span></div></div>
 
 </div></div></body></html>"""
     SAIDA.write_text(html, encoding="utf-8")
