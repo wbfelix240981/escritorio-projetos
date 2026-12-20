@@ -193,14 +193,14 @@ def main():
  <div class="hero"><div><div class="k">Cloud 2.0 · Migração para Cloud 3.0</div><div class="d">{META_NODE.day} {['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][META_NODE.month-1]} <small>{META_NODE.year}</small></div><div class="f">Meta de conclusão · faltam <b>{dias(META_NODE)} dias</b></div></div>
   <div class="ev"><div class="p">{ev_n}%</div><div class="tr"><i style="width:{ev_n}%"></i></div><small>{concl} de {total_f} concluídos</small></div></div>
  <div class="panel"><div class="tiles"><div{lk_c("t g", "Já migrados", fech_n)}><b>{concl}</b><span>já migrados</span></div><div{lk_c("t", "Na Cloud 2.0", nomes_a + mag_n)}><b>{nR + nM}</b><span>na Cloud 2.0</span></div><div{lk_c("t b", "Migram até " + META_NODE.strftime("%d/%m"), nomes_a)}><b>{nR}</b><span>migram até {META_NODE:%d/%m}</span></div><div{lk_c("t", "Ficam p/ Magalu", mag_n)}><b>{nM}</b><span>ficam p/ Magalu</span></div></div>
-  <div class="sec">Status no Painel de Metas · {concl + nR + nM} nodes</div><div class="sbar">{sn}</div><div class="leg">{ln}</div>{alerta(atr_n, "nodes")}</div>
+  <div class="sec">Status no Painel de Metas · {concl + nR + nM} nodes</div><div class="sbar">{sn}</div><div class="leg">{ln}</div></div>
  <div class="chart"><h3>Nodes na Cloud 2.0 por data de saída</h3><p>Nodes restantes após cada data de saída · hoje = {hoje:%d/%m}{nota_n}</p><div class="plot">{bars(cols_n, nM, 'A retirar')}</div><div class="lg"><span><b style="background:#0f1b3d"></b>A retirar</span>{leg_n}<span><b style="background:#9ca3af"></b>Atendimento Magalu (permanece)</span></div></div>
 </div>
 <div>
  <div class="hero"><div><div class="k">Backup</div><div class="d">{META_BKP.day} jun <small>{META_BKP.year}</small></div><div class="f">Meta de conclusão · faltam <b>{dias(META_BKP)} dias</b></div></div>
   <div class="ev"><div class="p">{ev_b}%</div><div class="tr"><i style="width:{ev_b}%"></i></div><small>{conc_b} de {len(nodes)} concluídas</small></div></div>
  <div class="panel"><div class="tiles"><div{lk_c("t g", "Concluídas", fech_b)}><b>{conc_b}</b><span>concluídas</span></div><div{lk_c("t", "Em aberto", ab_n)}><b>{nA}</b><span>em aberto</span></div><div{lk_c("t b", "Saem até " + ate_lbl, [(n, d) for n, d in ab_n if not d or d < date(2027, 6, 1)])}><b>{nRJ}</b><span>saem até {ate_lbl}</span></div><div{lk_c("t", "Previstos jun/27", jun_n)}><b>{nJ}</b><span>previstos jun/27</span></div></div>
-  <div class="sec">Status no Painel de Metas · {conc_b + nA} nodes</div><div class="sbar">{sb}</div><div class="leg">{lb}</div>{alerta(atr_b, "nodes")}</div>
+  <div class="sec">Status no Painel de Metas · {conc_b + nA} nodes</div><div class="sbar">{sb}</div><div class="leg">{lb}</div></div>
  <div class="chart"><h3>Nodes da Fase 4 em aberto por data de conclusão</h3><p>Nodes em aberto após cada data de conclusão · hoje = {hoje:%d/%m}{nota_b}</p><div class="plot">{bars(cols_b, nJ, 'Com data definida')}</div><div class="lg"><span><b style="background:#0f1b3d"></b>Com data definida</span>{leg_b}<span><b style="background:#9ca3af"></b>Previstos para junho/27</span></div></div>
 
 </div></div>
