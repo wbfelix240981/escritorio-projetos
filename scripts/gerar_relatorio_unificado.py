@@ -5,7 +5,7 @@ Gera relatorios/desmobilizacao-fisica.html: relatório unificado "Desmobilizaç�
 Fonte: automation/rafael.json do Painel de Metas 2026.   Uso: python3 scripts/gerar_relatorio_unificado.py [--local rafael.json]
 Também grava redirecionamentos nos endereços antigos (cloud20-status.html e bkp-fases-4-5.html).
 """
-import base64, json, re, sys, urllib.request
+import base64, html as _h, json, re, sys, urllib.request
 from datetime import datetime, timezone, timedelta, date
 from pathlib import Path
 
@@ -41,6 +41,8 @@ h1{font-size:34px;font-weight:800;letter-spacing:-.01em}h1 span{font-weight:400;
 .c .bl{position:static;margin-top:10px;white-space:nowrap}
 .sa{background:#dc2626;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;border-radius:5px 5px 0 0}.sa+.sr{border-radius:0}
 .al{margin-top:12px;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px 14px;font-size:14px;color:#7f1d1d}.al b{color:#b91c1c}.al ul{margin:6px 0 0 18px;padding:0}.al li{margin:2px 0}
+[data-n]{cursor:pointer}[data-n]:hover{filter:brightness(1.2);outline:2px solid #2f56e8;outline-offset:-2px}.t[data-n]:hover{outline-offset:0}
+#pop{position:fixed;z-index:50;background:#fff;border:1px solid #cfd5e1;border-radius:12px;box-shadow:0 10px 30px rgba(15,27,61,.25);padding:14px 18px;max-width:420px;max-height:60vh;overflow:auto;display:none}#pop h4{font-size:15px;margin-bottom:8px;display:flex;justify-content:space-between;gap:16px}#pop h4 span{cursor:pointer;color:#8b95ad}#pop li{margin:3px 0 3px 18px;font-size:14px}#pop em{color:#8b95ad;font-style:normal}
 .al.ok{background:#ecfdf3;border-color:#bbf7d0;color:#14532d}
 
 @media(max-width:1100px){.grid{grid-template-columns:1fr}.hero{height:auto}.tiles{grid-template-columns:repeat(2,1fr)}body{padding:20px}}
@@ -77,6 +79,7 @@ def main():
 
     # ---------- Cloud 2.0 (meta 07)
     aberto, nomes_a, magalu, concl, total_f = [], [], 0, 0, 0
+    fech_n, mag_n = [], []
     for f in m7["fases"]:
         fase_ev = re.search(r"FASE\s*0?([23])\b", f["n"], re.I)
         for a in f["ativ"]:
@@ -84,28 +87,44 @@ def main():
             if fase_ev and not fora:
                 total_f += 1
                 concl += a["status"] == "shipped"
+                if a["status"] == "shipped":
+                    fech_n.append((a["n"], None))
             if a["status"] == "shipped":
                 continue
             if fora:
                 magalu += 1
+                mag_n.append((a["n"], None))
             else:
                 dt_a = DATA_FORCADA.get(a["id"]) or vigente(a, False)
                 aberto.append(REMAP.get(dt_a, dt_a))
                 nomes_a.append((a["n"], REMAP.get(dt_a, dt_a)))
     nR, nM = len(aberto), magalu
+
+    def L(lst):
+        return [n if not d else f"{n} · {fmt(d)}" for n, d in lst]
+
+    def lk(titulo, lst):
+        return f' data-t="{_h.escape(titulo, True)}" data-n="{_h.escape(json.dumps(L(lst), ensure_ascii=False), True)}"'
+
+    def lk_c(cls, titulo, lst):
+        return f' class="{cls}"' + lk(titulo, lst)
+
     ev_n = round(100 * concl / total_f) if total_f else 0
     atr_n = sorted([(d, n) for n, d in nomes_a if d and d < hoje])
     aN = len(atr_n)
-    cols_n, rest = [("Hoje", nR + nM, nR - aN, aN)], nR
+    atr_nl = [(n, d) for d, n in atr_n]
+    prazo_n = [(n, d) for n, d in nomes_a if not d or d >= hoje]
+    cols_n, rest = [("Hoje", nR + nM, nR - aN, aN, prazo_n, atr_nl, mag_n, "Hoje")], nR
     for d in sorted({d for d in aberto if d and d >= hoje}):
         rest -= sum(1 for x in aberto if x == d)
-        cols_n.append((fmt(d), rest - aN + nM, rest - aN, 0))
-    cols_n.append(("Magalu", nM, 0, 0))
+        cols_n.append((fmt(d), rest - aN + nM, rest - aN, 0, [(n, dd) for n, dd in prazo_n if not dd or dd > d], [], mag_n, "Após " + fmt(d)))
+    cols_n.append(("Magalu", nM, 0, 0, [], [], mag_n, "Magalu"))
 
     # ---------- Backup (meta 06, fase 4, só "Adição node")
     f4 = next(f for f in m6["fases"] if re.match(r"FASE0*4\b", f["n"]))
     nodes = [a for a in f4["ativ"] if a["n"].startswith("Adição node")]
     conc_b = sum(1 for a in nodes if a["status"] == "shipped")
+    fech_b = [(a["n"], None) for a in nodes if a["status"] == "shipped"]
     ab_n = [(a["n"], vigente(a)) for a in nodes if a["status"] != "shipped"]
     ab_b = [d for _, d in ab_n]
     ev_b = round(100 * conc_b / len(nodes)) if nodes else 0
@@ -114,11 +133,14 @@ def main():
     nA, nJ, nRJ = len(ab_b), len(jun), len(ate)
     atr_b = sorted([(d, n) for n, d in ab_n if d and d < hoje])
     aB = len(atr_b)
-    cols_b, rest = [("Hoje", nA, nRJ - aB, aB)], nRJ
+    atr_bl = [(n, d) for d, n in atr_b]
+    jun_n = [(n, d) for n, d in ab_n if d and d >= date(2027, 6, 1)]
+    prazo_b = [(n, d) for n, d in ab_n if (not d or d < date(2027, 6, 1)) and not (d and d < hoje)]
+    cols_b, rest = [("Hoje", nA, nRJ - aB, aB, prazo_b, atr_bl, jun_n, "Hoje")], nRJ
     for d in sorted({d for d in ate if d and d >= hoje}):
         rest -= sum(1 for x in ate if x == d)
-        cols_b.append((fmt(d), rest - aB + nJ, rest - aB, 0))
-    cols_b.append(("Jun/27", nJ, 0, 0))
+        cols_b.append((fmt(d), rest - aB + nJ, rest - aB, 0, [(n, dd) for n, dd in prazo_b if not dd or dd > d], [], jun_n, "Após " + fmt(d)))
+    cols_b.append(("Jun/27", nJ, 0, 0, [], [], jun_n, "Previstos jun/27"))
     _u = max([d for d in ate if d], default=hoje)
     ate_lbl = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][_u.month - 1] + _u.strftime("/%y")
 
@@ -144,20 +166,20 @@ def main():
     leg_n = LEG_ATR if aN else ""
     leg_b = LEG_ATR if aB else ""
 
-    def bars(cols, base):
+    def bars(cols, base, rot):
         out = f'<div class="gl" style="bottom:{32 + round(un * base)}px"></div>'
-        for lbl, tv, ret, atr in cols:
+        for lbl, tv, ret, atr, l_ret, l_atr, l_base, nome in cols:
             hr, hb, ha = round(un * ret), round(un * base), round(un * atr)
-            out += (f'<div class="c"><div class="tv">{tv}</div><div class="stk">' + (f'<div class="sa" style="height:{ha}px">{atr if ha >= 12 else ""}</div>' if atr else '')
-                    + (f'<div class="sr" style="height:{hr}px">{ret if hr >= 12 else ""}</div>' if ret else '')
-                    + f'<div class="sm" style="height:{hb}px">{base}</div></div><div class="bl">{lbl}</div></div>')
+            out += (f'<div class="c"><div class="tv">{tv}</div><div class="stk">' + (f'<div class="sa"{lk("Atrasados · " + nome, l_atr)} style="height:{ha}px">{atr if ha >= 12 else ""}</div>' if atr else '')
+                    + (f'<div class="sr"{lk(rot + " · " + nome, l_ret)} style="height:{hr}px">{ret if hr >= 12 else ""}</div>' if ret else '')
+                    + f'<div class="sm"{lk("Permanecem · " + nome, l_base)} style="height:{hb}px">{base}</div></div><div class="bl">{lbl}</div></div>')
         return out
 
     def stat(segs):
-        return (''.join(f'<i style="flex:{v};background:{c}">{v}</i>' for _, v, c in segs if v),
-                ''.join(f'<span><b style="background:{c}"></b>{n} <em>{v}</em></span>' for n, v, c in segs if v))
-    sn, ln = stat([("Concluídos", concl, "#4ade80"), ("Em andamento", nR - aN, "#2563eb"), ("Atrasados", aN, "#dc2626"), ("Atendimento Magalu", nM, "#6b7280")])
-    sb, lb = stat([("Concluídas", conc_b, "#4ade80"), ("Em andamento", nA - aB, "#2563eb"), ("Atrasadas", aB, "#dc2626")])
+        return (''.join(f'<i{lk(n, l)} style="flex:{v};background:{c}">{v}</i>' for n, v, c, l in segs if v),
+                ''.join(f'<span><b style="background:{c}"></b>{n} <em>{v}</em></span>' for n, v, c, l in segs if v))
+    sn, ln = stat([("Concluídos", concl, "#4ade80", fech_n), ("Em andamento", nR - aN, "#2563eb", prazo_n), ("Atrasados", aN, "#dc2626", atr_nl), ("Atendimento Magalu", nM, "#6b7280", mag_n)])
+    sb, lb = stat([("Concluídas", conc_b, "#4ade80", fech_b), ("Em andamento", nA - aB, "#2563eb", prazo_b + jun_n), ("Atrasadas", aB, "#dc2626", atr_bl)])
     dias = lambda d: (d - hoje).days
     quando = agora.strftime("%d/%m/%y, %Hh")
 
@@ -170,18 +192,31 @@ def main():
 <div>
  <div class="hero"><div><div class="k">Cloud 2.0 · Migração para Cloud 3.0</div><div class="d">{META_NODE.day} {['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][META_NODE.month-1]} <small>{META_NODE.year}</small></div><div class="f">Meta de conclusão · faltam <b>{dias(META_NODE)} dias</b></div></div>
   <div class="ev"><div class="p">{ev_n}%</div><div class="tr"><i style="width:{ev_n}%"></i></div><small>{concl} de {total_f} concluídos</small></div></div>
- <div class="panel"><div class="tiles"><div class="t g"><b>{concl}</b><span>já migrados</span></div><div class="t"><b>{nR + nM}</b><span>na Cloud 2.0</span></div><div class="t b"><b>{nR}</b><span>migram até {META_NODE:%d/%m}</span></div><div class="t"><b>{nM}</b><span>ficam p/ Magalu</span></div></div>
+ <div class="panel"><div class="tiles"><div{lk_c("t g", "Já migrados", fech_n)}><b>{concl}</b><span>já migrados</span></div><div{lk_c("t", "Na Cloud 2.0", nomes_a + mag_n)}><b>{nR + nM}</b><span>na Cloud 2.0</span></div><div{lk_c("t b", "Migram até " + META_NODE.strftime("%d/%m"), nomes_a)}><b>{nR}</b><span>migram até {META_NODE:%d/%m}</span></div><div{lk_c("t", "Ficam p/ Magalu", mag_n)}><b>{nM}</b><span>ficam p/ Magalu</span></div></div>
   <div class="sec">Status no Painel de Metas · {concl + nR + nM} nodes</div><div class="sbar">{sn}</div><div class="leg">{ln}</div>{alerta(atr_n, "nodes")}</div>
- <div class="chart"><h3>Nodes na Cloud 2.0 por data de saída</h3><p>Nodes restantes após cada data de saída · hoje = {hoje:%d/%m}{nota_n}</p><div class="plot">{bars(cols_n, nM)}</div><div class="lg"><span><b style="background:#0f1b3d"></b>A retirar</span>{leg_n}<span><b style="background:#9ca3af"></b>Atendimento Magalu (permanece)</span></div></div>
+ <div class="chart"><h3>Nodes na Cloud 2.0 por data de saída</h3><p>Nodes restantes após cada data de saída · hoje = {hoje:%d/%m}{nota_n}</p><div class="plot">{bars(cols_n, nM, 'A retirar')}</div><div class="lg"><span><b style="background:#0f1b3d"></b>A retirar</span>{leg_n}<span><b style="background:#9ca3af"></b>Atendimento Magalu (permanece)</span></div></div>
 </div>
 <div>
  <div class="hero"><div><div class="k">Backup</div><div class="d">{META_BKP.day} jun <small>{META_BKP.year}</small></div><div class="f">Meta de conclusão · faltam <b>{dias(META_BKP)} dias</b></div></div>
   <div class="ev"><div class="p">{ev_b}%</div><div class="tr"><i style="width:{ev_b}%"></i></div><small>{conc_b} de {len(nodes)} concluídas</small></div></div>
- <div class="panel"><div class="tiles"><div class="t g"><b>{conc_b}</b><span>concluídas</span></div><div class="t"><b>{nA}</b><span>em aberto</span></div><div class="t b"><b>{nRJ}</b><span>saem até {ate_lbl}</span></div><div class="t"><b>{nJ}</b><span>previstos jun/27</span></div></div>
+ <div class="panel"><div class="tiles"><div{lk_c("t g", "Concluídas", fech_b)}><b>{conc_b}</b><span>concluídas</span></div><div{lk_c("t", "Em aberto", ab_n)}><b>{nA}</b><span>em aberto</span></div><div{lk_c("t b", "Saem até " + ate_lbl, [(n, d) for n, d in ab_n if not d or d < date(2027, 6, 1)])}><b>{nRJ}</b><span>saem até {ate_lbl}</span></div><div{lk_c("t", "Previstos jun/27", jun_n)}><b>{nJ}</b><span>previstos jun/27</span></div></div>
   <div class="sec">Status no Painel de Metas · {conc_b + nA} nodes</div><div class="sbar">{sb}</div><div class="leg">{lb}</div>{alerta(atr_b, "nodes")}</div>
- <div class="chart"><h3>Nodes da Fase 4 em aberto por data de conclusão</h3><p>Nodes em aberto após cada data de conclusão · hoje = {hoje:%d/%m}{nota_b}</p><div class="plot">{bars(cols_b, nJ)}</div><div class="lg"><span><b style="background:#0f1b3d"></b>Com data definida</span>{leg_b}<span><b style="background:#9ca3af"></b>Previstos para junho/27</span></div></div>
+ <div class="chart"><h3>Nodes da Fase 4 em aberto por data de conclusão</h3><p>Nodes em aberto após cada data de conclusão · hoje = {hoje:%d/%m}{nota_b}</p><div class="plot">{bars(cols_b, nJ, 'Com data definida')}</div><div class="lg"><span><b style="background:#0f1b3d"></b>Com data definida</span>{leg_b}<span><b style="background:#9ca3af"></b>Previstos para junho/27</span></div></div>
 
-</div></div></body></html>"""
+</div></div>
+<div id="pop"><h4><b id="pt"></b><span onclick="this.parentNode.parentNode.style.display='none'">✕</span></h4><ul id="pl"></ul></div>
+<script>
+(function(){{var pop=document.getElementById('pop');
+document.addEventListener('click',function(e){{var el=e.target.closest('[data-n]');
+if(!el){{if(!e.target.closest('#pop'))pop.style.display='none';return;}}
+var n=JSON.parse(el.getAttribute('data-n'));
+document.getElementById('pt').textContent=el.getAttribute('data-t')+' ('+n.length+')';
+document.getElementById('pl').innerHTML=n.length?n.map(function(x){{var i=x.indexOf(' · ');return '<li>'+(i<0?x:x.slice(0,i)+' <em>· '+x.slice(i+3)+'</em>')+'</li>';}}).join(''):'<li><em>Nenhum</em></li>';
+pop.style.display='block';var r=el.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+var x=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8),y=r.top-h-8;if(y<8)y=Math.min(r.bottom+8,innerHeight-h-8);
+pop.style.left=x+'px';pop.style.top=y+'px';}});
+document.addEventListener('keydown',function(e){{if(e.key==='Escape')pop.style.display='none';}});}})();
+</script></body></html>"""
     SAIDA.write_text(html, encoding="utf-8")
     redir = '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Binario Cloud | Desmobilização física</title><meta http-equiv="refresh" content="0; url=desmobilizacao-fisica.html"><link rel="canonical" href="desmobilizacao-fisica.html"></head><body><p>Relatório movido: <a href="desmobilizacao-fisica.html">Desmobilização física | Backup + Cloud 2.0</a></p></body></html>'
     for nome in ("cloud20-status.html", "bkp-fases-4-5.html"):
