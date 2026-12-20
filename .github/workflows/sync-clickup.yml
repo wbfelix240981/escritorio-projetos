@@ -7,6 +7,7 @@ on:
     - cron: '*/30 9-23 * * *'   # 06:00–20:30 BRT
     - cron: '*/30 0 * * *'      # 21:00 e 21:30 BRT
     - cron: '0 1 * * *'         # 22:00 BRT
+    - cron: '5 3 * * *'         # 00:05 BRT — vira o dia (relatório vivo: atrasos e contagem de dias)
   workflow_dispatch:
     # Permite rodar manualmente pela aba Actions do GitHub
 

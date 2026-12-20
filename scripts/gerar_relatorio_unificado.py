@@ -39,6 +39,9 @@ h1{font-size:34px;font-weight:800;letter-spacing:-.01em}h1 span{font-weight:400;
 .plot{position:relative}.gl{position:absolute;left:0;right:0;border-top:2px dashed #16a34a;z-index:2;pointer-events:none}
 .lg{display:flex;gap:30px;margin-top:22px;font-size:14px;color:#44506b}.lg b{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px}
 .c .bl{position:static;margin-top:10px;white-space:nowrap}
+.sa{background:#dc2626;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;border-radius:5px 5px 0 0}.sa+.sr{border-radius:0}
+.al{margin-top:12px;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px 14px;font-size:14px;color:#7f1d1d}.al b{color:#b91c1c}.al ul{margin:6px 0 0 18px;padding:0}.al li{margin:2px 0}
+.al.ok{background:#ecfdf3;border-color:#bbf7d0;color:#14532d}
 
 @media(max-width:1100px){.grid{grid-template-columns:1fr}.hero{height:auto}.tiles{grid-template-columns:repeat(2,1fr)}body{padding:20px}}
 .chart{height:auto;padding-bottom:20px}
@@ -73,7 +76,7 @@ def main():
     fmt = lambda d: d.strftime("%d/%m") if d.year == hoje.year else d.strftime("%d/%m/%y")
 
     # ---------- Cloud 2.0 (meta 07)
-    aberto, magalu, concl, total_f = [], 0, 0, 0
+    aberto, nomes_a, magalu, concl, total_f = [], [], 0, 0, 0
     for f in m7["fases"]:
         fase_ev = re.search(r"FASE\s*0?([23])\b", f["n"], re.I)
         for a in f["ativ"]:
@@ -88,48 +91,70 @@ def main():
             else:
                 dt_a = DATA_FORCADA.get(a["id"]) or vigente(a, False)
                 aberto.append(REMAP.get(dt_a, dt_a))
+                nomes_a.append((a["n"], REMAP.get(dt_a, dt_a)))
     nR, nM = len(aberto), magalu
     ev_n = round(100 * concl / total_f) if total_f else 0
-    cols_n, rest = [("Hoje", nR + nM, nR)], nR
-    for d in sorted({d for d in aberto if d}):
+    atr_n = sorted([(d, n) for n, d in nomes_a if d and d < hoje])
+    aN = len(atr_n)
+    cols_n, rest = [("Hoje", nR + nM, nR - aN, aN)], nR
+    for d in sorted({d for d in aberto if d and d >= hoje}):
         rest -= sum(1 for x in aberto if x == d)
-        cols_n.append((fmt(d), rest + nM, rest))
-    cols_n.append(("Magalu", nM, 0))
+        cols_n.append((fmt(d), rest + nM, rest - aN, aN))
+    cols_n.append(("Magalu", nM, 0, 0))
 
     # ---------- Backup (meta 06, fase 4, só "Adição node")
     f4 = next(f for f in m6["fases"] if re.match(r"FASE0*4\b", f["n"]))
     nodes = [a for a in f4["ativ"] if a["n"].startswith("Adição node")]
     conc_b = sum(1 for a in nodes if a["status"] == "shipped")
-    ab_b = [vigente(a) for a in nodes if a["status"] != "shipped"]
+    ab_n = [(a["n"], vigente(a)) for a in nodes if a["status"] != "shipped"]
+    ab_b = [d for _, d in ab_n]
     ev_b = round(100 * conc_b / len(nodes)) if nodes else 0
     jun = [d for d in ab_b if d and d >= date(2027, 6, 1)]
     ate = [d for d in ab_b if not d or d < date(2027, 6, 1)]
     nA, nJ, nRJ = len(ab_b), len(jun), len(ate)
-    cols_b, rest = [("Hoje", nA, nRJ)], nRJ
-    for d in sorted({d for d in ate if d}):
+    atr_b = sorted([(d, n) for n, d in ab_n if d and d < hoje])
+    aB = len(atr_b)
+    cols_b, rest = [("Hoje", nA, nRJ - aB, aB)], nRJ
+    for d in sorted({d for d in ate if d and d >= hoje}):
         rest -= sum(1 for x in ate if x == d)
-        cols_b.append((fmt(d), rest + nJ, rest))
-    cols_b.append(("Jun/27", nJ, 0))
+        cols_b.append((fmt(d), rest + nJ, rest - aB, aB))
+    cols_b.append(("Jun/27", nJ, 0, 0))
     _u = max([d for d in ate if d], default=hoje)
     ate_lbl = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][_u.month - 1] + _u.strftime("/%y")
 
     # mesma escala (px por node) nos dois gráficos
     un = 190 / max(cols_n[0][1], cols_b[0][1], 1)
 
+    def alerta(lista, tipo):
+        if not lista:
+            return ""
+        altura = 45 + 19 * max(len(atr_n), len(atr_b))
+        itens = ""
+        for d, n in lista:
+            atraso = (hoje - d).days
+            plural = "s" if atraso > 1 else ""
+            itens += f"<li>{n} <em>· previsto {fmt(d)} · {atraso} dia{plural} de atraso</em></li>"
+        tit = f"{len(lista)} node com previsão vencida e ainda em aberto" if len(lista) == 1 else f"{len(lista)} nodes com previsão vencida e ainda em aberto"
+        return f'<div class="al" style="min-height:{altura}px"><b>⚠ {tit}</b><ul>{itens}</ul></div>'
+
+    LEG_ATR = '<span><b style="background:#dc2626"></b>Atrasados (previsão vencida)</span>'
+    leg_n = LEG_ATR if aN else ""
+    leg_b = LEG_ATR if aB else ""
+
     def bars(cols, base):
         out = f'<div class="gl" style="bottom:{32 + round(un * base)}px"></div>'
-        for lbl, tv, ret in cols:
-            hr, hb = round(un * ret), round(un * base)
-            fs = ''
-            out += (f'<div class="c"><div class="tv">{tv}</div><div class="stk">' + (f'<div class="sr" style="height:{hr}px{fs}">{ret if hr >= 12 else ""}</div>' if ret else '')
+        for lbl, tv, ret, atr in cols:
+            hr, hb, ha = round(un * ret), round(un * base), round(un * atr)
+            out += (f'<div class="c"><div class="tv">{tv}</div><div class="stk">' + (f'<div class="sa" style="height:{ha}px">{atr if ha >= 12 else ""}</div>' if atr else '')
+                    + (f'<div class="sr" style="height:{hr}px">{ret if hr >= 12 else ""}</div>' if ret else '')
                     + f'<div class="sm" style="height:{hb}px">{base}</div></div><div class="bl">{lbl}</div></div>')
         return out
 
     def stat(segs):
         return (''.join(f'<i style="flex:{v};background:{c}">{v}</i>' for _, v, c in segs if v),
                 ''.join(f'<span><b style="background:{c}"></b>{n} <em>{v}</em></span>' for n, v, c in segs if v))
-    sn, ln = stat([("Concluídos", concl, "#4ade80"), ("Em andamento", nR, "#2563eb"), ("Atendimento Magalu", nM, "#6b7280")])
-    sb, lb = stat([("Concluídas", conc_b, "#4ade80"), ("Em andamento", nA, "#2563eb")])
+    sn, ln = stat([("Concluídos", concl, "#4ade80"), ("Em andamento", nR - aN, "#2563eb"), ("Atrasados", aN, "#dc2626"), ("Atendimento Magalu", nM, "#6b7280")])
+    sb, lb = stat([("Concluídas", conc_b, "#4ade80"), ("Em andamento", nA - aB, "#2563eb"), ("Atrasadas", aB, "#dc2626")])
     dias = lambda d: (d - hoje).days
     quando = agora.strftime("%d/%m/%y, %Hh")
 
@@ -143,15 +168,15 @@ def main():
  <div class="hero"><div><div class="k">Cloud 2.0 · Migração para Cloud 3.0</div><div class="d">{META_NODE.day} {['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'][META_NODE.month-1]} <small>{META_NODE.year}</small></div><div class="f">Meta de conclusão · faltam <b>{dias(META_NODE)} dias</b></div></div>
   <div class="ev"><div class="p">{ev_n}%</div><div class="tr"><i style="width:{ev_n}%"></i></div><small>{concl} de {total_f} concluídos</small></div></div>
  <div class="panel"><div class="tiles"><div class="t g"><b>{concl}</b><span>já migrados</span></div><div class="t"><b>{nR + nM}</b><span>na Cloud 2.0</span></div><div class="t b"><b>{nR}</b><span>migram até {META_NODE:%d/%m}</span></div><div class="t"><b>{nM}</b><span>ficam p/ Magalu</span></div></div>
-  <div class="sec">Status no Painel de Metas · {concl + nR + nM} nodes</div><div class="sbar">{sn}</div><div class="leg">{ln}</div></div>
- <div class="chart"><h3>Nodes na Cloud 2.0 por data de saída</h3><p>Nodes restantes após cada data de saída · hoje = {hoje:%d/%m}</p><div class="plot">{bars(cols_n, nM)}</div><div class="lg"><span><b style="background:#0f1b3d"></b>A retirar</span><span><b style="background:#9ca3af"></b>Atendimento Magalu (permanece)</span></div></div>
+  <div class="sec">Status no Painel de Metas · {concl + nR + nM} nodes</div><div class="sbar">{sn}</div><div class="leg">{ln}</div>{alerta(atr_n, "nodes")}</div>
+ <div class="chart"><h3>Nodes na Cloud 2.0 por data de saída</h3><p>Nodes restantes após cada data de saída · hoje = {hoje:%d/%m}</p><div class="plot">{bars(cols_n, nM)}</div><div class="lg"><span><b style="background:#0f1b3d"></b>A retirar</span>{leg_n}<span><b style="background:#9ca3af"></b>Atendimento Magalu (permanece)</span></div></div>
 </div>
 <div>
  <div class="hero"><div><div class="k">Backup</div><div class="d">{META_BKP.day} jun <small>{META_BKP.year}</small></div><div class="f">Meta de conclusão · faltam <b>{dias(META_BKP)} dias</b></div></div>
   <div class="ev"><div class="p">{ev_b}%</div><div class="tr"><i style="width:{ev_b}%"></i></div><small>{conc_b} de {len(nodes)} concluídas</small></div></div>
  <div class="panel"><div class="tiles"><div class="t g"><b>{conc_b}</b><span>concluídas</span></div><div class="t"><b>{nA}</b><span>em aberto</span></div><div class="t b"><b>{nRJ}</b><span>saem até {ate_lbl}</span></div><div class="t"><b>{nJ}</b><span>previstos jun/27</span></div></div>
-  <div class="sec">Status no Painel de Metas · {conc_b + nA} nodes</div><div class="sbar">{sb}</div><div class="leg">{lb}</div></div>
- <div class="chart"><h3>Nodes da Fase 4 em aberto por data de conclusão</h3><p>Nodes em aberto após cada data de conclusão · hoje = {hoje:%d/%m}</p><div class="plot">{bars(cols_b, nJ)}</div><div class="lg"><span><b style="background:#0f1b3d"></b>Com data definida</span><span><b style="background:#9ca3af"></b>Previstos para junho/27</span></div></div>
+  <div class="sec">Status no Painel de Metas · {conc_b + nA} nodes</div><div class="sbar">{sb}</div><div class="leg">{lb}</div>{alerta(atr_b, "nodes")}</div>
+ <div class="chart"><h3>Nodes da Fase 4 em aberto por data de conclusão</h3><p>Nodes em aberto após cada data de conclusão · hoje = {hoje:%d/%m}</p><div class="plot">{bars(cols_b, nJ)}</div><div class="lg"><span><b style="background:#0f1b3d"></b>Com data definida</span>{leg_b}<span><b style="background:#9ca3af"></b>Previstos para junho/27</span></div></div>
 
 </div></div></body></html>"""
     SAIDA.write_text(html, encoding="utf-8")
