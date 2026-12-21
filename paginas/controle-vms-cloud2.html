@@ -175,6 +175,7 @@ th:last-child,td[data-l="Observação"]{min-width:260px}
   <div class="donut"><div class="ring" id="ring"><svg viewBox="0 0 120 120" id="rsvg"></svg><div class="mid"><b id="mid"></b><span id="midl"></span></div></div><div class="leg" id="leg"></div><div class="side" id="kpis"></div></div>
  </section>
  <section class="card"><h2>Clientes travados por IP <span>todas as VMs do bloco · as do próprio cliente ficam marcadas em verde</span></h2><div class="cli" id="cli"></div></section>
+ <section class="card"><h2 id="offh">VMs desligadas <span>da mais antiga para a mais recente · em vermelho: desligadas a + de 15 dias</span></h2><div class="scroll"><table id="offt" style="min-width:900px"><thead><tr><th>#</th><th>VM</th><th>Domínio</th><th>Projeto</th><th>Node</th><th>Desligada em</th><th>Dias</th><th>Passa de 15 dias em</th></tr></thead><tbody id="offb"></tbody></table></div></section>
  <section class="card tb">
   <div class="tbh">
    <div class="r"><h2 id="lt" tabindex="-1">VMs</h2><span class="msg" id="msg"></span></div>
@@ -290,6 +291,10 @@ function render(){
  const fill=(id,l,t,lab)=>{const s=$(id),cur=s.value;s.innerHTML='<option value="">'+t+'</option>'+l.map(x=>'<option value="'+esc(x)+'"'+(x===cur?' selected':'')+'>'+esc(lab?lab(x):x)+'</option>').join('')};
  fill('fcl',vis.map(c=>c.id),'Todas as classificações',x=>CI[x].n);$('fcl').value=FC;
  fill('fdom',[...new Set(all.map(r=>r.v[0]))].sort(),'Todos os domínios');fill('fnode',[...new Set(all.map(r=>r.v[2]))].sort(),'Todos os nodes',x=>x.replace('br-sp-02-',''));{const s=$('fnode'),o=document.createElement('option');o.value='__mover';o.textContent='Mover para o node01 ('+all.filter(mover).length+')';s.insertBefore(o,s.options[1]);if(FN==='__mover')s.value='__mover'}
+ {const dm=864e5,pd=v=>{const m=(v[10]||'').match(/(\d{2})\/(\d{2})\/(\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):null},fd=d=>d?String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear():'';
+  const L=all.filter(r=>r.v[4]==='SHUTOFF').sort((a,b)=>(offDays(b.v)||0)-(offDays(a.v)||0)||a.v[3].localeCompare(b.v[3]));
+  $('offh').firstChild.textContent='VMs desligadas ('+L.length+') ';
+  $('offb').innerHTML=L.map((r,i)=>{const v=r.v,n=offDays(v),al=n>ALERTA,d=pd(v),lim=d?new Date(d.getTime()+(ALERTA+1)*dm):null;return '<tr'+(al?' style="background:rgba(220,38,38,.07)"':'')+'><td>'+(i+1)+'</td><td><b>'+esc(v[3])+'</b></td><td>'+esc(v[0])+'</td><td>'+esc(v[1])+'</td><td>'+esc(v[2].replace('br-sp-02-',''))+'</td><td>'+esc((v[10]||'').slice(0,10))+'</td><td'+(al?' style="color:#dc2626;font-weight:700"':'')+'>'+n+(al?' · a + de '+ALERTA+' dias':'')+'</td><td>'+(al?'já passou':fd(lim))+'</td></tr>'}).join('')}
  draw(all)}
 function draw(all){all=all||rows();
  const q=$('q').value.trim().toLowerCase(),fd=$('fdom').value,fn=$('fnode').value,hide=$('hide').checked&&!FC;
