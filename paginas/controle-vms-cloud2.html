@@ -184,6 +184,7 @@ th:last-child,td[data-l="Observação"]{min-width:260px}
     <select id="fdom" aria-label="Domínio"></select>
     <select id="fnode" aria-label="Node"></select>
     <button type="button" class="clr" id="clr" hidden>Limpar filtros das colunas</button>
+    <button type="button" class="clr" id="csvoff" style="display:inline-block">⬇ Lista de desligadas (CSV)</button>
     <label class="tg tgo"><input type="checkbox" id="fold"> Desligadas a + de 15 dias</label>
     <label class="tg"><input type="checkbox" id="hide"> Esconder o que fica</label>
    </div>
@@ -316,6 +317,9 @@ $('rsvg').addEventListener('click',e=>{const c=e.target.closest('circle[data-c]'
 $('leg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.c)});
 $('fcl').addEventListener('input',()=>{FC=$('fcl').value;render()});
 $('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;FS=b.dataset.s;[...$('seg').children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('csvoff').addEventListener('click',()=>{const q=x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"',H=['Domínio','Projeto','VM','Node','Flavor','IP público','Todos os IPs','Desligada em','Dias desligada','Classificação','Observação'];
+ const L=rows().filter(r=>r.v[4]==='SHUTOFF').sort((a,b)=>(offDays(b.v)||0)-(offDays(a.v)||0)||a.v[3].localeCompare(b.v[3])).map(r=>{const v=r.v,n=S.notes[k(v)]||{};return [v[0],v[1],v[3],v[2],v[5],v[6],v[7],(v[10]||'').slice(0,10),offDays(v),CI[r.c[0]].n,n.obs||r.c[1]].map(q).join(';')});
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[H.map(q).join(';')].concat(L).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='vms-desligadas-cloud2.csv';document.body.appendChild(a);a.click();a.remove()});
 $('kpis').addEventListener('click',e=>{if(e.target.closest('[data-fold]')){const f=$('fold');f.checked=!f.checked;draw();$('lt').scrollIntoView({behavior:'smooth'})}});
 ['q','fdom','hide','fold'].forEach(id=>$(id).addEventListener('input',()=>draw()));
 $('fnode').addEventListener('input',()=>{FN=$('fnode').value;draw()});
