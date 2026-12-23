@@ -115,8 +115,8 @@ def main():
     atr_nl = [(n, d) for d, n in atr_n]
     prazo_n = [(n, d) for n, d in nomes_a if not d or d >= hoje]
     cols_n, rest = [("Hoje", nR + nM, nR - aN, aN, prazo_n, atr_nl, mag_n, "Hoje")], nR
-    for d in sorted({d for d in aberto if d and d >= hoje}):
-        rest -= sum(1 for x in aberto if x == d)
+    for d in sorted({d for d in aberto if d and d > hoje}):
+        rest = nR - sum(1 for x in aberto if x and hoje <= x <= d)
         cols_n.append((fmt(d), rest - aN + nM, rest - aN, 0, [(n, dd) for n, dd in prazo_n if not dd or dd > d], [], mag_n, "Após " + fmt(d)))
     cols_n.append(("Magalu", nM, 0, 0, [], [], mag_n, "Magalu"))
 
@@ -137,8 +137,8 @@ def main():
     jun_n = [(n, d) for n, d in ab_n if d and d >= date(2027, 6, 1)]
     prazo_b = [(n, d) for n, d in ab_n if (not d or d < date(2027, 6, 1)) and not (d and d < hoje)]
     cols_b, rest = [("Hoje", nA, nRJ - aB, aB, prazo_b, atr_bl, jun_n, "Hoje")], nRJ
-    for d in sorted({d for d in ate if d and d >= hoje}):
-        rest -= sum(1 for x in ate if x == d)
+    for d in sorted({d for d in ate if d and d > hoje}):
+        rest = nRJ - sum(1 for x in ate if x and hoje <= x <= d)
         cols_b.append((fmt(d), rest - aB + nJ, rest - aB, 0, [(n, dd) for n, dd in prazo_b if not dd or dd > d], [], jun_n, "Após " + fmt(d)))
     cols_b.append(("Jun/27", nJ, 0, 0, [], [], jun_n, "Previstos jun/27"))
     _u = max([d for d in ate if d], default=hoje)
