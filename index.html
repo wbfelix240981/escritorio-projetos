@@ -1433,6 +1433,40 @@ body.role-comercial #drawer-trigger {
       </div>
       -->
 
+      <!-- PG ADVOGADOS - Aguardando TM (criado em 24/12/2026) -->
+      <div class="card anim card-novo">
+        <div class="card-accent accent-green"></div>
+        <div class="card-header">
+          <span class="pill pill-novo">⏳ Aguardando TM</span>
+          <span class="card-pct">0%</span>
+        </div>
+        <div class="card-title">PG Advogados</div>
+        <div class="card-inicio" style="font-size:11px;color:#8a94a6;margin:-2px 0 6px;font-weight:600;">🚀 Início: <span class="inicio-valor">Não iniciado</span></div>
+        <div class="card-impl" style="font-size:11px;color:#8a94a6;margin:-2px 0 2px;font-weight:600;">🛠️ Implantação:<span class="impl-status" style="margin-left:6px;padding:1px 7px;border-radius:99px;font-size:10px;font-weight:800;background:#fff4e0;color:#b26a00;">Não Faturado</span></div><div class="card-cons" style="font-size:11px;color:#8a94a6;margin:-2px 0 6px;font-weight:600;">📈 Consumo:<span class="cons-status" style="margin-left:6px;padding:1px 7px;border-radius:99px;font-size:10px;font-weight:800;background:#fff4e0;color:#b26a00;">Não Faturado</span></div>
+        <div class="novo-info" data-desde="2026-12-24">⏳ Aguardando TM — projeto ainda não iniciado</div>
+        <div class="card-footer">
+          <div class="bar-track"><div class="bar-fill fill-green" data-pct="0"></div></div>
+          <button class="btn-det" onclick="openModal('pgadvogados')">Ver detalhes <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9M7 2l4.5 4.5L7 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+
+      <!-- CANNECT LIFE LTDA - Aguardando TM (criado em 24/12/2026) -->
+      <div class="card anim card-novo">
+        <div class="card-accent accent-green"></div>
+        <div class="card-header">
+          <span class="pill pill-novo">⏳ Aguardando TM</span>
+          <span class="card-pct">0%</span>
+        </div>
+        <div class="card-title">CANNECT LIFE LTDA</div>
+        <div class="card-inicio" style="font-size:11px;color:#8a94a6;margin:-2px 0 6px;font-weight:600;">🚀 Início: <span class="inicio-valor">Não iniciado</span></div>
+        <div class="card-impl" style="font-size:11px;color:#8a94a6;margin:-2px 0 2px;font-weight:600;">🛠️ Implantação:<span class="impl-status" style="margin-left:6px;padding:1px 7px;border-radius:99px;font-size:10px;font-weight:800;background:#fff4e0;color:#b26a00;">Não Faturado</span></div><div class="card-cons" style="font-size:11px;color:#8a94a6;margin:-2px 0 6px;font-weight:600;">📈 Consumo:<span class="cons-status" style="margin-left:6px;padding:1px 7px;border-radius:99px;font-size:10px;font-weight:800;background:#fff4e0;color:#b26a00;">Não Faturado</span></div>
+        <div class="novo-info" data-desde="2026-12-24">⏳ Aguardando TM — projeto ainda não iniciado</div>
+        <div class="card-footer">
+          <div class="bar-track"><div class="bar-fill fill-green" data-pct="0"></div></div>
+          <button class="btn-det" onclick="openModal('cannectlife')">Ver detalhes <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9M7 2l4.5 4.5L7 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+
       <!-- TRAPEZIO COMBUSTIVEIS E COMESTIVEIS LTDA -->
       <div class="card anim">
         <div class="card-accent accent-green"></div>
@@ -4604,6 +4638,39 @@ const P = {
   },
   algarfase2:{
     eye:'Projeto de Cliente', title:'ALGAR TELECOM - Fase 2 - Monitoramento', pct:0,
+    fc:'fill-hold', grad:'linear-gradient(90deg,#94a3b8,#cbd5e1)',
+    pill:'<span class="pill pill-hold">⏳ Aguardando TM</span>',
+    tags:[['Cliente','green'],['Aguardando TM','dark'],['0%','green']],
+    completed:null,previsao:null,
+    secs:[
+      {t:'Status', rows:[
+        ['⏳','Aguardando TM — projeto ainda não iniciado']
+      ]},
+      {t:'Resumo do Projeto', rows:[
+        ['🚀','Início: Não iniciado'],
+        ['🛠️','Implantação: Não Faturado'],
+        ['📈','Consumo: Não Faturado'],
+      ]}
+    ],
+  },  pgadvogados:{
+    eye:'Projeto de Cliente', title:'PG Advogados', pct:0,
+    fc:'fill-hold', grad:'linear-gradient(90deg,#94a3b8,#cbd5e1)',
+    pill:'<span class="pill pill-hold">⏳ Aguardando TM</span>',
+    tags:[['Cliente','green'],['Aguardando TM','dark'],['0%','green']],
+    completed:null,previsao:null,
+    secs:[
+      {t:'Status', rows:[
+        ['⏳','Aguardando TM — projeto ainda não iniciado']
+      ]},
+      {t:'Resumo do Projeto', rows:[
+        ['🚀','Início: Não iniciado'],
+        ['🛠️','Implantação: Não Faturado'],
+        ['📈','Consumo: Não Faturado'],
+      ]}
+    ],
+  },
+  cannectlife:{
+    eye:'Projeto de Cliente', title:'CANNECT LIFE LTDA', pct:0,
     fc:'fill-hold', grad:'linear-gradient(90deg,#94a3b8,#cbd5e1)',
     pill:'<span class="pill pill-hold">⏳ Aguardando TM</span>',
     tags:[['Cliente','green'],['Aguardando TM','dark'],['0%','green']],
