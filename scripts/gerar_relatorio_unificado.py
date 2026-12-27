@@ -167,7 +167,7 @@ def main():
     leg_b = LEG_ATR if aB else ""
 
     def bars(cols, base, rot):
-        out = f'<div class="gl" style="bottom:{32 + round(un * base)}px"></div>'
+        out = f'<div class="gl" style="bottom:{49 + round(un * base)}px"></div>'
         for lbl, tv, ret, atr, l_ret, l_atr, l_base, nome in cols:
             hr, hb, ha = round(un * ret), round(un * base), round(un * atr)
             out += (f'<div class="c"><div class="tv">{tv}</div><div class="stk">' + (f'<div class="sa"{lk("Atrasados · " + nome, l_atr)} style="height:{ha}px">{atr if ha >= 12 else ""}</div>' if atr else '')
