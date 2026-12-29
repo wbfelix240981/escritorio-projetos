@@ -235,7 +235,7 @@ function base(r){const v=r.v,n=S.notes[k(v)]||{},dec=n.dec||'',obs=(n.obs||'').t
  return['nao','Ligada, em uso na migração']}
 const MOVE=['mig','migt','cse','fica'];
 function mover(r){return MOVE.includes(r.c[0])&&r.v[2]!=='br-sp-02-node01'}
-function classify(r){const c=base(r);if(r.v[0]==='Default')return['fica','Plataforma (Default): fica'];if(r.v[4]==='SHUTOFF'&&c[0]!=='fim')return['off','Antes: '+(CI[c[0]]?CI[c[0]].n:c[0])+' · '+c[1]];return c}
+function classify(r){const c=base(r);if(r.v[4]==='SHUTOFF'&&c[0]!=='fim')return['off','Antes: '+(CI[c[0]]?CI[c[0]].n:c[0])+' · '+c[1]];if(r.v[0]==='Default')return['fica','Plataforma (Default): fica'];return c}
 const rows=()=>S.inv.vms.map(v=>{const r={v};r.c=classify(r);return r}).filter(r=>r.c[0]!=='fim');
 let FC='',FS='',FN='';
 let PRE=[],CF={},SORT={k:null,d:1},POPK=null;
